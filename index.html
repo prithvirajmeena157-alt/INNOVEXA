@@ -68,9 +68,10 @@ footer{background:#111827;color:white;text-align:center;padding:22px}
 <div class="cards">
 <div class="card">
 <h3>User Dashboard</h3>
-<p>Login or create your account to continue.</p>
-<button class="btn" onclick="alert('Login system will be connected next.')">User Login</button>
-<button class="btn" onclick="alert('Account creation will be connected next.')">Create Account</button>
+<input type="email" id="email" placeholder="Enter your Gmail" style="width:100%;padding:12px;margin:8px 0;">
+<input type="password" id="password" placeholder="Enter your Password" style="width:100%;padding:12px;margin:8px 0;">
+<button class="btn" onclick="window.innovexaLogin(document.getElementById('email').value,document.getElementById('password').value)">User Login</button>
+<button class="btn" onclick="window.innovexaRegister(document.getElementById('email').value,document.getElementById('password').value)">Create Account</button>
 </div>
 <div class="card">
 <h3>Admin Dashboard</h3>
