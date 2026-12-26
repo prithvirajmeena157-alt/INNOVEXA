@@ -59,6 +59,7 @@ window.innovexaAdminLogin = async function(email, password) {
       return;
     }
 
+document.getElementById("adminPanel").style.display = "block";
     alert("INNOVEXA Admin Login Successful!");
   } catch (error) {
     alert(error.message);
