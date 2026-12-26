@@ -62,7 +62,9 @@ footer{background:#111827;color:white;text-align:center;padding:22px}
 User Login
 </button>
 
-<button class="btn" onclick="window.innovexaRegister(document.getElementById('email').value,document.getElementById('password').value)">
+
+<button class="btn" onclick="window.innovexaAdminLogin(document.getElementById('adminEmail').value,document.getElementById('adminPassword').value)">Admin Login</button>
+
 Create Account
 </button>
 </div>
@@ -78,6 +80,35 @@ Admin Login
 </div>
 
 </div>
+</section>
+
+<section id="adminPanel" style="display:none; padding:20px; background:#f4f7fb;">
+  <h2>INNOVEXA Admin Dashboard</h2>
+
+  <h3>Post a New Job</h3>
+
+  <input id="jobTitle" type="text" placeholder="Job Title">
+  <br><br>
+
+  <input id="companyName" type="text" placeholder="Company Name">
+  <br><br>
+
+  <input id="jobLocation" type="text" placeholder="Job Location">
+  <br><br>
+
+  <input id="jobSalary" type="text" placeholder="Salary">
+  <br><br>
+
+  <textarea id="jobDescription" placeholder="Job Description"></textarea>
+  <br><br>
+
+  <button id="postJobBtn">Post Job</button>
+
+  <h3>Manage Jobs</h3>
+  <div id="jobsList">Jobs will appear here.</div>
+
+  <h3>Applications</h3>
+  <div id="applicationsList">Applications will appear here.</div>
 </section>
 
 <footer>
