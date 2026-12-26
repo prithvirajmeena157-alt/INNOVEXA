@@ -8,6 +8,12 @@ import {
   signOut
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 
+import {
+  getFirestore,
+  doc,
+  getDoc
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
 const firebaseConfig = {
   apiKey: "AIzaSyDki1O4FWA3pw40f87UmHHiC8I2f-WC3Kw",
   authDomain: "innovexa-2039c.firebaseapp.com",
@@ -19,6 +25,7 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+const db = getFirestore(app);
 
 window.innovexaRegister = async function(email, password) {
   try {
@@ -38,10 +45,29 @@ window.innovexaLogin = async function(email, password) {
   }
 };
 
+window.innovexaAdminLogin = async function(email, password) {
+  try {
+    const credential = await signInWithEmailAndPassword(auth, email, password);
+    const user = credential.user;
+
+    const adminRef = doc(db, "users", user.uid);
+    const adminSnap = await getDoc(adminRef);
+
+    if (!adminSnap.exists() || adminSnap.data().role !== "admin") {
+      await signOut(auth);
+      alert("Access denied. You are not an Admin.");
+      return;
+    }
+
+    alert("INNOVEXA Admin Login Successful!");
+  } catch (error) {
+    alert(error.message);
+  }
+};
+
 window.innovexaLogout = async function() {
   await signOut(auth);
   alert("Logged out successfully!");
 };
 
 console.log("INNOVEXA Firebase Connected");
-
