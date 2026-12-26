@@ -1,18 +1,87 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>INNOVEXA - Jobs & Careers</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INNOVEXA Jobs</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f7f8fc;color:#222}
+header{background:#111827;color:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:26px;font-weight:bold;color:#ffca28}
+nav a{color:white;text-decoration:none;margin:8px;font-size:14px}
+.hero{text-align:center;padding:75px 20px;background:linear-gradient(135deg,#111827,#263b60);color:white}
+.hero h1{font-size:38px;margin:0 0 15px}
+.hero h1 span{color:#ffca28}
+.hero p{font-size:17px;color:#e5e7eb}
+.btn{display:inline-block;padding:13px 22px;border:0;border-radius:7px;background:#ffca28;color:#111;font-weight:bold;text-decoration:none;margin:8px;cursor:pointer}
+.btn.dark{background:white;color:#111}
+.section{padding:45px 7%;text-align:center}
+.cards{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-top:25px}
+.card{background:white;padding:25px;border-radius:12px;box-shadow:0 3px 15px #00000012;width:250px}
+.card h3{color:#172554}
+footer{background:#111827;color:white;text-align:center;padding:22px}
+</style>
 </head>
 <body>
+<header>
+<div class="logo">🟡 INNOVEXA</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#jobs">Find Jobs</a>
+<a href="#login">Login</a>
+</nav>
+</header>
 
-  <h1>INNOVEXA</h1>
-  <p>Find Your Future. Build Your Career.</p>
+<section class="hero" id="home">
+<h1>Find Your <span>Dream Job</span></h1>
+<p>Discover opportunities. Build your future with INNOVEXA.</p>
+<a class="btn" href="#jobs">Find Jobs</a>
+<a class="btn dark" href="#login">Create Account</a>
+</section>
 
-  <script src="script.js"></script>
+<section class="section" id="jobs">
+<h2>Find Jobs</h2>
+<p>Explore new career opportunities with INNOVEXA.</p>
+<div class="cards">
+<div class="card">
+<h3>Freshers Jobs</h3>
+<p>Start your career with exciting opportunities.</p>
+<a class="btn" href="#login">Apply Now</a>
+</div>
+<div class="card">
+<h3>Experienced Jobs</h3>
+<p>Find opportunities to grow your career.</p>
+<a class="btn" href="#login">Apply Now</a>
+</div>
+<div class="card">
+<h3>Remote Jobs</h3>
+<p>Explore work-from-home opportunities.</p>
+<a class="btn" href="#login">Apply Now</a>
+</div>
+</div>
+</section>
+
+<section class="section" id="login">
+<h2>Welcome to INNOVEXA</h2>
+<div class="cards">
+<div class="card">
+<h3>User Dashboard</h3>
+<p>Login or create your account to continue.</p>
+<button class="btn" onclick="alert('Login system will be connected next.')">User Login</button>
+<button class="btn" onclick="alert('Account creation will be connected next.')">Create Account</button>
+</div>
+<div class="card">
+<h3>Admin Dashboard</h3>
+<p>Administrator access.</p>
+<button class="btn" onclick="alert('Admin login will be connected next.')">Admin Login</button>
+</div>
+</div>
+</section>
+
+<footer>
+<p>© 2026 INNOVEXA Jobs. All Rights Reserved.</p>
+</footer>
 </body>
 </html>
