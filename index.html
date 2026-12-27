@@ -2,375 +2,377 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>INNOVEXA Jobs</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INNOVEXA Jobs</title>
 
-<style>
-* {
-  box-sizing: border-box;
-}
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f3f5f9;
-  color: #172033;
-}
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3f5f9;
+      color: #172033;
+    }
 
-header {
-  background: #102c55;
-  color: white;
-  text-align: center;
-  padding: 18px 10px;
-}
+    header {
+      background: #102c55;
+      color: white;
+      text-align: center;
+      padding: 18px 10px;
+    }
 
-header h1 {
-  margin: 0;
-  font-size: 30px;
-  letter-spacing: 2px;
-}
+    header h1 {
+      margin: 0;
+      font-size: 30px;
+      letter-spacing: 2px;
+    }
 
-header p {
-  margin-bottom: 0;
-}
+    .hero {
+      width: 100%;
+      background: white;
+      padding: 10px;
+    }
 
-.hero {
-  width: 100%;
-  background: white;
-  padding: 10px;
-  text-align: center;
-}
+    .hero img {
+      width: 100%;
+      max-width: 1200px;
+      height: auto;
+      max-height: 550px;
+      object-fit: contain;
+      display: block;
+      margin: auto;
+    }
 
-.hero img {
-  width: 100%;
-  max-width: 1200px;
-  height: auto;
-  max-height: 550px;
-  object-fit: contain;
-  display: block;
-  margin: auto;
-}
+    .language {
+      text-align: right;
+      padding: 12px 4%;
+    }
 
-.language {
-  text-align: right;
-  padding: 12px 4%;
-}
+    .language select {
+      padding: 9px;
+      border-radius: 6px;
+    }
 
-.language select {
-  padding: 9px;
-  border-radius: 6px;
-}
+    .container {
+      width: 92%;
+      max-width: 700px;
+      margin: 10px auto 35px;
+    }
 
-.container {
-  width: 92%;
-  max-width: 650px;
-  margin: 10px auto 35px;
-}
+    .dashboard {
+      background: #ffdf38;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 25px;
+      box-shadow: 0 3px 12px #00000015;
+    }
 
-.dashboard {
-  background: #ffdf38;
-  padding: 20px;
-  border-radius: 12px;
-  margin-bottom: 25px;
-  box-shadow: 0 3px 12px #00000015;
-}
+    .dashboard h2 {
+      color: #111827;
+      text-align: center;
+      margin: 0 0 20px;
+      font-size: 24px;
+    }
 
-.dashboard h2 {
-  color: #111827;
-  text-align: center;
-  margin: 0 0 20px;
-  font-size: 24px;
-}
+    .field {
+      margin-bottom: 14px;
+    }
 
-.field {
-  margin-bottom: 14px;
-}
+    .field label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
 
-.field label {
-  display: block;
-  font-weight: bold;
-  margin-bottom: 6px;
-}
+    .field input,
+    .section input,
+    .section textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      background: white;
+      font-size: 15px;
+    }
 
-.field input {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #cbd5e1;
-  border-radius: 7px;
-  background: white;
-  font-size: 15px;
-}
+    .button-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
 
-.button-row {
-  display: flex;
-  gap: 10px;
-  margin-top: 16px;
-}
+    button {
+      padding: 12px 15px;
+      border: none;
+      border-radius: 7px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
 
-button {
-  padding: 12px 15px;
-  border: none;
-  border-radius: 7px;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
-}
+    .button-row button {
+      flex: 1;
+    }
 
-.button-row button {
-  flex: 1;
-}
+    .login-btn {
+      background: #2563eb;
+      color: white;
+    }
 
-.login-btn {
-  background: #2563eb;
-  color: white;
-}
+    .create-btn {
+      background: #15803d;
+      color: white;
+    }
 
-.create-btn {
-  background: #15803d;
-  color: white;
-}
+    .admin-btn {
+      background: #172033;
+      color: white;
+      width: 100%;
+    }
 
-.admin-btn {
-  background: #172033;
-  color: white;
-  width: 100%;
-}
+    .forgot-btn {
+      display: block;
+      margin: 12px auto 0;
+      background: transparent;
+      color: #172033;
+      text-decoration: underline;
+    }
 
-.forgot-btn {
-  display: block;
-  margin: 12px auto 0;
-  background: transparent;
-  color: #172033;
-  text-decoration: underline;
-}
+    .message {
+      text-align: center;
+      margin-top: 12px;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
 
-.message {
-  text-align: center;
-  margin-top: 12px;
-  font-size: 14px;
-  overflow-wrap: anywhere;
-}
+    .section {
+      background: white;
+      border-radius: 12px;
+      padding: 18px;
+      margin: 20px 0;
+      box-shadow: 0 2px 10px #00000012;
+    }
 
-.section {
-  background: white;
-  border-radius: 12px;
-  padding: 18px;
-  margin: 20px 0;
-  box-shadow: 0 2px 10px #00000012;
-}
+    .section h2 {
+      text-align: center;
+    }
 
-.section h2 {
-  text-align: center;
-}
+    .section input,
+    .section textarea {
+      margin: 6px 0 12px;
+    }
 
-.section input,
-.section textarea {
-  width: 100%;
-  padding: 12px;
-  margin: 6px 0 12px;
-  border: 1px solid #cbd5e1;
-  border-radius: 7px;
-}
+    .job-card {
+      border: 1px solid #ddd;
+      padding: 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+    }
 
-.job-card {
-  border: 1px solid #ddd;
-  padding: 14px;
-  border-radius: 8px;
-  margin: 12px 0;
-}
+    .hidden {
+      display: none !important;
+    }
 
-.hidden {
-  display: none !important;
-}
+    footer {
+      background: #102c55;
+      color: white;
+      text-align: center;
+      padding: 18px;
+      line-height: 1.7;
+    }
 
-footer {
-  background: #102c55;
-  color: white;
-  text-align: center;
-  padding: 18px;
-}
+    @media(max-width: 480px) {
+      .dashboard {
+        padding: 15px;
+      }
 
-@media(max-width:480px) {
-  .dashboard {
-    padding: 15px;
-  }
-
-  .button-row button {
-    font-size: 13px;
-    padding: 12px 6px;
-  }
-}
-</style>
+      .button-row button {
+        font-size: 13px;
+        padding: 12px 6px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<header>
-  <h1>INNOVEXA</h1>
-  <p>Welcome to INNOVEXA Jobs</p>
-</header>
+  <header>
+    <h1>INNOVEXA</h1>
+    <p>Welcome to INNOVEXA Jobs</p>
+  </header>
 
-<!-- ORIGINAL INNOVEXA PHOTO -->
-<section class="hero">
-  <img
-    src="innovexa-banner.png"
-    alt="INNOVEXA Jobs Banner"
-    id="homeBanner"
-  >
-</section>
-
-<div class="language">
-  <select id="languageSelect">
-    <option value="en">English</option>
-    <option value="hi">हिंदी</option>
-  </select>
-</div>
-
-<main class="container">
-
-  <!-- USER DASHBOARD: ONLY ONE -->
-  <section class="dashboard" id="userDashboard">
-
-    <h2>User Dashboard</h2>
-
-    <div class="field">
-      <label for="userEmail">Email ID</label>
-      <input
-        type="email"
-        id="userEmail"
-        placeholder="Enter your email"
-        autocomplete="email"
-        required
-      >
-    </div>
-
-    <div class="field">
-      <label for="userPassword">Password</label>
-      <input
-        type="password"
-        id="userPassword"
-        placeholder="Enter password"
-        autocomplete="current-password"
-        required
-      >
-    </div>
-
-    <div class="field">
-      <label for="userMobile">Mobile Number</label>
-      <input
-        type="tel"
-        id="userMobile"
-        placeholder="Enter mobile number"
-        autocomplete="tel"
-      >
-    </div>
-
-    <div class="button-row">
-      <button type="button" class="login-btn" id="userLoginBtn">
-        Login
-      </button>
-
-      <button type="button" class="create-btn" id="createAccountBtn">
-        Create Account
-      </button>
-    </div>
-
-    <button type="button" class="forgot-btn" id="forgotPasswordBtn">
-      Forgot Password?
-    </button>
-
-    <p id="userMessage" class="message"></p>
-
+  <!-- ORIGINAL INNOVEXA BANNER -->
+  <section class="hero">
+    <img
+      src="file_0000000066f89211aca7b4f879999d69.png"
+      alt="INNOVEXA Jobs Banner"
+      id="homeBanner"
+    >
   </section>
 
-  <!-- ADMIN DASHBOARD: ONLY ONE -->
-  <section class="dashboard" id="adminLoginSection">
+  <!-- LANGUAGE SELECTOR -->
+  <div class="language">
+    <select id="languageSelect">
+      <option value="en">English</option>
+      <option value="hi">हिंदी</option>
+    </select>
+  </div>
 
-    <h2>Admin Dashboard</h2>
+  <main class="container">
 
-    <div class="field">
-      <label for="adminEmail">Admin Email ID</label>
-      <input
-        type="email"
-        id="adminEmail"
-        placeholder="Enter admin email"
-        autocomplete="username"
-      >
-    </div>
+    <!-- USER DASHBOARD -->
+    <section class="dashboard" id="userDashboard">
+      <h2>User Dashboard</h2>
 
-    <div class="field">
-      <label for="adminPassword">Password</label>
-      <input
-        type="password"
-        id="adminPassword"
-        placeholder="Enter admin password"
-        autocomplete="current-password"
-      >
-    </div>
-
-    <button type="button" class="admin-btn" id="adminLoginBtn">
-      Admin Login
-    </button>
-
-    <p id="adminMessage" class="message"></p>
-
-  </section>
-
-  <!-- CANDIDATE AREA: HIDDEN BEFORE LOGIN -->
-  <section id="candidateDashboard" class="hidden">
-
-    <div class="section">
-      <h2>Candidate Dashboard</h2>
-      <p>Welcome, <span id="candidateName">Candidate</span></p>
-
-      <button type="button" class="login-btn" id="candidateLogoutBtn">
-        Logout
-      </button>
-    </div>
-
-    <div class="section">
-      <h2>Available Jobs</h2>
-      <div id="jobsList">
-        Loading jobs...
+      <div class="field">
+        <label for="userEmail">Email ID</label>
+        <input
+          type="email"
+          id="userEmail"
+          placeholder="Enter your email"
+          autocomplete="email"
+        >
       </div>
-    </div>
 
-    <div class="section">
-      <h2>My Applications</h2>
-      <div id="myApplications">
-        Your applications will appear here.
+      <div class="field">
+        <label for="userPassword">Password</label>
+        <input
+          type="password"
+          id="userPassword"
+          placeholder="Enter password"
+          autocomplete="current-password"
+        >
       </div>
-    </div>
 
-  </section>
+      <div class="field">
+        <label for="userMobile">Mobile Number</label>
+        <input
+          type="tel"
+          id="userMobile"
+          placeholder="Enter mobile number"
+          autocomplete="tel"
+        >
+      </div>
 
-  <!-- ADMIN AREA: HIDDEN BEFORE ADMIN LOGIN -->
-  <section id="adminDashboard" class="hidden">
+      <div class="button-row">
+        <button
+          type="button"
+          class="login-btn"
+          id="userLoginBtn"
+          onclick="window.innovexaLogin && window.innovexaLogin(document.getElementById('userEmail').value, document.getElementById('userPassword').value)"
+        >
+          Login
+        </button>
 
-    <div class="section">
-      <h2>Admin Panel</h2>
+        <button
+          type="button"
+          class="create-btn"
+          id="createAccountBtn"
+          onclick="window.innovexaRegister && window.innovexaRegister(document.getElementById('userEmail').value, document.getElementById('userPassword').value)"
+        >
+          Create Account
+        </button>
+      </div>
 
-      <p>Welcome, Admin</p>
-
-      <button type="button" class="admin-btn" id="adminLogoutBtn">
-        Admin Logout
+      <button type="button" class="forgot-btn" id="forgotPasswordBtn">
+        Forgot Password?
       </button>
-    </div>
 
-    <div class="section">
-      <h2>Post New Job</h2>
+      <p id="userMessage" class="message"></p>
+    </section>
 
-      <form id="jobForm">
+    <!-- ADMIN LOGIN -->
+    <section class="dashboard" id="adminLoginSection">
+      <h2>Admin Dashboard</h2>
+
+      <div class="field">
+        <label for="adminEmail">Admin Email ID</label>
+        <input
+          type="email"
+          id="adminEmail"
+          placeholder="Enter admin email"
+        >
+      </div>
+
+      <div class="field">
+        <label for="adminPassword">Password</label>
+        <input
+          type="password"
+          id="adminPassword"
+          placeholder="Enter admin password"
+        >
+      </div>
+
+      <button
+        type="button"
+        class="admin-btn"
+        id="adminLoginBtn"
+        onclick="window.innovexaAdminLogin && window.innovexaAdminLogin(document.getElementById('adminEmail').value, document.getElementById('adminPassword').value)"
+      >
+        Admin Login
+      </button>
+
+      <p id="adminMessage" class="message"></p>
+    </section>
+
+    <!-- CANDIDATE JOBS -->
+    <section id="candidateDashboard" class="hidden">
+      <div class="section">
+        <h2>Candidate Dashboard</h2>
+        <p>Welcome to INNOVEXA Jobs</p>
+        <button
+          type="button"
+          class="login-btn"
+          onclick="window.innovexaLogout && window.innovexaLogout()"
+        >
+          Logout
+        </button>
+      </div>
+
+      <div class="section">
+        <h2>Available Jobs</h2>
+        <div id="publicJobs">
+          Please login to view available jobs.
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>My Applications</h2>
+        <div id="myApplications">
+          Your applications will appear here.
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN PANEL -->
+    <section id="adminPanel" class="hidden">
+
+      <div class="section">
+        <h2>Admin Panel</h2>
+        <button
+          type="button"
+          class="admin-btn"
+          onclick="window.innovexaLogout && window.innovexaLogout()"
+        >
+          Admin Logout
+        </button>
+      </div>
+
+      <div class="section">
+        <h2>Post New Job</h2>
 
         <label for="jobTitle">Job Title</label>
-        <input id="jobTitle" required placeholder="Enter job title">
+        <input id="jobTitle" placeholder="Enter job title">
 
         <label for="companyName">Company Name</label>
-        <input id="companyName" required placeholder="Enter company name">
+        <input id="companyName" placeholder="Enter company name">
 
         <label for="jobLocation">Location</label>
-        <input id="jobLocation" required placeholder="Enter job location">
+        <input id="jobLocation" placeholder="Enter job location">
 
         <label for="jobSalary">Salary</label>
         <input id="jobSalary" placeholder="Enter salary">
@@ -378,43 +380,38 @@ footer {
         <label for="jobDescription">Job Description</label>
         <textarea
           id="jobDescription"
-          required
           rows="5"
           placeholder="Enter job details"
         ></textarea>
 
-        <button type="submit" class="login-btn">
+        <button type="button" class="login-btn" id="postJobBtn">
           Publish Job
         </button>
 
-      </form>
-
-      <p id="jobMessage" class="message"></p>
-    </div>
-
-    <div class="section">
-      <h2>Manage Jobs</h2>
-      <div id="adminJobsList">
-        Loading jobs...
+        <p id="jobMessage" class="message"></p>
       </div>
-    </div>
 
-    <div class="section">
-      <h2>Candidate Applications</h2>
-      <div id="adminApplications">
-        Loading applications...
+      <div class="section">
+        <h2>Manage Jobs</h2>
+        <div id="jobsList">Loading jobs...</div>
       </div>
-    </div>
 
-  </section>
+      <div class="section">
+        <h2>Candidate Applications</h2>
+        <div id="applicationsList">Loading applications...</div>
+      </div>
 
-</main>
+    </section>
 
-<footer>
-  <p>© INNOVEXA Jobs. All Rights Reserved.</p>
-</footer>
+  </main>
 
-<script type="module" src="./script.js"></script>
+  <!-- WEBSITE FOOTER -->
+  <footer>
+    <p>© 2026 INNOVEXA. All Rights Reserved.</p>
+    <p>Founder: Prithviraj Meena</p>
+  </footer>
+
+  <script type="module" src="./script.js"></script>
 
 </body>
 </html>
