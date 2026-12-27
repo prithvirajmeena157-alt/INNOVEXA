@@ -2,204 +2,358 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>INNOVEXA Jobs - Find Your Future</title>
-  <meta name="description" content="INNOVEXA Jobs - Find your dream job and build your future.">
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INNOVEXA Jobs</title>
 
-    body {
-      font-family: Arial, sans-serif;
-      background: #f4f7fb;
-      color: #172033;
-    }
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-    header {
-      background: #101d3a;
-      color: white;
-      padding: 20px;
-      text-align: center;
-    }
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f5fa;
+  color: #172033;
+}
 
-    header h1 {
-      font-size: 30px;
-      letter-spacing: 2px;
-    }
+header {
+  background: #101d3a;
+  color: white;
+  text-align: center;
+  padding: 25px 10px;
+}
 
-    header p {
-      margin-top: 8px;
-      color: #cbd5e1;
-    }
+header h1 {
+  font-size: 32px;
+  letter-spacing: 2px;
+}
 
-    .language-box {
-      text-align: right;
-      padding: 15px;
-      background: white;
-    }
+header p {
+  margin-top: 8px;
+}
 
-    .language-box select {
-      padding: 9px;
-      border-radius: 6px;
-      border: 1px solid #ccc;
-    }
+.language-box {
+  background: white;
+  padding: 15px;
+  text-align: right;
+}
 
-    .hero {
-      padding: 30px 15px;
-      text-align: center;
-    }
+select {
+  padding: 9px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
 
-    .hero h2 {
-      font-size: 26px;
-      margin-bottom: 12px;
-      color: #14264b;
-    }
+.hero {
+  text-align: center;
+  padding: 35px 15px;
+}
 
-    .hero p {
-      color: #64748b;
-      line-height: 1.6;
-    }
-  </style>
+.hero h2 {
+  color: #14264b;
+  font-size: 27px;
+  margin-bottom: 12px;
+}
+
+.banner {
+  max-width: 1000px;
+  margin: 10px auto;
+  padding: 55px 15px;
+  text-align: center;
+  color: white;
+  border-radius: 14px;
+  background: linear-gradient(135deg,#10244d,#1765a5);
+}
+
+.banner h2 {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.dashboard-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  padding: 25px 12px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 7px;
+  padding: 14px 20px;
+  font-size: 16px;
+}
+
+.user-btn {
+  background: #1765c0;
+  color: white;
+}
+
+.admin-btn {
+  background: #14213d;
+  color: white;
+}
+
+.panel {
+  display: none;
+  background: white;
+  max-width: 480px;
+  margin: 20px auto;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px #0002;
+}
+
+.panel h2 {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.panel input {
+  width: 100%;
+  padding: 14px;
+  margin-top: 13px;
+  border: 1px solid #ccd2dc;
+  border-radius: 7px;
+  font-size: 15px;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.action-buttons button {
+  flex: 1;
+  color: white;
+}
+
+.login-btn {
+  background: #1765c0;
+}
+
+.create-btn {
+  background: #159447;
+}
+
+.forgot {
+  text-align: center;
+  margin-top: 17px;
+}
+
+.forgot a {
+  color: #1765c0;
+  text-decoration: none;
+}
+
+hr {
+  margin: 30px 0;
+  border: 0;
+  border-top: 1px solid #ddd;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  background: #101d3a;
+  color: white;
+  margin-top: 35px;
+}
+</style>
 </head>
+
 <body>
 
-  <header>
-    <h1>INNOVEXA</h1>
-    <p>Welcome to INNOVEXA Jobs</p>
-  </header>
-  <div class="language-box">
-    <label for="language">Language / भाषा:</label>
-    <select id="language">
-      <option value="en">English</option>
-      <option value="hi">हिंदी</option>
-    </select>
+<header>
+  <h1>INNOVEXA</h1>
+  <p>Welcome to INNOVEXA Jobs</p>
+</header>
+
+<div class="language-box">
+  Language / भाषा:
+  <select id="language" onchange="changeLanguage()">
+    <option value="en">English</option>
+    <option value="hi">हिंदी</option>
+  </select>
+</div>
+
+<section class="hero">
+  <h2 id="welcomeTitle">Welcome to INNOVEXA</h2>
+  <p id="welcomeText">
+    Find Your Dream Job and Build Your Future
+  </p>
+</section>
+
+<section class="banner">
+  <h2>Your Future Starts Here</h2>
+  <p>Explore Opportunities. Build Your Career.</p>
+</section>
+
+<div class="dashboard-buttons">
+
+  <button class="user-btn"
+    onclick="showDashboard('userDashboard')">
+    User Dashboard
+  </button>
+
+  <button class="admin-btn"
+    onclick="showDashboard('adminDashboard')">
+    Admin Dashboard
+  </button>
+
+</div>
+
+<!-- USER DASHBOARD -->
+
+<section class="panel" id="userDashboard">
+
+  <h2>User Dashboard</h2>
+
+  <input type="email"
+    placeholder="Enter Gmail ID"
+    id="userEmail">
+
+  <input type="password"
+    placeholder="Enter Password"
+    id="userPassword">
+
+  <input type="tel"
+    placeholder="Enter Mobile Number"
+    id="userMobile">
+
+  <div class="action-buttons">
+
+    <button class="login-btn"
+      onclick="userLogin()">
+      Login
+    </button>
+
+    <button class="create-btn"
+      onclick="createAccount()">
+      Create Account
+    </button>
+
   </div>
 
-  <section class="hero">
-    <h2>Welcome to INNOVEXA</h2>
-    <p>Find Your Dream Job and Build Your Future</p>
-  </section>
+  <p class="forgot">
+    <a href="#" onclick="forgotPassword(event)">
+      Forgot Password?
+    </a>
+  </p>
 
-  <section style="padding:20px; text-align:center;">
-    <div style="
-      background:linear-gradient(135deg,#10244d,#1765a5);
-      color:white;
-      padding:45px 15px;
-      border-radius:14px;
-      max-width:1000px;
-      margin:auto;
-    ">
-      <h2 style="font-size:30px;">Your Future Starts Here</h2>
-      <p style="margin-top:15px;">
-        Explore Opportunities. Build Your Career.
-      </p>
-    </div>
-  </section>
+  <hr>
 
-  <section style="
-    display:flex;
-    justify-content:center;
-    flex-wrap:wrap;
-    gap:20px;
-    padding:25px 15px;
-  ">
-    <button onclick="showUserDashboard()" style="
-      background:#1765c0;
-      color:white;
-      border:0;
-      padding:16px 30px;
-      border-radius:8px;
-      font-size:17px;
-      cursor:pointer;
-    ">
-      User Dashboard
-    </button>
+  <h2>User Admin</h2>
 
-    <button onclick="showAdminDashboard()" style="
-      background:#14213d;
-      color:white;
-      border:0;
-      padding:16px 30px;
-      border-radius:8px;
-      font-size:17px;
-      cursor:pointer;
-    ">
-      Admin Dashboard
-    </button>
-  </section>
-  
-  <section id="userDashboard" style="
-    display:none;
-    max-width:500px;
-    margin:25px auto;
-    padding:25px;
-    background:white;
-    border-radius:12px;
-    box-shadow:0 3px 15px #0002;
-  ">
-    <h2 style="text-align:center;color:#1765c0;">
-      User Dashboard
-    </h2>
+  <input type="email"
+    placeholder="Admin Email ID"
+    id="adminEmail">
 
-    <h3 style="margin-top:20px;">User Login</h3>
+  <input type="tel"
+    placeholder="Admin Mobile Number"
+    id="adminMobile">
 
-    <form id="userLoginForm">
-      <input type="email" id="userEmail"
-        placeholder="Enter Email Address" required
-        style="width:100%;padding:13px;margin-top:15px;">
+  <input type="password"
+    placeholder="Admin Password"
+    id="adminPassword">
 
-      <input type="tel" id="userMobile"
-        placeholder="Enter Mobile Number" required
-        style="width:100%;padding:13px;margin-top:12px;">
+  <button class="admin-btn"
+    style="width:100%;margin-top:16px;"
+    onclick="adminLogin()">
+    Login
+  </button>
 
-      <input type="password" id="userPassword"
-        placeholder="Enter Password" required
-        style="width:100%;padding:13px;margin-top:12px;">
+</section>
 
-      <p style="text-align:right;margin-top:12px;">
-        <a href="#" onclick="forgotPassword()">
-          Forgot Password?
-        </a>
-      </p>
+<!-- ADMIN DASHBOARD -->
 
-      <button type="submit" style="
-        width:100%;padding:13px;margin-top:15px;
-        background:#1765c0;color:white;border:0;
-        border-radius:7px;font-size:16px;">
-        Login
-      </button>
-    </form>
+<section class="panel" id="adminDashboard">
 
-    <hr style="margin:25px 0;">
+  <h2>Admin Dashboard</h2>
 
-    <h3>Create New Account</h3>
+  <input type="email"
+    placeholder="Admin Email ID"
+    id="mainAdminEmail">
 
-    <form id="userRegisterForm">
-      <input type="text" id="registerName"
-        placeholder="Full Name" required
-        style="width:100%;padding:13px;margin-top:15px;">
+  <input type="password"
+    placeholder="Admin Password"
+    id="mainAdminPassword">
 
-      <input type="email" id="registerEmail"
-        placeholder="Email Address" required
-        style="width:100%;padding:13px;margin-top:12px;">
+  <input type="tel"
+    placeholder="Mobile Number"
+    id="mainAdminMobile">
 
-      <input type="tel" id="registerMobile"
-        placeholder="Mobile Number" required
-        style="width:100%;padding:13px;margin-top:12px;">
+  <button class="admin-btn"
+    style="width:100%;margin-top:16px;"
+    onclick="adminLogin()">
+    Admin Login
+  </button>
 
-      <input type="password" id="registerPassword"
-        placeholder="Create Password" required
-        style="width:100%;padding:13px;margin-top:12px;">
+</section>
 
-      <button type="submit" style="
-        width:100%;padding:13px;margin-top:18px;
-        background:#159447;color:white;border:0;
-        border-radius:7px;font-size:16px;">
-        Create Account
-      </button>
-    </form>
-  </section>
+<footer>
+  <h3>INNOVEXA JOBS</h3>
+  <p>Build Your Future With Us</p>
+  <p style="margin-top:10px;">
+    © 2026 INNOVEXA. All Rights Reserved.
+  </p>
+</footer>
+
+<script>
+
+function showDashboard(id) {
+  document.getElementById("userDashboard").style.display = "none";
+  document.getElementById("adminDashboard").style.display = "none";
+
+  document.getElementById(id).style.display = "block";
+
+  document.getElementById(id).scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function userLogin() {
+  alert("Firebase authentication will be connected in the next step.");
+}
+
+function createAccount() {
+  alert("Account registration will be connected in the next step.");
+}
+
+function forgotPassword(event) {
+  event.preventDefault();
+  alert("Password recovery will be connected with Firebase.");
+}
+
+function adminLogin() {
+  alert("Secure Admin authentication will be connected in the next step.");
+}
+
+function changeLanguage() {
+  const lang = document.getElementById("language").value;
+
+  if (lang === "hi") {
+    document.getElementById("welcomeTitle").innerText =
+      "INNOVEXA में आपका स्वागत है";
+
+    document.getElementById("welcomeText").innerText =
+      "अपनी पसंद की नौकरी खोजें और अपना भविष्य बनाएँ";
+  } else {
+    document.getElementById("welcomeTitle").innerText =
+      "Welcome to INNOVEXA";
+
+    document.getElementById("welcomeText").innerText =
+      "Find Your Dream Job and Build Your Future";
+  }
+}
+
+</script>
+
+</body>
+</html>
