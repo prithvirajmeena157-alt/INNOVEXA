@@ -14,68 +14,51 @@
 
 body {
   font-family: Arial, sans-serif;
-  background: #fff;
   color: #222;
+  background: white;
 }
 
 .home-image {
   width: 100%;
-  height: auto;
   display: block;
+  height: auto;
 }
 
 header {
   background: #111827;
-  padding: 15px 10px;
-  text-align: center;
+  padding: 15px 8px;
 }
 
 nav {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
 }
 
-nav a {
+nav button {
+  background: transparent;
   color: white;
-  text-decoration: none;
-  padding: 10px 13px;
-  font-size: 14px;
+  border: none;
+  padding: 10px;
   cursor: pointer;
+  font-size: 14px;
 }
 
-nav a:hover {
+nav button:hover {
   background: #eab308;
   color: #111;
-  border-radius: 5px;
 }
 
-.account {
+.account, #loginBox, #protectedSection {
   text-align: center;
-  padding: 30px 15px;
-}
-
-.account h2 {
-  color: #111827;
-  margin-bottom: 12px;
-}
-
-.account button {
-  background: #eab308;
-  border: none;
-  padding: 12px 22px;
-  margin: 8px;
-  border-radius: 5px;
-  font-weight: bold;
-  cursor: pointer;
+  padding: 25px 15px;
 }
 
 #loginBox {
   display: none;
-  max-width: 380px;
-  margin: 25px auto;
-  padding: 22px;
+  max-width: 400px;
+  margin: 20px auto;
   border: 1px solid #ddd;
   border-radius: 10px;
 }
@@ -86,6 +69,27 @@ nav a:hover {
   margin: 10px 0;
   border: 1px solid #ccc;
   border-radius: 5px;
+}
+
+.action {
+  background: #eab308;
+  border: none;
+  padding: 12px 20px;
+  margin: 8px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#protectedSection {
+  display: none;
+  min-height: 180px;
+}
+
+#message {
+  margin-top: 12px;
+  color: #b91c1c;
+  overflow-wrap: anywhere;
 }
 
 footer {
@@ -99,73 +103,202 @@ footer {
 
 <body>
 
-<img
-  class="home-image"
-  src="file_0000000066f89211aca7b4f879999d69.png"
-  alt="INNOVEXA Jobs Homepage"
->
+<img class="home-image"
+src="file_0000000066f89211aca7b4f879999d69.png"
+alt="INNOVEXA Jobs Homepage">
 
 <header>
 <nav>
-<a href="#" onclick="showLogin()">Home</a>
-<a href="#" onclick="showLogin()">Login</a>
-<a href="#" onclick="showLogin()">Jobs</a>
-<a href="#" onclick="showLogin()">About</a>
-<a href="#" onclick="showLogin()">Careers</a>
-<a href="#" onclick="showLogin()">Contact</a>
-<a href="#" onclick="showLogin()">Apply Now</a>
-<a href="#" onclick="showLogin()">Dashboard</a>
+<button onclick="openSection('Home')">Home</button>
+<button onclick="openSection('Jobs')">Jobs</button>
+<button onclick="openSection('About')">About</button>
+<button onclick="openSection('Careers')">Careers</button>
+<button onclick="openSection('Contact')">Contact</button>
+<button onclick="openSection('Apply Now')">Apply Now</button>
+<button onclick="showLogin()">Login</button>
+<button onclick="showRegister()">Create New Account</button>
+<button id="logoutButton" onclick="logout()" style="display:none">Logout</button>
 </nav>
 </header>
 
 <section class="account">
 <h2>Welcome to INNOVEXA Jobs</h2>
 <p>Find Your Dream Job With INNOVEXA</p>
-
-<button onclick="showLogin()">Login</button>
-<button onclick="showRegister()">Create New Account</button>
+<button class="action" onclick="showLogin()">Login</button>
+<button class="action" onclick="showRegister()">Create New Account</button>
 </section>
 
-<div id="loginBox">
+<section id="loginBox">
 <h2 id="formTitle">Login</h2>
 
-<input type="email" id="email" placeholder="Enter Email / User ID">
+<input type="email" id="email"
+placeholder="Enter Email Address">
 
-<input type="password" id="password" placeholder="Enter Password">
+<input type="password" id="password"
+placeholder="Enter Password">
 
-<button onclick="submitAccount()">Continue</button>
+<button class="action" id="submitButton"
+onclick="submitAccount()">Login</button>
 
-<p id="formMessage"></p>
-</div>
+<p id="message"></p>
+
+<p style="margin-top:12px">
+<button onclick="resetPassword()">
+Forgot Password?
+</button>
+</p>
+</section>
+
+<section id="protectedSection">
+<h2 id="sectionTitle">Welcome</h2>
+<p id="userInfo"></p>
+<p id="sectionContent">
+You are successfully logged in.
+</p>
+</section>
 
 <footer>
 <p>© 2026 INNOVEXA Jobs. All Rights Reserved.</p>
 </footer>
 
-<script>
-let currentMode = "login";
+<script type="module">
 
-function showLogin() {
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged,
+  sendPasswordResetEmail
+}
+from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDki1O4FWA3pw40f87UmHHiC8I2f-WC3Kw",
+  authDomain: "innovexa-2039c.firebaseapp.com",
+  projectId: "innovexa-2039c",
+  storageBucket: "innovexa-2039c.firebasestorage.app",
+  messagingSenderId: "269631914427",
+  appId: "1:269631914427:web:2e37454445db7a34f6049e"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+let currentMode = "login";
+let currentUser = null;
+
+window.showLogin = function() {
   currentMode = "login";
   document.getElementById("loginBox").style.display = "block";
-  document.getElementById("formTitle").innerText = "Login";
-  document.getElementById("formMessage").innerText =
-    "Please login to continue.";
-}
+  document.getElementById("formTitle").textContent = "Login";
+  document.getElementById("submitButton").textContent = "Login";
+  document.getElementById("message").textContent = "";
+  document.getElementById("password").value = "";
+  document.getElementById("loginBox").scrollIntoView();
+};
 
-function showRegister() {
+window.showRegister = function() {
   currentMode = "register";
   document.getElementById("loginBox").style.display = "block";
-  document.getElementById("formTitle").innerText =
-    "Create New Account";
-  document.getElementById("formMessage").innerText =
-    "Register your account to continue.";
-}
+  document.getElementById("formTitle").textContent = "Create New Account";
+  document.getElementById("submitButton").textContent = "Register";
+  document.getElementById("message").textContent = "";
+  document.getElementById("password").value = "";
+  document.getElementById("loginBox").scrollIntoView();
+};
 
-function submitAccount() {
-  document.getElementById("formMessage").innerText =
-    "Firebase Authentication connection is the next step.";
-}
+window.submitAccount = async function() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const message = document.getElementById("message");
+
+  if (!email || !password) {
+    message.textContent = "Please enter email and password.";
+    return;
+  }
+
+  if (password.length < 6) {
+    message.textContent = "Password must be at least 6 characters.";
+    return;
+  }
+
+  message.textContent = "Please wait...";
+
+  try {
+    if (currentMode === "register") {
+      await createUserWithEmailAndPassword(auth, email, password);
+      message.textContent = "Account created successfully!";
+    } else {
+      await signInWithEmailAndPassword(auth, email, password);
+      message.textContent = "Login successful!";
+    }
+  } catch (error) {
+    message.textContent = error.message;
+  }
+};
+
+window.resetPassword = async function() {
+  const email = document.getElementById("email").value.trim();
+  const message = document.getElementById("message");
+
+  if (!email) {
+    message.textContent = "Please enter your email first.";
+    return;
+  }
+
+  try {
+    await sendPasswordResetEmail(auth, email);
+    message.textContent = "Password reset email sent. Check your inbox.";
+  } catch (error) {
+    message.textContent = error.message;
+  }
+};
+
+window.logout = async function() {
+  try {
+    await signOut(auth);
+    document.getElementById("loginBox").style.display = "none";
+  } catch (error) {
+    alert(error.message);
+  }
+};
+
+window.openSection = function(section) {
+  if (!currentUser) {
+    showLogin();
+    document.getElementById("message").textContent =
+      "Please login before opening " + section + ".";
+    return;
+  }
+
+  document.getElementById("loginBox").style.display = "none";
+  document.getElementById("protectedSection").style.display = "block";
+  document.getElementById("sectionTitle").textContent = section;
+  document.getElementById("sectionContent").textContent =
+    section + " section will be added next.";
+  document.getElementById("protectedSection").scrollIntoView();
+};
+
+onAuthStateChanged(auth, (user) => {
+  currentUser = user;
+
+  document.getElementById("logoutButton").style.display =
+    user ? "inline-block" : "none";
+
+  document.getElementById("userInfo").textContent =
+    user ? "Logged in as: " + user.email : "";
+
+  if (user) {
+    document.getElementById("loginBox").style.display = "none";
+  } else {
+    document.getElementById("protectedSection").style.display = "none";
+  }
+});
+
 </script>
 
 </body>
