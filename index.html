@@ -1,32 +1,172 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>INNOVEXA Jobs</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-    html, body {
-      width: 100%;
-      min-height: 100%;
-      background: #fff;
-    }
-    img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INNOVEXA Jobs</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #fff;
+  color: #222;
+}
+
+.home-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+header {
+  background: #111827;
+  padding: 15px 10px;
+  text-align: center;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  padding: 10px 13px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+nav a:hover {
+  background: #eab308;
+  color: #111;
+  border-radius: 5px;
+}
+
+.account {
+  text-align: center;
+  padding: 30px 15px;
+}
+
+.account h2 {
+  color: #111827;
+  margin-bottom: 12px;
+}
+
+.account button {
+  background: #eab308;
+  border: none;
+  padding: 12px 22px;
+  margin: 8px;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#loginBox {
+  display: none;
+  max-width: 380px;
+  margin: 25px auto;
+  padding: 22px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+}
+
+#loginBox input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+footer {
+  background: #111827;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+</style>
 </head>
+
 <body>
-  <img
-    src="file_0000000066f89211aca7b4f879999d69.png"
-    alt="INNOVEXA Jobs Homepage"
-  >
+
+<img
+  class="home-image"
+  src="file_0000000066f89211aca7b4f879999d69.png"
+  alt="INNOVEXA Jobs Homepage"
+>
+
+<header>
+<nav>
+<a href="#" onclick="showLogin()">Home</a>
+<a href="#" onclick="showLogin()">Login</a>
+<a href="#" onclick="showLogin()">Jobs</a>
+<a href="#" onclick="showLogin()">About</a>
+<a href="#" onclick="showLogin()">Careers</a>
+<a href="#" onclick="showLogin()">Contact</a>
+<a href="#" onclick="showLogin()">Apply Now</a>
+<a href="#" onclick="showLogin()">Dashboard</a>
+</nav>
+</header>
+
+<section class="account">
+<h2>Welcome to INNOVEXA Jobs</h2>
+<p>Find Your Dream Job With INNOVEXA</p>
+
+<button onclick="showLogin()">Login</button>
+<button onclick="showRegister()">Create New Account</button>
+</section>
+
+<div id="loginBox">
+<h2 id="formTitle">Login</h2>
+
+<input type="email" id="email" placeholder="Enter Email / User ID">
+
+<input type="password" id="password" placeholder="Enter Password">
+
+<button onclick="submitAccount()">Continue</button>
+
+<p id="formMessage"></p>
+</div>
+
+<footer>
+<p>© 2026 INNOVEXA Jobs. All Rights Reserved.</p>
+</footer>
+
+<script>
+let currentMode = "login";
+
+function showLogin() {
+  currentMode = "login";
+  document.getElementById("loginBox").style.display = "block";
+  document.getElementById("formTitle").innerText = "Login";
+  document.getElementById("formMessage").innerText =
+    "Please login to continue.";
+}
+
+function showRegister() {
+  currentMode = "register";
+  document.getElementById("loginBox").style.display = "block";
+  document.getElementById("formTitle").innerText =
+    "Create New Account";
+  document.getElementById("formMessage").innerText =
+    "Register your account to continue.";
+}
+
+function submitAccount() {
+  document.getElementById("formMessage").innerText =
+    "Firebase Authentication connection is the next step.";
+}
+</script>
+
 </body>
 </html>
