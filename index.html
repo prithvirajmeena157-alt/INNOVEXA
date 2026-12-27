@@ -7,7 +7,7 @@
 <title>INNOVEXA Jobs</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;color:#222;background:white}
+body{font-family:Arial,sans-serif;color:#222;background:#fff}
 .home-image{width:100%;display:block;height:auto}
 header{background:#111827;padding:15px 8px}
 nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
@@ -20,10 +20,13 @@ nav button:hover{background:#eab308;color:#111}
 #protectedSection{display:none;min-height:180px}
 #adminDashboard{display:none;max-width:700px;margin:20px auto;padding:20px;border:1px solid #ddd;border-radius:10px}
 #adminDashboard input,#adminDashboard textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:5px;font-size:15px}
-#adminDashboard textarea{min-height:130px;resize:vertical}
-#message{margin-top:12px;color:#b91c1c;overflow-wrap:anywhere}
-#jobMessage{margin:12px 0;overflow-wrap:anywhere}
-footer{background:#111827;color:white;text-align:center;padding:20px}
+#adminDashboard textarea{min-height:130px}
+#jobsSection{display:none;max-width:850px;margin:25px auto;padding:15px}
+.job-card{border:1px solid #ddd;border-radius:10px;padding:18px;margin:15px 0;box-shadow:0 2px 6px #ddd}
+.job-card h3{color:#111827;margin-bottom:10px}
+.job-card p{margin:8px 0;overflow-wrap:anywhere}
+#message,#jobMessage,#jobsMessage{margin:12px 0;overflow-wrap:anywhere}
+footer{background:#111827;color:white;text-align:center;padding:20px;margin-top:30px}
 </style>
 </head>
 <body>
@@ -65,13 +68,18 @@ footer{background:#111827;color:white;text-align:center;padding:20px}
 <section id="protectedSection">
 <h2 id="sectionTitle">Welcome</h2>
 <p id="userInfo"></p>
-<p id="sectionContent">You are successfully logged in.</p>
+<p id="sectionContent"></p>
+</section>
+
+<section id="jobsSection">
+<h2>Available Jobs at INNOVEXA</h2>
+<p id="jobsMessage">Loading jobs...</p>
+<div id="jobsList"></div>
 </section>
 
 <section id="adminDashboard">
 <h2>INNOVEXA Admin Dashboard</h2>
 <p id="adminInfo"></p>
-
 <hr style="margin:20px 0">
 <h3>Post New Job</h3>
 <p style="margin:10px 0">Enter the job details below.</p>
@@ -80,7 +88,7 @@ footer{background:#111827;color:white;text-align:center;padding:20px}
 <input id="jobTitle" type="text" placeholder="Job Title" required>
 <input id="companyName" type="text" placeholder="Company Name" required>
 <input id="jobLocation" type="text" placeholder="Job Location" required>
-<input id="jobSalary" type="text" placeholder="Salary (e.g. ₹15,000 - ₹25,000)" required>
+<input id="jobSalary" type="text" placeholder="Salary" required>
 <textarea id="jobDescription" placeholder="Job Description" required></textarea>
 <button class="action" type="submit" id="postJobButton">Publish Job</button>
 </form>
@@ -112,6 +120,10 @@ getDoc,
 setDoc,
 addDoc,
 collection,
+getDocs,
+query,
+where,
+orderBy,
 serverTimestamp
 }
 from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
@@ -193,7 +205,7 @@ return;
 }
 try{
 await sendPasswordResetEmail(auth,email);
-document.getElementById("message").textContent = "Password reset email sent. Check your inbox.";
+document.getElementById("message").textContent = "Password reset email sent.";
 }catch(error){
 document.getElementById("message").textContent = error.message;
 }
@@ -205,20 +217,32 @@ await signOut(auth);
 document.getElementById("loginBox").style.display = "none";
 document.getElementById("adminDashboard").style.display = "none";
 document.getElementById("protectedSection").style.display = "none";
+document.getElementById("jobsSection").style.display = "none";
 }catch(error){
 alert(error.message);
 }
 };
 
-window.openSection = function(section){
+window.openSection = async function(section){
 if(!currentUser){
 showLogin();
 document.getElementById("message").textContent =
 "Please login before opening " + section + ".";
 return;
 }
-document.getElementById("adminDashboard").style.display = "none";
+
 document.getElementById("loginBox").style.display = "none";
+document.getElementById("protectedSection").style.display = "none";
+document.getElementById("jobsSection").style.display = "none";
+document.getElementById("adminDashboard").style.display = "none";
+
+if(section === "Jobs"){
+document.getElementById("jobsSection").style.display = "block";
+document.getElementById("jobsSection").scrollIntoView();
+await loadJobs();
+return;
+}
+
 document.getElementById("protectedSection").style.display = "block";
 document.getElementById("sectionTitle").textContent = section;
 document.getElementById("sectionContent").textContent =
@@ -228,14 +252,10 @@ document.getElementById("protectedSection").scrollIntoView();
 
 async function checkUserRole(user){
 try{
-const userRef = doc(db,"users",user.uid);
-const userSnap = await getDoc(userRef);
-
-if(userSnap.exists()){
-currentRole = userSnap.data().role || "candidate";
-}else{
-currentRole = "candidate";
-}
+const userSnap = await getDoc(doc(db,"users",user.uid));
+currentRole = userSnap.exists()
+? userSnap.data().role || "candidate"
+: "candidate";
 
 document.getElementById("adminDashboard").style.display =
 currentRole === "admin" ? "block" : "none";
@@ -247,6 +267,59 @@ currentRole === "admin" ? "Admin account: " + user.email : "";
 currentRole = "candidate";
 document.getElementById("adminDashboard").style.display = "none";
 console.error("Role check failed:",error);
+}
+}
+
+async function loadJobs(){
+const jobsList = document.getElementById("jobsList");
+const jobsMessage = document.getElementById("jobsMessage");
+
+jobsList.replaceChildren();
+jobsMessage.textContent = "Loading jobs...";
+
+try{
+const jobsQuery = query(
+collection(db,"jobs"),
+where("status","==","published"),
+orderBy("createdAt","desc")
+);
+
+const snapshot = await getDocs(jobsQuery);
+
+if(snapshot.empty){
+jobsMessage.textContent = "No jobs available right now.";
+return;
+}
+
+jobsMessage.textContent = snapshot.size + " job(s) available.";
+
+snapshot.forEach((jobDoc)=>{
+const job = jobDoc.data();
+
+const card = document.createElement("div");
+card.className = "job-card";
+
+const title = document.createElement("h3");
+title.textContent = job.title || "Untitled Job";
+
+const company = document.createElement("p");
+company.textContent = "Company: " + (job.company || "Not specified");
+
+const location = document.createElement("p");
+location.textContent = "Location: " + (job.location || "Not specified");
+
+const salary = document.createElement("p");
+salary.textContent = "Salary: " + (job.salary || "Not specified");
+
+const description = document.createElement("p");
+description.textContent = "Description: " + (job.description || "");
+
+card.append(title,company,location,salary,description);
+jobsList.appendChild(card);
+});
+
+}catch(error){
+jobsMessage.textContent = "Could not load jobs: " + error.message;
 }
 }
 
@@ -262,14 +335,14 @@ return;
 }
 
 const job = {
-title: document.getElementById("jobTitle").value.trim(),
-company: document.getElementById("companyName").value.trim(),
-location: document.getElementById("jobLocation").value.trim(),
-salary: document.getElementById("jobSalary").value.trim(),
-description: document.getElementById("jobDescription").value.trim(),
-status: "published",
-createdAt: serverTimestamp(),
-postedBy: currentUser.uid
+title:document.getElementById("jobTitle").value.trim(),
+company:document.getElementById("companyName").value.trim(),
+location:document.getElementById("jobLocation").value.trim(),
+salary:document.getElementById("jobSalary").value.trim(),
+description:document.getElementById("jobDescription").value.trim(),
+status:"published",
+createdAt:serverTimestamp(),
+postedBy:currentUser.uid
 };
 
 if(!job.title || !job.company || !job.location || !job.salary || !job.description){
@@ -311,6 +384,7 @@ document.getElementById("userInfo").textContent = "";
 document.getElementById("adminInfo").textContent = "";
 document.getElementById("adminDashboard").style.display = "none";
 document.getElementById("protectedSection").style.display = "none";
+document.getElementById("jobsSection").style.display = "none";
 }
 });
 </script>
