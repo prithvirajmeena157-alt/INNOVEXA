@@ -7,416 +7,414 @@
 <title>INNOVEXA Jobs</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f2f5fa;color:#172033}
-header{background:#14213d;color:white;text-align:center;padding:25px}
-header h1{font-size:32px;letter-spacing:2px}
-header p{margin-top:8px}
-.language{text-align:right;background:white;padding:12px}
-.language select{padding:8px}
-.hero{text-align:center;padding:28px 12px}
-.banner{margin:10px auto;max-width:1000px;background:linear-gradient(135deg,#10244d,#1765a5);color:white;text-align:center;padding:45px 12px;border-radius:12px}
-.banner h2{margin-bottom:12px}
-.dashboard-buttons{display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px}
-.dashboard-buttons button{width:100%;max-width:430px;padding:15px;border:0;border-radius:8px;font-size:17px;cursor:pointer}
-.user-btn{background:#1765c0;color:white}
-.admin-btn{background:#14213d;color:white}
-.panel{background:white;max-width:480px;margin:20px auto;padding:22px;border-radius:12px;box-shadow:0 3px 15px #0002}
-.panel h2{color:#d4a900;text-align:center;font-size:25px;margin-bottom:18px}
-.panel input,.panel textarea{width:100%;padding:13px;margin:7px 0;border:1px solid #ccd2dc;border-radius:7px;font-size:15px}
-.actions{display:flex;gap:10px;margin-top:12px}
-.actions button{flex:1;padding:13px;border:0;border-radius:7px;color:white;font-size:15px;cursor:pointer}
-.login{background:#1765c0}
-.create{background:#159447}
-.forgot{text-align:center;margin-top:17px}
-a{color:#1765c0}
-.hidden{display:none!important}
-.status{text-align:center;margin:12px 0;color:#1765c0;overflow-wrap:anywhere}
-.job{border:1px solid #ddd;border-radius:8px;padding:15px;margin:12px 0}
-.job h3{margin-bottom:8px}
-.job button{padding:9px;margin-top:10px;border:0;border-radius:6px;background:#1765c0;color:white}
-footer{text-align:center;background:#14213d;color:white;padding:25px;margin-top:30px}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f5f9;
+  color: #172033;
+}
+
+header {
+  background: #102c55;
+  color: white;
+  text-align: center;
+  padding: 18px 10px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 30px;
+  letter-spacing: 2px;
+}
+
+header p {
+  margin-bottom: 0;
+}
+
+.hero {
+  width: 100%;
+  background: white;
+  padding: 10px;
+  text-align: center;
+}
+
+.hero img {
+  width: 100%;
+  max-width: 1200px;
+  height: auto;
+  max-height: 550px;
+  object-fit: contain;
+  display: block;
+  margin: auto;
+}
+
+.language {
+  text-align: right;
+  padding: 12px 4%;
+}
+
+.language select {
+  padding: 9px;
+  border-radius: 6px;
+}
+
+.container {
+  width: 92%;
+  max-width: 650px;
+  margin: 10px auto 35px;
+}
+
+.dashboard {
+  background: #ffdf38;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  box-shadow: 0 3px 12px #00000015;
+}
+
+.dashboard h2 {
+  color: #111827;
+  text-align: center;
+  margin: 0 0 20px;
+  font-size: 24px;
+}
+
+.field {
+  margin-bottom: 14px;
+}
+
+.field label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.field input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: white;
+  font-size: 15px;
+}
+
+.button-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+button {
+  padding: 12px 15px;
+  border: none;
+  border-radius: 7px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.button-row button {
+  flex: 1;
+}
+
+.login-btn {
+  background: #2563eb;
+  color: white;
+}
+
+.create-btn {
+  background: #15803d;
+  color: white;
+}
+
+.admin-btn {
+  background: #172033;
+  color: white;
+  width: 100%;
+}
+
+.forgot-btn {
+  display: block;
+  margin: 12px auto 0;
+  background: transparent;
+  color: #172033;
+  text-decoration: underline;
+}
+
+.message {
+  text-align: center;
+  margin-top: 12px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.section {
+  background: white;
+  border-radius: 12px;
+  padding: 18px;
+  margin: 20px 0;
+  box-shadow: 0 2px 10px #00000012;
+}
+
+.section h2 {
+  text-align: center;
+}
+
+.section input,
+.section textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 6px 0 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+}
+
+.job-card {
+  border: 1px solid #ddd;
+  padding: 14px;
+  border-radius: 8px;
+  margin: 12px 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+footer {
+  background: #102c55;
+  color: white;
+  text-align: center;
+  padding: 18px;
+}
+
+@media(max-width:480px) {
+  .dashboard {
+    padding: 15px;
+  }
+
+  .button-row button {
+    font-size: 13px;
+    padding: 12px 6px;
+  }
+}
 </style>
 </head>
 
 <body>
 
 <header>
-<h1>INNOVEXA</h1>
-<p>Welcome to INNOVEXA Jobs</p>
+  <h1>INNOVEXA</h1>
+  <p>Welcome to INNOVEXA Jobs</p>
 </header>
 
-<div class="language">
-<select id="language" onchange="changeLanguage()">
-<option value="en">English</option>
-<option value="hi">हिंदी</option>
-</select>
-</div>
-
+<!-- ORIGINAL INNOVEXA PHOTO -->
 <section class="hero">
-<h2 id="welcome">Welcome to INNOVEXA</h2>
-<p id="tagline">Find Your Dream Job and Build Your Future</p>
+  <img
+    src="innovexa-banner.png"
+    alt="INNOVEXA Jobs Banner"
+    id="homeBanner"
+  >
 </section>
 
-<div class="banner">
-<h2>YOUR FUTURE STARTS HERE</h2>
-<p>Explore Opportunities. Build Your Career.</p>
+<div class="language">
+  <select id="languageSelect">
+    <option value="en">English</option>
+    <option value="hi">हिंदी</option>
+  </select>
 </div>
 
-<div class="dashboard-buttons">
-<button class="user-btn" onclick="show('userPanel')">
-USER DASHBOARD
-</button>
-<button class="admin-btn" onclick="show('adminPanel')">
-ADMIN DASHBOARD
-</button>
-</div>
+<main class="container">
 
-<!-- USER DASHBOARD -->
-<section class="panel" id="userPanel">
-<h2>USER DASHBOARD</h2>
+  <!-- USER DASHBOARD: ONLY ONE -->
+  <section class="dashboard" id="userDashboard">
 
-<input type="email" id="userEmail" placeholder="Email / Gmail ID">
-<input type="password" id="userPassword" placeholder="Password">
-<input type="tel" id="userMobile" placeholder="Mobile Number">
+    <h2>User Dashboard</h2>
 
-<div class="actions">
-<button class="login" onclick="userLogin()">LOGIN</button>
-<button class="create" onclick="registerUser()">CREATE ACCOUNT</button>
-</div>
+    <div class="field">
+      <label for="userEmail">Email ID</label>
+      <input
+        type="email"
+        id="userEmail"
+        placeholder="Enter your email"
+        autocomplete="email"
+        required
+      >
+    </div>
 
-<p class="forgot">
-<a href="#" onclick="forgotPassword(event)">FORGOT PASSWORD?</a>
-</p>
+    <div class="field">
+      <label for="userPassword">Password</label>
+      <input
+        type="password"
+        id="userPassword"
+        placeholder="Enter password"
+        autocomplete="current-password"
+        required
+      >
+    </div>
 
-<p class="status" id="userMessage"></p>
-</section>
+    <div class="field">
+      <label for="userMobile">Mobile Number</label>
+      <input
+        type="tel"
+        id="userMobile"
+        placeholder="Enter mobile number"
+        autocomplete="tel"
+      >
+    </div>
 
-<!-- ADMIN DASHBOARD -->
-<section class="panel" id="adminPanel">
-<h2>ADMIN DASHBOARD</h2>
+    <div class="button-row">
+      <button type="button" class="login-btn" id="userLoginBtn">
+        Login
+      </button>
 
-<input type="email" id="adminEmail" placeholder="Admin Email ID">
-<input type="password" id="adminPassword" placeholder="Admin Password">
-<input type="tel" id="adminMobile" placeholder="Admin Mobile Number">
+      <button type="button" class="create-btn" id="createAccountBtn">
+        Create Account
+      </button>
+    </div>
 
-<button class="admin-btn" style="width:100%;margin-top:12px"
-onclick="adminLogin()">ADMIN LOGIN</button>
+    <button type="button" class="forgot-btn" id="forgotPasswordBtn">
+      Forgot Password?
+    </button>
 
-<p class="status" id="adminMessage"></p>
-</section>
+    <p id="userMessage" class="message"></p>
 
-<!-- LOGGED IN CANDIDATE -->
-<section class="panel hidden" id="candidateArea">
-<h2>WELCOME CANDIDATE</h2>
-<p id="candidateInfo" class="status"></p>
-<button class="admin-btn" onclick="logout()">LOGOUT</button>
-<h3 style="margin-top:20px">AVAILABLE JOBS</h3>
-<div id="jobList">Loading jobs...</div>
-</section>
+  </section>
 
-<!-- ADMIN WORK AREA -->
-<section class="panel hidden" id="adminArea">
-<h2>ADMIN CONTROL PANEL</h2>
-<p class="status">Admin Login Successful</p>
+  <!-- ADMIN DASHBOARD: ONLY ONE -->
+  <section class="dashboard" id="adminLoginSection">
 
-<button class="admin-btn" onclick="logout()">LOGOUT</button>
+    <h2>Admin Dashboard</h2>
 
-<hr style="margin:20px 0">
+    <div class="field">
+      <label for="adminEmail">Admin Email ID</label>
+      <input
+        type="email"
+        id="adminEmail"
+        placeholder="Enter admin email"
+        autocomplete="username"
+      >
+    </div>
 
-<h3>POST NEW JOB</h3>
-<input id="jobTitle" placeholder="Job Title">
-<input id="jobCompany" placeholder="Company Name">
-<input id="jobLocation" placeholder="Job Location">
-<textarea id="jobDescription" placeholder="Job Description"></textarea>
-<button class="login" style="width:100%;padding:13px"
-onclick="addJob()">ADD JOB</button>
+    <div class="field">
+      <label for="adminPassword">Password</label>
+      <input
+        type="password"
+        id="adminPassword"
+        placeholder="Enter admin password"
+        autocomplete="current-password"
+      >
+    </div>
 
-<p id="jobMessage" class="status"></p>
+    <button type="button" class="admin-btn" id="adminLoginBtn">
+      Admin Login
+    </button>
 
-<h3 style="margin-top:25px">MANAGE JOBS</h3>
-<div id="adminJobList">Loading...</div>
+    <p id="adminMessage" class="message"></p>
 
-<h3 style="margin-top:25px">APPLICATIONS</h3>
-<div id="applicationList">Loading...</div>
-</section>
+  </section>
+
+  <!-- CANDIDATE AREA: HIDDEN BEFORE LOGIN -->
+  <section id="candidateDashboard" class="hidden">
+
+    <div class="section">
+      <h2>Candidate Dashboard</h2>
+      <p>Welcome, <span id="candidateName">Candidate</span></p>
+
+      <button type="button" class="login-btn" id="candidateLogoutBtn">
+        Logout
+      </button>
+    </div>
+
+    <div class="section">
+      <h2>Available Jobs</h2>
+      <div id="jobsList">
+        Loading jobs...
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>My Applications</h2>
+      <div id="myApplications">
+        Your applications will appear here.
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ADMIN AREA: HIDDEN BEFORE ADMIN LOGIN -->
+  <section id="adminDashboard" class="hidden">
+
+    <div class="section">
+      <h2>Admin Panel</h2>
+
+      <p>Welcome, Admin</p>
+
+      <button type="button" class="admin-btn" id="adminLogoutBtn">
+        Admin Logout
+      </button>
+    </div>
+
+    <div class="section">
+      <h2>Post New Job</h2>
+
+      <form id="jobForm">
+
+        <label for="jobTitle">Job Title</label>
+        <input id="jobTitle" required placeholder="Enter job title">
+
+        <label for="companyName">Company Name</label>
+        <input id="companyName" required placeholder="Enter company name">
+
+        <label for="jobLocation">Location</label>
+        <input id="jobLocation" required placeholder="Enter job location">
+
+        <label for="jobSalary">Salary</label>
+        <input id="jobSalary" placeholder="Enter salary">
+
+        <label for="jobDescription">Job Description</label>
+        <textarea
+          id="jobDescription"
+          required
+          rows="5"
+          placeholder="Enter job details"
+        ></textarea>
+
+        <button type="submit" class="login-btn">
+          Publish Job
+        </button>
+
+      </form>
+
+      <p id="jobMessage" class="message"></p>
+    </div>
+
+    <div class="section">
+      <h2>Manage Jobs</h2>
+      <div id="adminJobsList">
+        Loading jobs...
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Candidate Applications</h2>
+      <div id="adminApplications">
+        Loading applications...
+      </div>
+    </div>
+
+  </section>
+
+</main>
 
 <footer>
-<h3>INNOVEXA JOBS</h3>
-<p>Build Your Future With Us</p>
-<p>© 2026 INNOVEXA. All Rights Reserved.</p>
+  <p>© INNOVEXA Jobs. All Rights Reserved.</p>
 </footer>
 
-<!-- FIREBASE CONNECTION -->
-<script type="module">
+<script type="module" src="./script.js"></script>
 
-import { initializeApp }
-from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-
-import {
- getAuth, createUserWithEmailAndPassword,
- signInWithEmailAndPassword, sendPasswordResetEmail,
- signOut, onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-
-import {
- getFirestore, doc, setDoc, getDoc,
- collection, addDoc, getDocs, deleteDoc,
- query, orderBy
-} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-
-// APNA FIREBASE CONFIG YAHAAN LAGAYEN
-const firebaseConfig = {
- apiKey: "YOUR_API_KEY",
- authDomain: "YOUR_PROJECT.firebaseapp.com",
- projectId: "YOUR_PROJECT_ID",
- storageBucket: "YOUR_PROJECT.firebasestorage.app",
- messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
- appId: "YOUR_APP_ID"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-
-window.show = function(id){
- document.getElementById(id).scrollIntoView({behavior:"smooth"});
-};
-
-function message(id,text){
- document.getElementById(id).textContent=text;
-}
-
-window.registerUser = async function(){
- const email=document.getElementById("userEmail").value.trim();
- const password=document.getElementById("userPassword").value;
- const mobile=document.getElementById("userMobile").value.trim();
-
- if(!email || !password || !mobile){
-  return message("userMessage","Please fill all fields.");
- }
-
- try{
-  const result=await createUserWithEmailAndPassword(auth,email,password);
-  await setDoc(doc(db,"users",result.user.uid),{
-   email:email,
-   mobile:mobile,
-   role:"candidate",
-   createdAt:new Date()
-  });
-  message("userMessage","Account created successfully!");
- }catch(e){
-  message("userMessage",e.message);
- }
-};
-
-window.userLogin = async function(){
- const email=document.getElementById("userEmail").value.trim();
- const password=document.getElementById("userPassword").value;
-
- try{
-  const result=await signInWithEmailAndPassword(auth,email,password);
-  const profile=await getDoc(doc(db,"users",result.user.uid));
-
-  if(!profile.exists() || profile.data().role!=="candidate"){
-   await signOut(auth);
-   return message("userMessage","Candidate account not found.");
-  }
-  message("userMessage","Login successful!");
- }catch(e){
-  message("userMessage",e.message);
- }
-};
-
-window.adminLogin = async function(){
- const email=document.getElementById("adminEmail").value.trim();
- const password=document.getElementById("adminPassword").value;
-
- try{
-  const result=await signInWithEmailAndPassword(auth,email,password);
-  const profile=await getDoc(doc(db,"users",result.user.uid));
-
-  if(!profile.exists() || profile.data().role!=="admin"){
-   await signOut(auth);
-   return message("adminMessage","Admin access denied.");
-  }
-  message("adminMessage","Admin login successful!");
- }catch(e){
-  message("adminMessage",e.message);
- }
-};
-
-window.forgotPassword = async function(event){
- event.preventDefault();
- const email=document.getElementById("userEmail").value.trim();
- if(!email) return message("userMessage","Enter your email first.");
-
- try{
-  await sendPasswordResetEmail(auth,email);
-  message("userMessage","Password reset email sent.");
- }catch(e){
-  message("userMessage",e.message);
- }
-};
-
-window.logout = async function(){
- await signOut(auth);
-};
-
-window.addJob = async function(){
- const user=auth.currentUser;
- if(!user) return;
-
- const title=document.getElementById("jobTitle").value.trim();
- const company=document.getElementById("jobCompany").value.trim();
- const location=document.getElementById("jobLocation").value.trim();
- const description=document.getElementById("jobDescription").value.trim();
-
- if(!title || !company || !location || !description){
-  return message("jobMessage","Please complete all job fields.");
- }
-
- try{
-  await addDoc(collection(db,"jobs"),{
-   title,company,location,description,
-   createdAt:new Date()
-  });
-  message("jobMessage","Job added successfully!");
-  loadJobs();
- }catch(e){
-  message("jobMessage",e.message);
- }
-};
-
-async function loadJobs(){
- const list=document.getElementById("jobList");
- const adminList=document.getElementById("adminJobList");
- list.innerHTML="";
- adminList.innerHTML="";
-
- try{
-  const snapshot=await getDocs(query(collection(db,"jobs"),orderBy("createdAt","desc")));
-
-  snapshot.forEach(item=>{
-   const j=item.data();
-   const div=document.createElement("div");
-   div.className="job";
-
-   const title=document.createElement("h3");
-   title.textContent=j.title || "";
-   const details=document.createElement("p");
-   details.textContent=(j.company || "")+" | "+(j.location || "");
-   const desc=document.createElement("p");
-   desc.textContent=j.description || "";
-
-   const apply=document.createElement("button");
-   apply.textContent="APPLY NOW";
-   apply.onclick=()=>applyJob(item.id);
-
-   div.append(title,details,desc,apply);
-   list.appendChild(div);
-
-   const adminDiv=div.cloneNode(true);
-   const del=document.createElement("button");
-   del.textContent="DELETE JOB";
-   del.style.background="#b91c1c";
-   del.onclick=()=>deleteJob(item.id);
-   adminDiv.appendChild(del);
-   adminList.appendChild(adminDiv);
-  });
-
-  if(snapshot.empty){
-   list.textContent="No jobs available.";
-   adminList.textContent="No jobs posted yet.";
-  }
- }catch(e){
-  list.textContent=e.message;
- }
-}
-
-async function applyJob(jobId){
- const user=auth.currentUser;
- if(!user) return;
-
- try{
-  await addDoc(collection(db,"applications"),{
-   userId:user.uid,
-   jobId:jobId,
-   email:user.email,
-   createdAt:new Date()
-  });
-  alert("Application submitted!");
- }catch(e){
-  alert(e.message);
- }
-}
-
-async function deleteJob(jobId){
- if(!confirm("Delete this job?")) return;
- try{
-  await deleteDoc(doc(db,"jobs",jobId));
-  loadJobs();
- }catch(e){
-  alert(e.message);
- }
-}
-
-async function loadApplications(){
- const box=document.getElementById("applicationList");
- box.innerHTML="";
-
- try{
-  const snapshot=await getDocs(collection(db,"applications"));
-  if(snapshot.empty){
-   box.textContent="No applications yet.";
-   return;
-  }
-  snapshot.forEach(item=>{
-   const d=item.data();
-   const p=document.createElement("p");
-   p.textContent="Candidate: "+d.email+" | Job: "+d.jobId;
-   box.appendChild(p);
-  });
- }catch(e){
-  box.textContent=e.message;
- }
-}
-
-onAuthStateChanged(auth,async user=>{
- const candidate=document.getElementById("candidateArea");
- const admin=document.getElementById("adminArea");
-
- candidate.classList.add("hidden");
- admin.classList.add("hidden");
-
- if(!user) return;
-
- try{
-  const profile=await getDoc(doc(db,"users",user.uid));
-  if(!profile.exists()) return;
-
-  if(profile.data().role==="admin"){
-   admin.classList.remove("hidden");
-   loadJobs();
-   loadApplications();
-  }else if(profile.data().role==="candidate"){
-   candidate.classList.remove("hidden");
-   document.getElementById("candidateInfo").textContent=user.email;
-   loadJobs();
-  }
- }catch(e){
-  console.error(e);
- }
-});
-
-window.changeLanguage=function(){
- const hi=document.getElementById("language").value==="hi";
- document.getElementById("welcome").textContent=
-  hi?"INNOVEXA में आपका स्वागत है":"Welcome to INNOVEXA";
- document.getElementById("tagline").textContent=
-  hi?"अपना भविष्य बनाएँ":"Find Your Dream Job and Build Your Future";
-};
-
-</script>
 </body>
 </html>
