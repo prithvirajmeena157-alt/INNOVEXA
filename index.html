@@ -5,27 +5,114 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>INNOVEXA Jobs</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f3f5f9;color:#222}
-.hero-image{width:100%;display:block;max-height:550px;object-fit:contain;background:white}
-nav{background:#102b50;padding:12px;text-align:center}
-nav button{background:transparent;color:white;border:0;padding:10px;cursor:pointer;font-size:14px}
-.container{max-width:950px;margin:20px auto;padding:12px}
-.card{background:white;padding:22px;margin:18px 0;border-radius:10px;box-shadow:0 2px 10px #00000012}
-h2{color:#173d6b;margin-bottom:15px}
-h3{color:#173d6b;margin:12px 0}
+
+body{
+font-family:Arial,sans-serif;
+background:#f3f5f9;
+color:#222;
+}
+
+.hero-image{
+width:100%;
+display:block;
+max-height:550px;
+object-fit:contain;
+background:white;
+}
+
+nav{
+background:#102b50;
+padding:12px;
+text-align:center;
+}
+
+nav button{
+background:transparent;
+color:white;
+border:0;
+padding:10px;
+cursor:pointer;
+font-size:14px;
+}
+
+.container{
+max-width:950px;
+margin:20px auto;
+padding:12px;
+}
+
+.card{
+background:white;
+padding:22px;
+margin:18px 0;
+border-radius:10px;
+box-shadow:0 2px 10px #00000012;
+}
+
+h2{
+color:#173d6b;
+margin-bottom:15px;
+}
+
+h3{
+color:#173d6b;
+margin:12px 0;
+}
+
 p{line-height:1.6}
-input,textarea{width:100%;padding:12px;margin:9px 0 14px;border:1px solid #bbb;border-radius:6px;font-size:16px}
+
+input,textarea{
+width:100%;
+padding:12px;
+margin:9px 0 14px;
+border:1px solid #bbb;
+border-radius:6px;
+font-size:16px;
+}
+
 textarea{min-height:110px}
-.btn{background:#173d6b;color:white;border:0;padding:12px 18px;border-radius:6px;margin:5px 4px 5px 0;cursor:pointer}
+
+.btn{
+background:#173d6b;
+color:white;
+border:0;
+padding:12px 18px;
+border-radius:6px;
+margin:5px 4px 5px 0;
+cursor:pointer;
+}
+
 .btn2{background:#555}
+
 .hidden{display:none!important}
-.message{color:#173d6b;margin-top:10px;white-space:pre-wrap}
-.job-card{border-left:5px solid #173d6b;padding:16px;margin:14px 0;background:#f8faff;border-radius:6px}
-footer{text-align:center;padding:20px;background:#102b50;color:white;margin-top:30px}
+
+.message{
+color:#173d6b;
+margin-top:10px;
+white-space:pre-wrap;
+}
+
+.job-card{
+border-left:5px solid #173d6b;
+padding:16px;
+margin:14px 0;
+background:#f8faff;
+border-radius:6px;
+}
+
+footer{
+text-align:center;
+padding:20px;
+background:#102b50;
+color:white;
+margin-top:30px;
+}
 </style>
 </head>
+
 <body>
 
 <!-- ORIGINAL INNOVEXA HOMEPAGE IMAGE -->
@@ -45,6 +132,7 @@ alt="INNOVEXA Jobs Homepage">
 
 <div class="container">
 
+<!-- HOME -->
 <section id="home">
 <div class="card">
 <h2>Welcome to INNOVEXA Jobs</h2>
@@ -57,15 +145,23 @@ alt="INNOVEXA Jobs Homepage">
 
 <!-- USER DASHBOARD -->
 <section id="userDashboard">
+
 <div class="card">
 <h2>User Dashboard</h2>
 <p>Create your account or login to explore job opportunities.</p>
 
-<input type="email" id="userEmail" placeholder="Gmail / Email Address">
-<input type="password" id="userPassword" placeholder="Password">
+<label>Email Address / Gmail</label>
+<input type="email" id="userEmail" placeholder="Enter your Gmail / Email Address">
+
+<label>Password</label>
+<input type="password" id="userPassword" placeholder="Enter Password">
+
+<label>Mobile Number</label>
+<input type="tel" id="userMobile" placeholder="Enter 10-digit Mobile Number"
+maxlength="10" inputmode="numeric">
 
 <button class="btn" onclick="userLogin()">User Login</button>
-<button class="btn btn2" onclick="createAccount()">Create Account</button>
+<button class="btn btn2" onclick="createAccount()">Create New Account</button>
 
 <p id="userMessage" class="message"></p>
 <p id="userStatus" class="message"></p>
@@ -74,13 +170,21 @@ alt="INNOVEXA Jobs Homepage">
 <!-- ADMIN LOGIN -->
 <div class="card">
 <h2>Admin Login</h2>
+
 <input type="email" id="adminEmail" placeholder="Admin Gmail">
 <input type="password" id="adminPassword" placeholder="Admin Password">
+
 <button class="btn" onclick="adminLogin()">Admin Login</button>
+
+<button class="btn hidden" id="openAdminButton"
+onclick="go('adminDashboard')">Open Admin Dashboard</button>
+
 <p id="adminLoginMessage" class="message"></p>
 </div>
+
 </section>
 
+<!-- JOBS -->
 <section id="jobs" class="hidden">
 <div class="card">
 <h2>Available Jobs</h2>
@@ -89,6 +193,7 @@ alt="INNOVEXA Jobs Homepage">
 </div>
 </section>
 
+<!-- ABOUT -->
 <section id="about" class="hidden">
 <div class="card">
 <h2>About INNOVEXA</h2>
@@ -96,6 +201,7 @@ alt="INNOVEXA Jobs Homepage">
 </div>
 </section>
 
+<!-- CAREERS -->
 <section id="careers" class="hidden">
 <div class="card">
 <h2>Careers</h2>
@@ -103,6 +209,7 @@ alt="INNOVEXA Jobs Homepage">
 </div>
 </section>
 
+<!-- CONTACT -->
 <section id="contact" class="hidden">
 <div class="card">
 <h2>Contact INNOVEXA</h2>
@@ -113,15 +220,18 @@ alt="INNOVEXA Jobs Homepage">
 <!-- ADMIN DASHBOARD -->
 <section id="adminDashboard" class="hidden">
 <div class="card">
+
 <h2>INNOVEXA Admin Dashboard</h2>
 <p id="adminAccount"></p>
 
 <h3>Post New Job</h3>
+
 <input id="jobTitle" placeholder="Job Title">
 <input id="companyName" placeholder="Company Name">
 <input id="jobLocation" placeholder="Job Location">
 <input id="jobSalary" placeholder="Salary (e.g. ₹15,000 - ₹25,000)">
 <textarea id="jobDescription" placeholder="Job Description"></textarea>
+
 <button class="btn" onclick="publishJob()">Publish Job</button>
 <p id="publishMessage" class="message"></p>
 
@@ -131,6 +241,7 @@ alt="INNOVEXA Jobs Homepage">
 <div id="manageJobs"></div>
 
 <hr style="margin:22px 0">
+
 <h3>Applications</h3>
 <p>Applications section will be available here.</p>
 
@@ -138,6 +249,7 @@ alt="INNOVEXA Jobs Homepage">
 <p>User management section will be available here.</p>
 
 <button class="btn btn2" onclick="logout()">Logout</button>
+
 </div>
 </section>
 
@@ -146,7 +258,10 @@ alt="INNOVEXA Jobs Homepage">
 <footer>© 2026 INNOVEXA Jobs. All Rights Reserved.</footer>
 
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+
+import {
+initializeApp
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 
 import {
 getAuth,
@@ -185,8 +300,13 @@ let currentUser=null;
 let isAdmin=false;
 
 const sectionIds=[
-"home","userDashboard","jobs","about",
-"careers","contact","adminDashboard"
+"home",
+"userDashboard",
+"jobs",
+"about",
+"careers",
+"contact",
+"adminDashboard"
 ];
 
 function hideSections(){
@@ -196,26 +316,45 @@ document.getElementById(id).classList.add("hidden");
 }
 
 window.go=function(name){
+
 if(!["home","userDashboard"].includes(name) && !currentUser){
 alert("Please login first.");
 hideSections();
 document.getElementById("userDashboard").classList.remove("hidden");
 return;
 }
+
 if(name==="adminDashboard" && !isAdmin){
 alert("Admin login required.");
 return;
 }
+
 hideSections();
+
 document.getElementById(name).classList.remove("hidden");
+
+if(name==="home"){
+document.getElementById("userDashboard").classList.remove("hidden");
+}
+
 if(name==="jobs") loadJobs();
+
 if(name==="adminDashboard") loadManageJobs();
+
+window.scrollTo(0,0);
 };
 
+// USER LOGIN
 window.userLogin=async function(){
+
 const email=document.getElementById("userEmail").value.trim();
 const password=document.getElementById("userPassword").value;
 const msg=document.getElementById("userMessage");
+
+if(!email||!password){
+msg.textContent="Please enter email and password.";
+return;
+}
 
 try{
 await signInWithEmailAndPassword(auth,email,password);
@@ -225,100 +364,185 @@ msg.textContent=error.message;
 }
 };
 
+// CREATE USER ACCOUNT
 window.createAccount=async function(){
+
 const email=document.getElementById("userEmail").value.trim();
 const password=document.getElementById("userPassword").value;
+const mobile=document.getElementById("userMobile").value.trim();
 const msg=document.getElementById("userMessage");
 
-if(!email||!password){
-msg.textContent="Please enter email and password.";
+if(!email||!password||!mobile){
+msg.textContent="Please enter email, password and mobile number.";
 return;
 }
+
 if(password.length<6){
 msg.textContent="Password must be at least 6 characters.";
 return;
 }
 
+if(!/^[0-9]{10}$/.test(mobile)){
+msg.textContent="Please enter a valid 10-digit mobile number.";
+return;
+}
+
 try{
-const result=await createUserWithEmailAndPassword(auth,email,password);
+
+const result=await createUserWithEmailAndPassword(
+auth,email,password
+);
+
 await setDoc(doc(db,"users",result.user.uid),{
 email:email,
-role:"candidate"
+mobile:mobile,
+role:"candidate",
+createdAt:serverTimestamp()
 });
+
 msg.textContent="Account created successfully!";
+
 }catch(error){
 msg.textContent=error.message;
 }
 };
 
+// ADMIN LOGIN
 window.adminLogin=async function(){
+
 const email=document.getElementById("adminEmail").value.trim();
 const password=document.getElementById("adminPassword").value;
 const msg=document.getElementById("adminLoginMessage");
 
+if(!email||!password){
+msg.textContent="Please enter Admin Gmail and Password.";
+return;
+}
+
 try{
-const result=await signInWithEmailAndPassword(auth,email,password);
-const userDoc=await getDoc(doc(db,"users",result.user.uid));
+
+const result=await signInWithEmailAndPassword(
+auth,email,password
+);
+
+const userDoc=await getDoc(
+doc(db,"users",result.user.uid)
+);
 
 if(!userDoc.exists()||userDoc.data().role!=="admin"){
 await signOut(auth);
 msg.textContent="This account is not an Admin account.";
 return;
 }
+
+currentUser=result.user;
+isAdmin=true;
+
+document.getElementById("adminAccount").textContent=
+"Admin account: "+result.user.email;
+
+document.getElementById("openAdminButton").classList.remove("hidden");
+
 msg.textContent="Admin login successful!";
+
+go("adminDashboard");
+
 }catch(error){
 msg.textContent=error.message;
 }
 };
 
+// LOGOUT
 window.logout=async function(){
+
 try{
+
 await signOut(auth);
+
+currentUser=null;
+isAdmin=false;
+
+document.getElementById("openAdminButton").classList.add("hidden");
+
 hideSections();
 document.getElementById("home").classList.remove("hidden");
+document.getElementById("userDashboard").classList.remove("hidden");
+
+document.getElementById("userStatus").textContent="You are logged out.";
+
 }catch(error){
 alert(error.message);
 }
 };
 
+// AUTH STATE CHECK
 onAuthStateChanged(auth,async user=>{
+
 currentUser=user;
 isAdmin=false;
 
 document.getElementById("adminDashboard").classList.add("hidden");
-document.getElementById("userStatus").textContent="";
+document.getElementById("openAdminButton").classList.add("hidden");
 
-if(user){
+if(!user){
+document.getElementById("userStatus").textContent="";
+return;
+}
+
 try{
+
 const userDoc=await getDoc(doc(db,"users",user.uid));
+
 if(userDoc.exists()&&userDoc.data().role==="admin"){
+
 isAdmin=true;
-document.getElementById("adminAccount").textContent="Admin account: "+user.email;
-document.getElementById("adminDashboard").classList.remove("hidden");
-document.getElementById("userStatus").textContent="Admin logged in: "+user.email;
+
+document.getElementById("adminAccount").textContent=
+"Admin account: "+user.email;
+
+document.getElementById("openAdminButton").classList.remove("hidden");
+
+document.getElementById("userStatus").textContent=
+"Admin logged in: "+user.email;
+
 }else{
-document.getElementById("userStatus").textContent="Logged in: "+user.email;
+
+document.getElementById("userStatus").textContent=
+"Logged in: "+user.email;
+
 }
+
 }catch(error){
-document.getElementById("userStatus").textContent=error.message;
+
+document.getElementById("userStatus").textContent=
+error.message;
+
 }
-}
+
 });
 
+// LOAD JOBS
 async function loadJobs(){
+
 const list=document.getElementById("jobsList");
 const msg=document.getElementById("jobsMessage");
+
 list.replaceChildren();
 msg.textContent="Loading jobs...";
 
 try{
+
 const snapshot=await getDocs(collection(db,"jobs"));
 let jobs=[];
+
 snapshot.forEach(item=>{
+
 const data=item.data();
+
 if(data.status==="published"){
 jobs.push(data);
 }
+
 });
 
 if(jobs.length===0){
@@ -329,6 +553,7 @@ return;
 msg.textContent="";
 
 jobs.forEach(job=>{
+
 const card=document.createElement("div");
 card.className="job-card";
 
@@ -349,13 +574,20 @@ description.textContent=job.description||"";
 
 card.append(title,company,location,salary,description);
 list.appendChild(card);
+
 });
+
 }catch(error){
+
 msg.textContent="Unable to load jobs: "+error.message;
-}
+
 }
 
+}
+
+// PUBLISH JOB
 window.publishJob=async function(){
+
 const msg=document.getElementById("publishMessage");
 
 if(!currentUser||!isAdmin){
@@ -375,37 +607,53 @@ return;
 }
 
 try{
+
 await addDoc(collection(db,"jobs"),{
-title,company,location,salary,description,
+title,
+company,
+location,
+salary,
+description,
 status:"published",
 postedBy:currentUser.uid,
 createdAt:serverTimestamp()
 });
 
 msg.textContent="Job published successfully!";
+
 document.getElementById("jobTitle").value="";
 document.getElementById("companyName").value="";
 document.getElementById("jobLocation").value="";
 document.getElementById("jobSalary").value="";
 document.getElementById("jobDescription").value="";
+
 }catch(error){
+
 msg.textContent="Error: "+error.message;
+
 }
+
 };
 
+// MANAGE JOBS
 async function loadManageJobs(){
+
 const area=document.getElementById("manageJobs");
 area.replaceChildren();
 
 try{
+
 const snapshot=await getDocs(collection(db,"jobs"));
+
 if(snapshot.empty){
 area.textContent="No jobs found.";
 return;
 }
 
 snapshot.forEach(item=>{
+
 const data=item.data();
+
 const line=document.createElement("div");
 line.className="job-card";
 
@@ -415,28 +663,46 @@ title.textContent=(data.title||"Job")+" - "+(data.company||"");
 const del=document.createElement("button");
 del.className="btn btn2";
 del.textContent="Delete Job";
+
 del.onclick=async()=>{
+
 if(!isAdmin)return;
+
 if(confirm("Are you sure you want to delete this job?")){
+
 try{
+
 await deleteDoc(doc(db,"jobs",item.id));
 loadManageJobs();
+
 }catch(error){
+
 alert(error.message);
+
 }
+
 }
+
 };
 
 line.append(title,del);
 area.appendChild(line);
+
 });
+
 }catch(error){
+
 area.textContent="Unable to load jobs: "+error.message;
-}
+
 }
 
+}
+
+// INITIAL PAGE
 hideSections();
 document.getElementById("home").classList.remove("hidden");
+document.getElementById("userDashboard").classList.remove("hidden");
+
 </script>
 
 </body>
