@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -83,7 +84,23 @@ nav button:hover {
 
 #protectedSection {
   display: none;
-  min-height: 180px;
+  min-height: 220px;
+}
+
+#adminDashboard {
+  display: none;
+  max-width: 700px;
+  margin: 20px auto;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+}
+
+.dashboard-card {
+  background: #f3f4f6;
+  padding: 18px;
+  margin: 12px 0;
+  border-radius: 8px;
 }
 
 #message {
@@ -143,18 +160,39 @@ onclick="submitAccount()">Login</button>
 <p id="message"></p>
 
 <p style="margin-top:12px">
-<button onclick="resetPassword()">
-Forgot Password?
-</button>
+<button onclick="resetPassword()">Forgot Password?</button>
 </p>
 </section>
 
 <section id="protectedSection">
 <h2 id="sectionTitle">Welcome</h2>
 <p id="userInfo"></p>
-<p id="sectionContent">
-You are successfully logged in.
-</p>
+<p id="sectionContent">You are successfully logged in.</p>
+</section>
+
+<section id="adminDashboard">
+<h2>INNOVEXA Admin Dashboard</h2>
+<p id="adminInfo"></p>
+
+<div class="dashboard-card">
+<h3>Post New Job</h3>
+<p>Job posting feature will be added in the next step.</p>
+</div>
+
+<div class="dashboard-card">
+<h3>Manage Jobs</h3>
+<p>View, edit and delete jobs in the next step.</p>
+</div>
+
+<div class="dashboard-card">
+<h3>Applications</h3>
+<p>Candidate applications will appear here after setup.</p>
+</div>
+
+<div class="dashboard-card">
+<h3>Manage Users</h3>
+<p>User management will be added in the next step.</p>
+</div>
 </section>
 
 <footer>
@@ -176,6 +214,14 @@ import {
 }
 from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  setDoc
+}
+from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
 const firebaseConfig = {
   apiKey: "AIzaSyDki1O4FWA3pw40f87UmHHiC8I2f-WC3Kw",
   authDomain: "innovexa-2039c.firebaseapp.com",
@@ -187,16 +233,22 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+const db = getFirestore(app);
 
 let currentMode = "login";
 let currentUser = null;
+let currentRole = "candidate";
+
+function showMessage(text) {
+  document.getElementById("message").textContent = text;
+}
 
 window.showLogin = function() {
   currentMode = "login";
   document.getElementById("loginBox").style.display = "block";
   document.getElementById("formTitle").textContent = "Login";
   document.getElementById("submitButton").textContent = "Login";
-  document.getElementById("message").textContent = "";
+  showMessage("");
   document.getElementById("password").value = "";
   document.getElementById("loginBox").scrollIntoView();
 };
@@ -206,7 +258,7 @@ window.showRegister = function() {
   document.getElementById("loginBox").style.display = "block";
   document.getElementById("formTitle").textContent = "Create New Account";
   document.getElementById("submitButton").textContent = "Register";
-  document.getElementById("message").textContent = "";
+  showMessage("");
   document.getElementById("password").value = "";
   document.getElementById("loginBox").scrollIntoView();
 };
@@ -214,47 +266,53 @@ window.showRegister = function() {
 window.submitAccount = async function() {
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
-  const message = document.getElementById("message");
 
   if (!email || !password) {
-    message.textContent = "Please enter email and password.";
+    showMessage("Please enter email and password.");
     return;
   }
 
   if (password.length < 6) {
-    message.textContent = "Password must be at least 6 characters.";
+    showMessage("Password must be at least 6 characters.");
     return;
   }
 
-  message.textContent = "Please wait...";
+  showMessage("Please wait...");
 
   try {
     if (currentMode === "register") {
-      await createUserWithEmailAndPassword(auth, email, password);
-      message.textContent = "Account created successfully!";
+      const result = await createUserWithEmailAndPassword(
+        auth, email, password
+      );
+
+      await setDoc(doc(db, "users", result.user.uid), {
+        email: email,
+        role: "candidate"
+      });
+
+      showMessage("Account created successfully!");
     } else {
       await signInWithEmailAndPassword(auth, email, password);
-      message.textContent = "Login successful!";
+      showMessage("Login successful!");
     }
   } catch (error) {
-    message.textContent = error.message;
+    showMessage(error.message);
   }
 };
 
 window.resetPassword = async function() {
   const email = document.getElementById("email").value.trim();
-  const message = document.getElementById("message");
 
   if (!email) {
-    message.textContent = "Please enter your email first.";
+    showMessage("Please enter your email first.");
     return;
   }
 
   try {
     await sendPasswordResetEmail(auth, email);
-    message.textContent = "Password reset email sent. Check your inbox.";
+    showMessage("Password reset email sent. Check your inbox.");
   } catch (error) {
-    message.textContent = error.message;
+    showMessage(error.message);
   }
 };
 
@@ -262,6 +320,8 @@ window.logout = async function() {
   try {
     await signOut(auth);
     document.getElementById("loginBox").style.display = "none";
+    document.getElementById("adminDashboard").style.display = "none";
+    document.getElementById("protectedSection").style.display = "none";
   } catch (error) {
     alert(error.message);
   }
@@ -270,31 +330,64 @@ window.logout = async function() {
 window.openSection = function(section) {
   if (!currentUser) {
     showLogin();
-    document.getElementById("message").textContent =
-      "Please login before opening " + section + ".";
+    showMessage("Please login before opening " + section + ".");
     return;
   }
 
+  document.getElementById("adminDashboard").style.display = "none";
   document.getElementById("loginBox").style.display = "none";
+
   document.getElementById("protectedSection").style.display = "block";
   document.getElementById("sectionTitle").textContent = section;
   document.getElementById("sectionContent").textContent =
     section + " section will be added next.";
+
   document.getElementById("protectedSection").scrollIntoView();
 };
 
-onAuthStateChanged(auth, (user) => {
+async function checkUserRole(user) {
+  try {
+    const userRef = doc(db, "users", user.uid);
+    const userSnap = await getDoc(userRef);
+
+    if (userSnap.exists()) {
+      currentRole = userSnap.data().role || "candidate";
+    } else {
+      currentRole = "candidate";
+    }
+
+    document.getElementById("adminDashboard").style.display =
+      currentRole === "admin" ? "block" : "none";
+
+    document.getElementById("adminInfo").textContent =
+      currentRole === "admin"
+        ? "Admin account: " + user.email
+        : "";
+
+  } catch (error) {
+    currentRole = "candidate";
+    document.getElementById("adminDashboard").style.display = "none";
+    console.error("Role check failed:", error);
+  }
+}
+
+onAuthStateChanged(auth, async (user) => {
   currentUser = user;
 
   document.getElementById("logoutButton").style.display =
     user ? "inline-block" : "none";
 
-  document.getElementById("userInfo").textContent =
-    user ? "Logged in as: " + user.email : "";
-
   if (user) {
-    document.getElementById("loginBox").style.display = "none";
+    document.getElementById("userInfo").textContent =
+      "Logged in as: " + user.email;
+
+    await checkUserRole(user);
+
   } else {
+    currentRole = "candidate";
+    document.getElementById("userInfo").textContent = "";
+    document.getElementById("adminInfo").textContent = "";
+    document.getElementById("adminDashboard").style.display = "none";
     document.getElementById("protectedSection").style.display = "none";
   }
 });
