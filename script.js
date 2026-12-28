@@ -41,7 +41,7 @@ import {
 // ==========================================
 
 const firebaseConfig = {
- apiKey: "AIzaSyDki1O4FWA3pw40f87UmHHiC8I2f-WC3Kw",,,
+ apiKey: "AIzaSyDki1O4FWA3pw40f87UmHHiC8I2f-WC3Kw",
   authDomain: "innovexa-2039c.firebaseapp.com",
   projectId: "innovexa-2039c",
   storageBucket: "innovexa-2039c.firebasestorage.app",
