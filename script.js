@@ -1323,7 +1323,7 @@ function connectForms() {
   $("candidateLoginForm")?.addEventListener("submit", loginCandidate);
   $("adminLoginForm")?.addEventListener("submit", loginAdmin);
   $("profileForm")?.addEventListener("submit", updateCandidateProfile);
-  $("jobForm")?.addEventListener("submit", saveJob);
+  $("jobForm")?.addEventListener("submit", saveAdminJob);
 
   $("forgotPasswordButton")?.addEventListener("click", resetPassword);
   $("cancelJobEdit")?.addEventListener("click", () => {
