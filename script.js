@@ -1308,7 +1308,7 @@ $("navAdminButton")?.addEventListener("click", openAdminLogin);
         show(page);
       }
 
-      $("mobileMenu")?.classList.remove("active");
+      $("mainNav")?.classList.remove("active");
     });
   });
 }
