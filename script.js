@@ -1293,9 +1293,9 @@ $("navAdminButton")?.addEventListener("click", openAdminLogin);
     publicPage();
   });
 
-  $("mobileMenuButton")?.addEventListener("click", () => {
-    $("mobileMenu")?.classList.toggle("active");
-  });
+  $("menuToggle")?.addEventListener("click", () => {
+  $("mainNav")?.classList.toggle("active");
+});
 
   document.querySelectorAll("[data-page]").forEach(link => {
     link.addEventListener("click", () => {
