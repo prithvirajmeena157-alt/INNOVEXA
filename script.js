@@ -875,8 +875,7 @@ async function loadAdminJobs() {
 // ==========================================
 // ADMIN: CREATE / UPDATE JOB
 // ==========================================
-
-async function saveJob(event) {
+async function saveAdminJob(event) {
   event.preventDefault();
 
   if (!(await verifyCurrentRole("admin"))) {
