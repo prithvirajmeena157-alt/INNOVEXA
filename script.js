@@ -1281,7 +1281,10 @@ function connectJobActions() {
 function connectWebsiteNavigation() {
   $("navLoginButton")?.addEventListener("click", openCandidateLogin);
 $("navAdminButton")?.addEventListener("click", openAdminLogin);
-
+$("candidateShortcut")?.addEventListener("click", openCandidateLogin);
+$("adminShortcut")?.addEventListener("click", openAdminLogin);
+$("heroLoginButton")?.addEventListener("click", openCandidateLogin);
+$("careersLoginButton")?.addEventListener("click", openCandidateLogin);
   $("logoutButton")?.addEventListener("click", logoutUser);
   $("candidateLogoutButton")?.addEventListener("click", logoutUser);
   $("adminLogoutButton")?.addEventListener("click", logoutUser);
