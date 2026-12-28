@@ -1,280 +1,752 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#14213d">
   <title>INNOVEXA Jobs | Find Your Career</title>
-  <meta name="description" content="INNOVEXA Jobs - Find the right career opportunity.">
+  <meta name="description" content="INNOVEXA Jobs - Find jobs and manage your career.">
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<header class="navbar">
-  <a href="#home" class="brand">INNOVEXA <span>JOBS</span></a>
+<header class="site-header">
+  <div class="container header-container">
 
-  <div class="nav-right">
-    <select id="languageSelect" aria-label="Select language">
-      <option value="en">English</option>
-      <option value="hi">हिन्दी</option>
-    </select>
-    <button class="menu-toggle" id="menuToggle" type="button">☰</button>
+    <a href="#home" class="brand">
+      <span class="brand-name">INNOVEXA</span>
+      <span class="brand-subtitle">JOBS</span>
+    </a>
+
+    <button type="button" id="menuToggle"
+      class="menu-toggle" aria-label="Open navigation menu">
+      ☰
+    </button>
+
+    <nav id="mainNav" class="main-nav">
+      <a href="#home" data-en="Home" data-hi="होम">Home</a>
+      <a href="#about" data-en="About Us" data-hi="हमारे बारे में">About Us</a>
+      <a href="#careers" data-en="Careers" data-hi="करियर">Careers</a>
+      <a href="#contact" data-en="Contact" data-hi="संपर्क">Contact</a>
+
+      <button type="button" id="navLoginButton">
+        Login / Register
+      </button>
+
+      <button type="button" id="logoutButton" hidden>
+        Logout
+      </button>
+
+      <select id="languageSelect" aria-label="Select language">
+        <option value="en">English</option>
+        <option value="hi">हिंदी</option>
+      </select>
+    </nav>
   </div>
-
-  <nav id="mainNav">
-    <a href="#home" data-en="Home" data-hi="होम">Home</a>
-    <a href="#about" data-en="About" data-hi="हमारे बारे में">About</a>
-    <a href="#careers" data-en="Careers" data-hi="करियर">Careers</a>
-    <a href="#contact" data-en="Contact" data-hi="संपर्क">Contact</a>
-    <button id="navLoginButton" type="button" data-en="Login" data-hi="लॉगिन">Login</button>
-    <button id="logoutButton" type="button" class="hidden" data-en="Logout" data-hi="लॉगआउट">Logout</button>
-  </nav>
 </header>
 
 <main>
-  <section id="home" class="hero">
-    <img
-      class="hero-image"
-      src="file_0000000066f89211aca7b4f879999d69.png"
-      alt="INNOVEXA Jobs Homepage Banner"
-    >
 
-    <div class="dashboard-shortcuts">
-      <button id="candidateShortcut" type="button">Candidate Dashboard</button>
-      <button id="adminShortcut" type="button">Admin Dashboard</button>
-    </div>
-
+<section id="home" class="hero">
+  <div class="container">
     <div class="hero-content">
+
       <h1 data-en="Build Your Future With INNOVEXA Jobs"
-          data-hi="INNOVEXA Jobs के साथ अपना भविष्य बनाएँ">
+          data-hi="INNOVEXA Jobs के साथ अपना भविष्य बनाएं">
         Build Your Future With INNOVEXA Jobs
       </h1>
-      <p data-en="Discover opportunities. Connect with employers. Grow your career."
-         data-hi="नए अवसर खोजें। नियोक्ताओं से जुड़ें। अपना करियर आगे बढ़ाएँ।">
-        Discover opportunities. Connect with employers. Grow your career.
+
+      <p data-en="Discover opportunities and take the next step in your career."
+         data-hi="नई नौकरियां खोजें और अपने करियर को आगे बढ़ाएं।">
+        Discover opportunities and take the next step in your career.
       </p>
-      <button id="heroLoginButton" type="button">Get Started</button>
-    </div>
-  </section>
 
-  <section id="authSection" class="section auth-section">
+      <img class="hero-image"
+           src="innovexa-banner.png"
+           alt="INNOVEXA Jobs Career Banner">
+
+      <div class="dashboard-shortcuts">
+        <button type="button" id="candidateShortcut">
+          Candidate Dashboard
+        </button>
+
+        <button type="button" id="adminShortcut">
+          Admin Dashboard
+        </button>
+      </div>
+
+      <button type="button" id="heroLoginButton"
+              class="primary-button">
+        Login / Create Account
+      </button>
+
+    </div>
+  </div>
+</section>
+
+
+<section id="authSection" class="auth-section" hidden>
+  <div class="container">
+
     <div class="section-heading">
-      <h2>Candidate Login / Create Account</h2>
-      <p>Login or create an account to view available jobs.</p>
+      <h2>Candidate Account</h2>
+      <p>Login or create your account to view available jobs.</p>
     </div>
 
-    <div class="auth-grid">
-      <form id="candidateLoginForm" class="panel">
-        <h3>Candidate Login</h3>
+    <div class="auth-card">
+      <h3>Candidate Login</h3>
+
+      <form id="candidateLoginForm">
+
         <label for="loginEmail">Email Address</label>
-        <input id="loginEmail" type="email" placeholder="Enter your email" required>
+        <input type="email" id="loginEmail"
+               autocomplete="email" required>
 
         <label for="loginPassword">Password</label>
-        <input id="loginPassword" type="password" placeholder="Enter password" required>
+        <input type="password" id="loginPassword"
+               autocomplete="current-password" required>
 
-        <button type="submit">Login</button>
-        <button type="button" id="forgotPasswordButton" class="secondary-button">Forgot Password?</button>
-        <p id="loginMessage" class="message" aria-live="polite"></p>
+        <button type="submit" id="candidateLoginSubmit">
+          Login
+        </button>
       </form>
 
-      <form id="candidateRegisterForm" class="panel">
-        <h3>Create Candidate Account</h3>
+      <button type="button" id="forgotPasswordButton"
+              class="text-button">
+        Forgot Password?
+      </button>
+
+      <p id="loginMessage" class="form-message"
+         aria-live="polite"></p>
+    </div>
+
+
+    <div class="auth-card">
+      <h3>Create Candidate Account</h3>
+
+      <form id="candidateRegisterForm">
 
         <label for="userName">Full Name</label>
-        <input id="userName" type="text" placeholder="Enter full name" required>
+        <input type="text" id="userName"
+               minlength="2" maxlength="80" required>
 
         <label for="userEmail">Email Address</label>
-        <input id="userEmail" type="email" placeholder="Enter email" required>
+        <input type="email" id="userEmail" required>
 
         <label for="userMobile">Mobile Number</label>
-        <input id="userMobile" type="tel" placeholder="Enter mobile number" required>
+        <input type="tel" id="userMobile"
+               inputmode="numeric" pattern="[0-9]{10}"
+               maxlength="10" required>
 
         <label for="userPassword">Create Password</label>
-        <input id="userPassword" type="password" minlength="6" placeholder="Minimum 6 characters" required>
+        <input type="password" id="userPassword"
+               minlength="8" required>
 
         <label for="registerExperience">Work Experience</label>
         <select id="registerExperience" required>
-          <option value="">Select experience</option>
-          <option>Fresher</option>
-          <option>0–1 Year</option>
-          <option>1–3 Years</option>
-          <option>3–5 Years</option>
-          <option>5+ Years</option>
+          <option value="">Select Experience</option>
+          <option value="Fresher">Fresher</option>
+          <option value="0-1 Year">0–1 Year</option>
+          <option value="1-3 Years">1–3 Years</option>
+          <option value="3-5 Years">3–5 Years</option>
+          <option value="5+ Years">5+ Years</option>
         </select>
 
         <label for="registerSalary">Expected Salary</label>
         <select id="registerSalary" required>
-          <option value="">Select expected salary</option>
-          <option>₹10,000–₹15,000</option>
-          <option>₹15,000–₹25,000</option>
-          <option>₹25,000–₹40,000</option>
-          <option>₹40,000+</option>
-          <option>Negotiable</option>
+          <option value="">Select Expected Salary</option>
+          <option value="₹10,000–₹15,000">₹10,000–₹15,000</option>
+          <option value="₹15,000–₹25,000">₹15,000–₹25,000</option>
+          <option value="₹25,000–₹40,000">₹25,000–₹40,000</option>
+          <option value="₹40,000+">₹40,000+</option>
+          <option value="Negotiable">Negotiable</option>
         </select>
 
-        <button type="submit">Create Account</button>
-        <p id="registerMessage" class="message" aria-live="polite"></p>
+        <button type="submit" id="candidateRegisterSubmit">
+          Create Account
+        </button>
       </form>
-    </div>
-  </section>
 
-  <section id="candidateDashboard" class="section hidden">
-    <div class="section-heading">
-      <h2>Candidate Dashboard</h2>
-      <p id="candidateWelcome">Welcome!</p>
+      <p id="registerMessage" class="form-message"
+         aria-live="polite"></p>
     </div>
 
-    <div class="dashboard-tabs">
-      <button type="button" data-tab="profilePanel">My Profile</button>
-      <button type="button" data-tab="candidateJobsPanel">Available Jobs</button>
-      <button type="button" data-tab="applicationsPanel">My Applications</button>
-      <button type="button" data-tab="savedJobsPanel">Saved Jobs</button>
-    </div>
+  </div>
+</section>
+    <!-- ================= CANDIDATE DASHBOARD ================= -->
 
-    <div id="profilePanel" class="dashboard-panel">
-      <h3>My Profile</h3>
-      <form id="profileForm" class="panel">
-        <label for="profileName">Full Name</label>
-        <input id="profileName" type="text" required>
+    <section id="candidateDashboard" class="dashboard-section" hidden>
 
-        <label for="profileEmail">Email Address</label>
-        <input id="profileEmail" type="email" readonly>
+      <div class="container">
 
-        <label for="profileMobile">Mobile Number</label>
-        <input id="profileMobile" type="tel" required>
+        <div class="dashboard-header">
+          <div>
+            <h2 data-en="Candidate Dashboard"
+                data-hi="कैंडिडेट डैशबोर्ड">
+              Candidate Dashboard
+            </h2>
 
-        <label for="profileExperience">Work Experience</label>
-        <select id="profileExperience">
-          <option>Fresher</option>
-          <option>0–1 Year</option>
-          <option>1–3 Years</option>
-          <option>3–5 Years</option>
-          <option>5+ Years</option>
-        </select>
+            <p id="candidateWelcome">
+              Welcome to INNOVEXA Jobs
+            </p>
+          </div>
 
-        <label for="profileSalary">Expected Salary</label>
-        <select id="profileSalary">
-          <option>₹10,000–₹15,000</option>
-          <option>₹15,000–₹25,000</option>
-          <option>₹25,000–₹40,000</option>
-          <option>₹40,000+</option>
-          <option>Negotiable</option>
-        </select>
+          <button type="button" id="candidateLogoutButton">
+            Logout
+          </button>
+        </div>
 
-        <button type="submit">Save Profile</button>
-        <p id="profileMessage" class="message" aria-live="polite"></p>
-      </form>
-    </div>
 
-    <div id="candidateJobsPanel" class="dashboard-panel hidden">
-      <h3>Available Jobs</h3>
-      <p id="candidateJobsMessage" class="message"></p>
-      <div id="candidateJobsList" class="job-grid"></div>
-    </div>
+        <!-- Candidate Dashboard Navigation -->
 
-    <div id="applicationsPanel" class="dashboard-panel hidden">
-      <h3>My Applications</h3>
-      <p id="applicationsMessage" class="message"></p>
-      <div id="myApplicationsList" class="job-grid"></div>
-    </div>
+        <nav class="dashboard-tabs" aria-label="Candidate dashboard navigation">
 
-    <div id="savedJobsPanel" class="dashboard-panel hidden">
-      <h3>Saved Jobs</h3>
-      <p id="savedJobsMessage" class="message"></p>
-      <div id="savedJobsList" class="job-grid"></div>
-    </div>
-  </section>
+          <button type="button"
+                  class="dashboard-tab active"
+                  data-tab="profilePanel">
+            My Profile
+          </button>
 
-  <section id="adminLoginSection" class="section hidden">
-    <div class="section-heading">
+          <button type="button"
+                  class="dashboard-tab"
+                  data-tab="candidateJobsPanel">
+            Available Jobs
+          </button>
+
+          <button type="button"
+                  class="dashboard-tab"
+                  data-tab="applicationsPanel">
+            My Applications
+          </button>
+
+          <button type="button"
+                  class="dashboard-tab"
+                  data-tab="savedJobsPanel">
+            Saved Jobs
+          </button>
+
+        </nav>
+
+
+        <!-- ================= PROFILE PANEL ================= -->
+
+        <div id="profilePanel" class="dashboard-panel">
+
+          <h3 data-en="My Profile" data-hi="मेरी प्रोफाइल">
+            My Profile
+          </h3>
+
+          <p>
+            Update your personal and professional information.
+          </p>
+
+          <form id="profileForm">
+
+            <label for="profileName">Full Name</label>
+
+            <input
+              type="text"
+              id="profileName"
+              name="name"
+              maxlength="80"
+              required>
+
+
+            <label for="profileEmail">Email Address</label>
+
+            <input
+              type="email"
+              id="profileEmail"
+              name="email"
+              readonly>
+
+
+            <label for="profileMobile">Mobile Number</label>
+
+            <input
+              type="tel"
+              id="profileMobile"
+              name="mobile"
+              inputmode="numeric"
+              pattern="[0-9]{10}"
+              maxlength="10"
+              required>
+
+
+            <label for="profileExperience">Work Experience</label>
+
+            <select id="profileExperience" name="experience" required>
+              <option value="">Select Experience</option>
+              <option value="Fresher">Fresher</option>
+              <option value="0-1 Year">0–1 Year</option>
+              <option value="1-3 Years">1–3 Years</option>
+              <option value="3-5 Years">3–5 Years</option>
+              <option value="5+ Years">5+ Years</option>
+            </select>
+
+
+            <label for="profileSalary">Expected Salary</label>
+
+            <select id="profileSalary" name="salary" required>
+              <option value="">Select Expected Salary</option>
+              <option value="₹10,000–₹15,000">₹10,000–₹15,000</option>
+              <option value="₹15,000–₹25,000">₹15,000–₹25,000</option>
+              <option value="₹25,000–₹40,000">₹25,000–₹40,000</option>
+              <option value="₹40,000+">₹40,000+</option>
+              <option value="Negotiable">Negotiable</option>
+            </select>
+
+
+            <button type="submit" id="saveProfileButton">
+              Save Profile
+            </button>
+
+          </form>
+
+          <p id="profileMessage"
+             class="form-message"
+             aria-live="polite"></p>
+
+        </div>
+
+
+        <!-- ================= AVAILABLE JOBS ================= -->
+
+        <div id="candidateJobsPanel"
+             class="dashboard-panel"
+             hidden>
+
+          <h3 data-en="Available Jobs"
+              data-hi="उपलब्ध नौकरियां">
+            Available Jobs
+          </h3>
+
+          <p data-en="Explore jobs and apply for the opportunities you like."
+             data-hi="नौकरियां देखें और अपनी पसंद की नौकरी के लिए आवेदन करें।">
+            Explore jobs and apply for the opportunities you like.
+          </p>
+
+          <div id="candidateJobsMessage"
+               class="form-message"
+               aria-live="polite"></div>
+
+          <div id="candidateJobsList" class="jobs-list">
+
+            <!-- Published jobs will be displayed here after login. -->
+
+          </div>
+
+        </div>
+
+
+        <!-- ================= MY APPLICATIONS ================= -->
+
+        <div id="applicationsPanel"
+             class="dashboard-panel"
+             hidden>
+
+          <h3 data-en="My Applications"
+              data-hi="मेरे आवेदन">
+            My Applications
+          </h3>
+
+          <p>
+            Check the status of jobs you have applied for.
+          </p>
+
+          <div id="applicationsMessage"
+               class="form-message"
+               aria-live="polite"></div>
+
+          <div id="myApplicationsList" class="applications-list">
+
+            <!-- Candidate applications will be displayed here. -->
+
+          </div>
+
+        </div>
+
+
+        <!-- ================= SAVED JOBS ================= -->
+
+        <div id="savedJobsPanel"
+             class="dashboard-panel"
+             hidden>
+
+          <h3 data-en="Saved Jobs"
+              data-hi="सेव की गई नौकरियां">
+            Saved Jobs
+          </h3>
+
+          <p>
+            Find the jobs you have saved for later.
+          </p>
+
+          <div id="savedJobsMessage"
+               class="form-message"
+               aria-live="polite"></div>
+
+          <div id="savedJobsList" class="jobs-list">
+
+            <!-- Saved jobs will be displayed here. -->
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+    <!-- ================= ADMIN LOGIN ================= -->
+
+<section id="adminLoginSection" class="auth-section" hidden>
+
+  <div class="container">
+
+    <div class="auth-card">
+
       <h2>Admin Login</h2>
-      <p>Authorized administrator access only.</p>
+
+      <p>Authorized administrators only.</p>
+
+      <form id="adminLoginForm">
+
+        <label for="adminEmail">Admin Email</label>
+        <input
+          type="email"
+          id="adminEmail"
+          autocomplete="username"
+          required>
+
+        <label for="adminPassword">Password</label>
+        <input
+          type="password"
+          id="adminPassword"
+          autocomplete="current-password"
+          required>
+
+        <button type="submit" id="adminLoginSubmit">
+          Admin Login
+        </button>
+
+      </form>
+
+      <p id="adminLoginMessage"
+         class="form-message"
+         aria-live="polite"></p>
+
     </div>
 
-    <form id="adminLoginForm" class="panel narrow-panel">
-      <label for="adminEmail">Admin Email</label>
-      <input id="adminEmail" type="email" required>
+  </div>
+</section>
 
-      <label for="adminPassword">Password</label>
-      <input id="adminPassword" type="password" required>
 
-      <button type="submit">Admin Login</button>
-      <p id="adminLoginMessage" class="message" aria-live="polite"></p>
-    </form>
-  </section>
+<!-- ================= ADMIN DASHBOARD ================= -->
 
-  <section id="adminDashboard" class="section hidden">
-    <div class="section-heading">
-      <h2>Admin Dashboard</h2>
-      <p id="adminAccount"></p>
+<section id="adminDashboard" class="dashboard-section" hidden>
+
+  <div class="container">
+
+    <div class="dashboard-header">
+
+      <div>
+        <h2>Admin Dashboard</h2>
+        <p>Welcome, Administrator</p>
+        <p id="adminAccount"></p>
+      </div>
+
+      <button type="button" id="adminLogoutButton">
+        Logout
+      </button>
+
     </div>
 
-    <div class="admin-grid">
-      <form id="jobForm" class="panel">
-        <h3 id="jobFormHeading">Post a New Job</h3>
-        <input id="editingJobId" type="hidden">
+
+    <!-- ADMIN JOB FORM -->
+
+    <section class="dashboard-panel">
+
+      <h3 id="jobFormHeading">Post a New Job</h3>
+
+      <form id="jobForm">
+
+        <input type="hidden" id="editingJobId" value="">
 
         <label for="jobTitle">Job Title</label>
-        <input id="jobTitle" type="text" required>
+        <input
+          type="text"
+          id="jobTitle"
+          maxlength="120"
+          placeholder="Example: Sales Executive"
+          required>
 
         <label for="companyName">Company Name</label>
-        <input id="companyName" type="text" required>
+        <input
+          type="text"
+          id="companyName"
+          maxlength="120"
+          placeholder="Enter company name"
+          required>
 
         <label for="jobLocation">Job Location</label>
-        <input id="jobLocation" type="text" required>
+        <input
+          type="text"
+          id="jobLocation"
+          maxlength="120"
+          placeholder="Enter job location"
+          required>
 
         <label for="jobSalary">Salary</label>
-        <input id="jobSalary" type="text" placeholder="e.g. ₹15,000–₹25,000">
+        <input
+          type="text"
+          id="jobSalary"
+          maxlength="80"
+          placeholder="Example: ₹15,000–₹25,000"
+          required>
 
         <label for="jobDescription">Job Description</label>
-        <textarea id="jobDescription" rows="5" required></textarea>
+        <textarea
+          id="jobDescription"
+          rows="6"
+          maxlength="5000"
+          placeholder="Write complete job description"
+          required></textarea>
 
-        <button id="publishJob" type="submit">Publish Job</button>
-        <button id="cancelJobEdit" type="button" class="secondary-button hidden">Cancel Edit</button>
-        <p id="publishMessage" class="message" aria-live="polite"></p>
+        <label for="jobStatus">Job Status</label>
+        <select id="jobStatus" required>
+          <option value="published">Published</option>
+          <option value="draft">Draft</option>
+        </select>
+
+        <div class="form-actions">
+
+          <button type="submit" id="publishJob">
+            Publish Job
+          </button>
+
+          <button
+            type="button"
+            id="cancelJobEdit"
+            class="secondary-button"
+            hidden>
+            Cancel Edit
+          </button>
+
+        </div>
+
       </form>
 
-      <div class="panel">
-        <h3>Manage Jobs</h3>
-        <div id="manageJobs" class="job-grid"></div>
+      <p id="publishMessage"
+         class="form-message"
+         aria-live="polite"></p>
+
+    </section>
+
+
+    <!-- MANAGE JOBS -->
+
+    <section class="dashboard-panel">
+
+      <h3>Manage Jobs</h3>
+
+      <p>View, edit or delete jobs posted on the website.</p>
+
+      <div id="manageJobsMessage"
+           class="form-message"
+           aria-live="polite"></div>
+
+      <div id="manageJobs" class="jobs-list">
+        <!-- Admin job records will appear here. -->
       </div>
-    </div>
 
-    <div class="panel">
-      <h3>Candidate Applications</h3>
-      <p id="adminApplicationsMessage" class="message"></p>
-      <div id="adminApplicationsList" class="job-grid"></div>
-    </div>
+    </section>
 
-    <div class="panel">
+
+    <!-- APPLICATION MANAGEMENT -->
+
+    <section class="dashboard-panel">
+
+      <h3>Manage Applications</h3>
+
+      <p>Review applications and update candidate status.</p>
+
+      <div id="adminApplicationsMessage"
+           class="form-message"
+           aria-live="polite"></div>
+
+      <div id="adminApplicationsList">
+        <!-- Applications will appear here. -->
+      </div>
+
+    </section>
+
+
+    <!-- CANDIDATE MANAGEMENT -->
+
+    <section class="dashboard-panel">
+
       <h3>Registered Candidates</h3>
-      <p id="usersMessage" class="message"></p>
-      <div id="usersList" class="job-grid"></div>
+
+      <p>View registered candidate information.</p>
+
+      <div id="usersMessage"
+           class="form-message"
+           aria-live="polite"></div>
+
+      <div id="usersList">
+        <!-- Candidate records will appear here. -->
+      </div>
+
+    </section>
+
+  </div>
+</section>
+<!-- ================= ABOUT US ================= -->
+
+<section id="about" class="content-section">
+
+  <div class="container">
+
+    <div class="section-heading">
+      <h2 data-en="About INNOVEXA Jobs"
+          data-hi="INNOVEXA Jobs के बारे में">
+        About INNOVEXA Jobs
+      </h2>
+
+      <p>
+        INNOVEXA Jobs helps candidates discover career opportunities
+        and helps employers connect with suitable talent.
+      </p>
     </div>
-  </section>
 
-  <section id="about" class="section information-section">
-    <h2>About INNOVEXA Jobs</h2>
-    <p>INNOVEXA Jobs helps candidates discover career opportunities and connect with employers.</p>
-  </section>
+    <div class="content-card">
+      <h3>Our Mission</h3>
+      <p>
+        Our mission is to make job discovery and recruitment
+        simple, accessible and transparent.
+      </p>
+    </div>
 
-  <section id="careers" class="section information-section">
-    <h2>Careers</h2>
-    <p>Explore opportunities and take the next step in your professional journey.</p>
-    <button id="careersLoginButton" type="button">Login to Explore Jobs</button>
-  </section>
+  </div>
+</section>
 
-  <section id="contact" class="section information-section">
-    <h2>Contact Us</h2>
-    <p>For assistance, contact the INNOVEXA Jobs team.</p>
-    <a href="mailto:support@innovexajobs.com">support@innovexajobs.com</a>
-  </section>
-</main>
 
-<footer>
-  <p>© <span id="currentYear"></span> INNOVEXA Jobs. All rights reserved.</p>
+<!-- ================= CAREERS ================= -->
+
+<section id="careers" class="content-section">
+
+  <div class="container">
+
+    <div class="section-heading">
+      <h2 data-en="Build Your Career"
+          data-hi="अपना करियर बनाएं">
+        Build Your Career
+      </h2>
+
+      <p>
+        Create a candidate account and log in to explore available
+        job opportunities.
+      </p>
+    </div>
+
+    <div class="content-card">
+      <h3>Find Your Next Opportunity</h3>
+
+      <p>
+        Registered candidates can view published jobs, save jobs
+        and track their applications from the dashboard.
+      </p>
+
+      <button type="button" id="careersLoginButton">
+        Login / Create Account
+      </button>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ================= CONTACT ================= -->
+
+<section id="contact" class="content-section">
+
+  <div class="container">
+
+    <div class="section-heading">
+      <h2 data-en="Contact Us"
+          data-hi="हमसे संपर्क करें">
+        Contact Us
+      </h2>
+
+      <p>
+        For assistance or business enquiries, contact the
+        INNOVEXA Jobs team.
+      </p>
+    </div>
+
+    <div class="content-card">
+
+      <h3>INNOVEXA Jobs Support</h3>
+
+      <p>
+        Please use the official contact details provided by
+        the website administrator.
+      </p>
+
+      <p id="contactMessage">
+        Contact information will be updated soon.
+      </p>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="site-footer">
+
+  <div class="container">
+
+    <div class="footer-content">
+
+      <div class="footer-brand">
+        <h2>INNOVEXA JOBS</h2>
+
+        <p>
+          Discover opportunities. Build your future.
+        </p>
+      </div>
+
+      <div class="footer-links">
+
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#careers">Careers</a>
+        <a href="#contact">Contact</a>
+
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+      <p>
+        © <span id="currentYear"></span> INNOVEXA Jobs.
+        All rights reserved.
+      </p>
+
+    </div>
+
+  </div>
+
 </footer>
+<!-- ================= JAVASCRIPT CONNECTION ================= -->
 
 <script type="module" src="script.js"></script>
+
+</main>
+
 </body>
 </html>
