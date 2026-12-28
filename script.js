@@ -1,11 +1,4 @@
-// ==========================================
-// INNOVEXA JOBS
-// JAVASCRIPT PART 1/5
-// FIREBASE CONFIGURATION AND COMMON FUNCTIONS
-// ==========================================
-
-import { initializeApp } from
-  "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 
 import {
   getAuth,
@@ -15,8 +8,7 @@ import {
   sendPasswordResetEmail,
   onAuthStateChanged,
   updateProfile
-} from
-  "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 
 import {
   getFirestore,
@@ -30,18 +22,11 @@ import {
   getDocs,
   query,
   where,
-  orderBy,
   serverTimestamp
-} from
-  "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-
-
-// ==========================================
-// 1. FIREBASE CONFIGURATION
-// ==========================================
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
 const firebaseConfig = {
- apiKey: "AIzaSyDki1O4FWA3pw40f87UmHHiC8I2f-WC3Kw",
+  apiKey: "AIzaSyDki1O4FWA3pw40f87UmHHi8C2f-WC3Kw",
   authDomain: "innovexa-2039c.firebaseapp.com",
   projectId: "innovexa-2039c",
   storageBucket: "innovexa-2039c.firebasestorage.app",
@@ -49,705 +34,127 @@ const firebaseConfig = {
   appId: "1:269631914427:web:2e37454445db7a34f6049e"
 };
 
-
-// ==========================================
-// 2. INITIALIZE FIREBASE
-// ==========================================
-
 const app = initializeApp(firebaseConfig);
-
 const auth = getAuth(app);
-
 const db = getFirestore(app);
 
-
-// ==========================================
-// 3. GLOBAL WEBSITE VARIABLES
-// ==========================================
-
 let currentUser = null;
-
 let currentUserRole = null;
+let suppressAuthObserver = false;
+let registeringCandidate = false;
+let authObserverStarted = false;
 
-let currentLanguage = "en";
+const $ = id => document.getElementById(id);
+const value = id => $(id)?.value?.trim() || "";
 
-let editingJobId = null;
+const show = id => {
+  if ($(id)) $(id).hidden = false;
+};
 
+const hide = id => {
+  if ($(id)) $(id).hidden = true;
+};
 
-// ==========================================
-// 4. HTML ELEMENT HELPER
-// ==========================================
-
-function $(id) {
-  return document.getElementById(id);
-}
-
-
-// ==========================================
-// 5. SHOW AND HIDE ELEMENTS
-// ==========================================
-
-function show(id) {
-  const element = $(id);
-
-  if (element) {
-    element.hidden = false;
+const message = (id, text, type = "info") => {
+  const el = $(id);
+  if (el) {
+    el.textContent = text;
+    el.className = `form-message ${type}`;
+    el.hidden = !text;
   }
-}
+};
 
+const clearMessage = id => message(id, "");
 
-function hide(id) {
-  const element = $(id);
+const safe = v =>
+  String(v ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  }[c]));
 
-  if (element) {
-    element.hidden = true;
-  }
-}
-
-
-// ==========================================
-// 6. MESSAGE HELPER
-// ==========================================
-
-function showMessage(id, message, type = "info") {
-
-  const element = $(id);
-
-  if (!element) return;
-
-  element.textContent = message;
-
-  element.className = "form-message " + type;
-
-  element.hidden = false;
-}
-
-
-function clearMessage(id) {
-
-  const element = $(id);
-
-  if (!element) return;
-
-  element.textContent = "";
-
-  element.className = "form-message";
-
-}
-
-
-// ==========================================
-// 7. INPUT VALUE HELPER
-// ==========================================
-
-function getValue(id) {
-
-  const element = $(id);
-
-  return element ? element.value.trim() : "";
-
-}
-
-
-// ==========================================
-// 8. HTML SECURITY HELPER
-// ==========================================
-
-function escapeHTML(value) {
-
-  return String(value ?? "").replace(
-    /[&<>"']/g,
-    character => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;"
-    })[character]
-  );
-
-}
-
-
-// ==========================================
-// 9. ERROR MESSAGE HELPER
-// ==========================================
-
-function getFriendlyError(error) {
-
+function friendlyError(error) {
   const code = error?.code || "";
 
   const messages = {
-
-    "auth/email-already-in-use":
-      "This email is already registered.",
-
-    "auth/invalid-email":
-      "Please enter a valid email address.",
-
-    "auth/weak-password":
-      "Please use a stronger password.",
-
-    "auth/invalid-credential":
-      "Incorrect email or password.",
-
-    "auth/user-not-found":
-      "Account not found.",
-
-    "auth/wrong-password":
-      "Incorrect password.",
-
-    "auth/too-many-requests":
-      "Too many attempts. Please try again later.",
-
-    "auth/network-request-failed":
-      "Network error. Please check your internet connection.",
-
-    "permission-denied":
-      "You do not have permission to perform this action."
-
+    "auth/email-already-in-use": "This email is already registered.",
+    "auth/invalid-email": "Please enter a valid email address.",
+    "auth/weak-password": "Please use a stronger password.",
+    "auth/invalid-credential": "Incorrect email or password.",
+    "auth/user-not-found": "Account not found.",
+    "auth/wrong-password": "Incorrect password.",
+    "auth/too-many-requests": "Too many attempts. Please try again later.",
+    "auth/network-request-failed": "Network error. Check your internet connection.",
+    "permission-denied": "Firestore permission denied. Check your Firebase Rules."
   };
 
   return messages[code] ||
     error?.message ||
     "Something went wrong. Please try again.";
-
 }
 
-
-// ==========================================
-// 10. GET USER PROFILE FROM FIRESTORE
-// ==========================================
-
-async function getUserProfile(uid) {
-
-  const userRef = doc(db, "users", uid);
-
-  const snapshot = await getDoc(userRef);
-
-  if (!snapshot.exists()) {
-    return null;
-  }
-
-  return snapshot.data();
-
+async function getProfile(uid) {
+  const snap = await getDoc(doc(db, "users", uid));
+  return snap.exists() ? snap.data() : null;
 }
 
+async function getRole(uid) {
+  const profile = await getProfile(uid);
 
-// ==========================================
-// 11. CHECK CURRENT USER ROLE
-// ==========================================
-
-async function getCurrentUserRole(uid) {
-
-  const profile = await getUserProfile(uid);
-
-  if (!profile || !profile.role) {
-    return null;
-  }
-
-  if (
-    profile.role !== "candidate" &&
-    profile.role !== "admin"
-  ) {
-    return null;
-  }
-
-  return profile.role;
-
+  return ["candidate", "admin"].includes(profile?.role)
+    ? profile.role
+    : null;
 }
-
-
-// ==========================================
-// 12. PUBLIC PAGE DISPLAY
-// ==========================================
 
 function publicPage() {
+  [
+    "authSection",
+    "adminLoginSection",
+    "candidateDashboard",
+    "adminDashboard"
+  ].forEach(hide);
 
-  hide("authSection");
-  hide("candidateDashboard");
-  hide("adminLoginSection");
-  hide("adminDashboard");
-
-  show("home");
-
-  show("about");
-  show("careers");
-  show("contact");
+  ["home", "about", "careers", "contact"].forEach(show);
 
   hide("logoutButton");
-
 }
-
-
-// ==========================================
-// 13. CHECK LOGIN STATUS
-// ==========================================
-
-function isLoggedIn() {
-
-  return currentUser !== null;
-
-}
-
-
-// ==========================================
-// 14. CHECK ADMIN STATUS
-// ==========================================
-
-function isAdmin() {
-
-  return currentUser !== null &&
-    currentUserRole === "admin";
-
-}
-
-
-// ==========================================
-// 15. CHECK CANDIDATE STATUS
-// ==========================================
 
 function isCandidate() {
-
-  return currentUser !== null &&
-    currentUserRole === "candidate";
-
+  return !!currentUser && currentUserRole === "candidate";
 }
 
-
-// ==========================================
-// PART 1/5 END
-// NEXT: PART 2/5
-// ==========================================
-  // ==========================================
-// INNOVEXA JOBS
-// JAVASCRIPT PART 2/5
-// REGISTRATION, LOGIN AND AUTHENTICATION
-// ==========================================
-
-
-// ==========================================
-// 1. CANDIDATE REGISTRATION
-// ==========================================
-
-async function registerCandidate(event) {
-
-  event.preventDefault();
-
-  const name = getValue("userName");
-  const email = getValue("userEmail").toLowerCase();
-  const mobile = getValue("userMobile");
-  const password = $("userPassword")?.value || "";
-  const experience = getValue("registerExperience");
-  const salary = getValue("registerSalary");
-
-  clearMessage("registerMessage");
-
-  if (
-    !name ||
-    !email ||
-    !mobile ||
-    !password ||
-    !experience ||
-    !salary
-  ) {
-    showMessage(
-      "registerMessage",
-      "Please complete all required fields.",
-      "error"
-    );
-    return;
-  }
-
-  if (!/^[0-9]{10}$/.test(mobile)) {
-    showMessage(
-      "registerMessage",
-      "Enter a valid 10-digit mobile number.",
-      "error"
-    );
-    return;
-  }
-
-  if (password.length < 8) {
-    showMessage(
-      "registerMessage",
-      "Password must contain at least 8 characters.",
-      "error"
-    );
-    return;
-  }
-
-  const submitButton = $("candidateRegisterSubmit");
-
-  if (submitButton) submitButton.disabled = true;
-
-  try {
-
-    const credential = await createUserWithEmailAndPassword(
-      auth,
-      email,
-      password
-    );
-
-    const user = credential.user;
-
-    await updateProfile(user, {
-      displayName: name
-    });
-
-    await setDoc(doc(db, "users", user.uid), {
-
-      name: name,
-      email: email,
-      mobile: mobile,
-      experience: experience,
-      salary: salary,
-
-      role: "candidate",
-
-      createdAt: serverTimestamp(),
-      updatedAt: serverTimestamp()
-
-    });
-
-    showMessage(
-      "registerMessage",
-      "Account created successfully. Welcome to INNOVEXA Jobs!",
-      "success"
-    );
-
-    currentUser = user;
-    currentUserRole = "candidate";
-
-    const form = $("candidateRegisterForm");
-
-    if (form) form.reset();
-
-    candidatePage();
-
-  } catch (error) {
-
-    console.error("Registration error:", error);
-
-    showMessage(
-      "registerMessage",
-      getFriendlyError(error),
-      "error"
-    );
-
-  } finally {
-
-    if (submitButton) submitButton.disabled = false;
-
-  }
-
+function isAdmin() {
+  return !!currentUser && currentUserRole === "admin";
 }
 
+function resetCandidateTabs() {
+  [
+    "profilePanel",
+    "candidateJobsPanel",
+    "applicationsPanel",
+    "savedJobsPanel"
+  ].forEach(hide);
 
-// ==========================================
-// 2. CANDIDATE LOGIN
-// ==========================================
+  show("profilePanel");
 
-async function loginCandidate(event) {
-
-  event.preventDefault();
-
-  const email = getValue("loginEmail").toLowerCase();
-  const password = $("loginPassword")?.value || "";
-
-  clearMessage("loginMessage");
-
-  if (!email || !password) {
-
-    showMessage(
-      "loginMessage",
-      "Enter your email and password.",
-      "error"
-    );
-
-    return;
-  }
-
-  const submitButton = $("candidateLoginSubmit");
-
-  if (submitButton) submitButton.disabled = true;
-
-  try {
-
-    const credential = await signInWithEmailAndPassword(
-      auth,
-      email,
-      password
-    );
-
-    const user = credential.user;
-
-    const role = await getCurrentUserRole(user.uid);
-
-    if (role !== "candidate") {
-
-      await signOut(auth);
-
-      currentUser = null;
-      currentUserRole = null;
-
-      showMessage(
-        "loginMessage",
-        "This account is not registered as a candidate.",
-        "error"
-      );
-
-      return;
-    }
-
-    currentUser = user;
-    currentUserRole = role;
-
-    const form = $("candidateLoginForm");
-
-    if (form) form.reset();
-
-    candidatePage();
-
-  } catch (error) {
-
-    console.error("Candidate login error:", error);
-
-    showMessage(
-      "loginMessage",
-      getFriendlyError(error),
-      "error"
-    );
-
-  } finally {
-
-    if (submitButton) submitButton.disabled = false;
-
-  }
-
+  document.querySelectorAll("[data-tab]").forEach((b, i) => {
+    b.classList.toggle("active", i === 0);
+  });
 }
-
-
-// ==========================================
-// 3. ADMIN LOGIN
-// ==========================================
-
-async function loginAdmin(event) {
-
-  event.preventDefault();
-
-  const email = getValue("adminEmail").toLowerCase();
-  const password = $("adminPassword")?.value || "";
-
-  clearMessage("adminLoginMessage");
-
-  if (!email || !password) {
-
-    showMessage(
-      "adminLoginMessage",
-      "Enter admin email and password.",
-      "error"
-    );
-
-    return;
-  }
-
-  const submitButton = $("adminLoginSubmit");
-
-  if (submitButton) submitButton.disabled = true;
-
-  try {
-
-    const credential = await signInWithEmailAndPassword(
-      auth,
-      email,
-      password
-    );
-
-    const user = credential.user;
-
-    const role = await getCurrentUserRole(user.uid);
-
-    if (role !== "admin") {
-
-      await signOut(auth);
-
-      currentUser = null;
-      currentUserRole = null;
-
-      showMessage(
-        "adminLoginMessage",
-        "Access denied. This account is not an authorized administrator.",
-        "error"
-      );
-
-      return;
-    }
-
-    currentUser = user;
-    currentUserRole = role;
-
-    const form = $("adminLoginForm");
-
-    if (form) form.reset();
-
-    adminPage();
-
-  } catch (error) {
-
-    console.error("Admin login error:", error);
-
-    showMessage(
-      "adminLoginMessage",
-      getFriendlyError(error),
-      "error"
-    );
-
-  } finally {
-
-    if (submitButton) submitButton.disabled = false;
-
-  }
-
-}
-
-
-// ==========================================
-// 4. FORGOT PASSWORD
-// ==========================================
-
-async function resetPassword() {
-
-  const email =
-    getValue("loginEmail") ||
-    getValue("userEmail");
-
-  clearMessage("loginMessage");
-
-  if (!email) {
-
-    showMessage(
-      "loginMessage",
-      "Enter your registered email address first.",
-      "error"
-    );
-
-    return;
-  }
-
-  try {
-
-    await sendPasswordResetEmail(auth, email);
-
-    showMessage(
-      "loginMessage",
-      "If an account exists for this email, a password reset link will be sent.",
-      "success"
-    );
-
-  } catch (error) {
-
-    console.error("Password reset error:", error);
-
-    showMessage(
-      "loginMessage",
-      getFriendlyError(error),
-      "error"
-    );
-
-  }
-
-}
-
-
-// ==========================================
-// 5. LOGOUT
-// ==========================================
-
-async function logoutUser() {
-
-  try {
-
-    await signOut(auth);
-
-    currentUser = null;
-    currentUserRole = null;
-
-    publicPage();
-
-    showMessage(
-      "loginMessage",
-      "You have logged out successfully.",
-      "success"
-    );
-
-  } catch (error) {
-
-    console.error("Logout error:", error);
-
-    alert(getFriendlyError(error));
-
-  }
-
-}
-
-
-// ==========================================
-// 6. SAFE ROLE CHECK BEFORE ACTIONS
-// ==========================================
-
-async function verifyCurrentRole(expectedRole) {
-
-  if (!auth.currentUser) {
-    return false;
-  }
-
-  try {
-
-    const actualRole = await getCurrentUserRole(
-      auth.currentUser.uid
-    );
-
-    currentUser = auth.currentUser;
-    currentUserRole = actualRole;
-
-    return actualRole === expectedRole;
-
-  } catch (error) {
-
-    console.error("Role verification error:", error);
-
-    return false;
-
-  }
-
-}
-
-
-// ==========================================
-// PART 2/5 END
-// NEXT: PART 3/5
-// ==========================================
-// ==========================================
-// INNOVEXA JOBS
-// JAVASCRIPT PART 3/5
-// CANDIDATE DASHBOARD AND JOB FUNCTIONS
-// ==========================================
-
-
-// ==========================================
-// 1. CANDIDATE DASHBOARD
-// ==========================================
 
 function candidatePage() {
+  if (!isCandidate()) return publicPage();
 
-  hide("authSection");
-  hide("adminLoginSection");
-  hide("adminDashboard");
-
-  hide("about");
-  hide("careers");
-  hide("contact");
+  [
+    "authSection",
+    "adminLoginSection",
+    "adminDashboard",
+    "about",
+    "careers",
+    "contact"
+  ].forEach(hide);
 
   show("home");
   show("candidateDashboard");
@@ -755,643 +162,28 @@ function candidatePage() {
 
   if ($("candidateWelcome")) {
     $("candidateWelcome").textContent =
-      "Welcome, " + (currentUser?.displayName || "Candidate");
+      `Welcome, ${currentUser.displayName || "Candidate"}`;
   }
 
   if ($("profileEmail")) {
-    $("profileEmail").value = currentUser?.email || "";
+    $("profileEmail").value = currentUser.email || "";
   }
 
+  resetCandidateTabs();
   loadCandidateProfile();
-  loadPublishedJobs();
-  loadApplications();
-  loadSavedJobs();
 }
-
-
-// ==========================================
-// 2. LOAD CANDIDATE PROFILE
-// ==========================================
-
-async function loadCandidateProfile() {
-
-  if (!currentUser || !isCandidate()) return;
-
-  try {
-
-    const profile = await getUserProfile(currentUser.uid);
-
-    if (!profile) {
-      showMessage(
-        "profileMessage",
-        "Candidate profile was not found.",
-        "error"
-      );
-      return;
-    }
-
-    if ($("profileName")) {
-      $("profileName").value = profile.name || "";
-    }
-
-    if ($("profileEmail")) {
-      $("profileEmail").value = profile.email || currentUser.email || "";
-    }
-
-    if ($("profileMobile")) {
-      $("profileMobile").value = profile.mobile || "";
-    }
-
-    if ($("profileExperience")) {
-      $("profileExperience").value = profile.experience || "";
-    }
-
-    if ($("profileSalary")) {
-      $("profileSalary").value = profile.salary || "";
-    }
-
-  } catch (error) {
-
-    console.error("Profile loading error:", error);
-
-    showMessage(
-      "profileMessage",
-      getFriendlyError(error),
-      "error"
-    );
-
-  }
-}
-
-
-// ==========================================
-// 3. UPDATE CANDIDATE PROFILE
-// ==========================================
-
-async function updateCandidateProfile(event) {
-
-  event.preventDefault();
-
-  if (!(await verifyCurrentRole("candidate"))) {
-    showMessage(
-      "profileMessage",
-      "Please log in with your candidate account.",
-      "error"
-    );
-    return;
-  }
-
-  const name = getValue("profileName");
-  const mobile = getValue("profileMobile");
-  const experience = getValue("profileExperience");
-  const salary = getValue("profileSalary");
-
-  if (!name || !mobile || !experience || !salary) {
-    showMessage(
-      "profileMessage",
-      "Please complete all profile fields.",
-      "error"
-    );
-    return;
-  }
-
-  if (!/^[0-9]{10}$/.test(mobile)) {
-    showMessage(
-      "profileMessage",
-      "Enter a valid 10-digit mobile number.",
-      "error"
-    );
-    return;
-  }
-
-  try {
-
-    await updateDoc(
-      doc(db, "users", currentUser.uid),
-      {
-        name,
-        mobile,
-        experience,
-        salary,
-        updatedAt: serverTimestamp()
-      }
-    );
-
-    await updateProfile(currentUser, {
-      displayName: name
-    });
-
-    showMessage(
-      "profileMessage",
-      "Profile updated successfully.",
-      "success"
-    );
-
-    if ($("candidateWelcome")) {
-      $("candidateWelcome").textContent = "Welcome, " + name;
-    }
-
-  } catch (error) {
-
-    console.error("Profile update error:", error);
-
-    showMessage(
-      "profileMessage",
-      getFriendlyError(error),
-      "error"
-    );
-
-  }
-}
-
-
-// ==========================================
-// 4. LOAD PUBLISHED JOBS
-// ==========================================
-
-async function loadPublishedJobs() {
-
-  const list = $("candidateJobsList");
-
-  if (!list) return;
-
-  list.replaceChildren();
-
-  if (!(await verifyCurrentRole("candidate"))) {
-    showMessage(
-      "candidateJobsMessage",
-      "Please log in to view available jobs.",
-      "error"
-    );
-    return;
-  }
-
-  showMessage(
-    "candidateJobsMessage",
-    "Loading available jobs...",
-    "info"
-  );
-
-  try {
-
-    const jobsQuery = query(
-      collection(db, "jobs"),
-      where("status", "==", "published")
-    );
-
-    const snapshot = await getDocs(jobsQuery);
-
-    list.replaceChildren();
-
-    if (snapshot.empty) {
-      showMessage(
-        "candidateJobsMessage",
-        "No published jobs are currently available.",
-        "info"
-      );
-      return;
-    }
-
-    clearMessage("candidateJobsMessage");
-
-    snapshot.forEach((jobDocument) => {
-
-      const job = jobDocument.data();
-      const jobId = jobDocument.id;
-
-      const card = document.createElement("article");
-
-      card.className = "job-card";
-
-      card.innerHTML = `
-        <h3>${escapeHTML(job.title)}</h3>
-        <p><strong>Company:</strong> ${escapeHTML(job.company)}</p>
-        <p><strong>Location:</strong> ${escapeHTML(job.location)}</p>
-        <p><strong>Salary:</strong> ${escapeHTML(job.salary)}</p>
-        <p>${escapeHTML(job.description)}</p>
-
-        <div class="job-actions">
-          <button type="button"
-            data-action="apply"
-            data-job-id="${escapeHTML(jobId)}">
-            Apply Now
-          </button>
-
-          <button type="button"
-            data-action="save"
-            data-job-id="${escapeHTML(jobId)}">
-            Save Job
-          </button>
-        </div>
-      `;
-
-      list.appendChild(card);
-
-    });
-
-  } catch (error) {
-
-    console.error("Jobs loading error:", error);
-
-    showMessage(
-      "candidateJobsMessage",
-      getFriendlyError(error),
-      "error"
-    );
-
-  }
-}
-
-
-// ==========================================
-// 5. APPLY FOR A JOB
-// ==========================================
-
-async function applyForJob(jobId) {
-
-  if (!(await verifyCurrentRole("candidate"))) {
-    alert("Please log in as a candidate first.");
-    return;
-  }
-
-  if (!jobId) return;
-
-  try {
-
-    const jobRef = doc(db, "jobs", jobId);
-    const jobSnapshot = await getDoc(jobRef);
-
-    if (!jobSnapshot.exists()) {
-      alert("This job is no longer available.");
-      return;
-    }
-
-    const job = jobSnapshot.data();
-
-    if (job.status !== "published") {
-      alert("This job is not currently available.");
-      return;
-    }
-
-    const applicationId = currentUser.uid + "_" + jobId;
-
-    const applicationRef = doc(
-      db,
-      "applications",
-      applicationId
-    );
-
-    const existingApplication = await getDoc(applicationRef);
-
-    if (existingApplication.exists()) {
-      alert("You have already applied for this job.");
-      return;
-    }
-
-    const profile = await getUserProfile(currentUser.uid);
-
-    await setDoc(applicationRef, {
-
-      userId: currentUser.uid,
-      userName: profile?.name || currentUser.displayName || "",
-      userEmail: currentUser.email || "",
-      jobId,
-      jobTitle: job.title || "",
-      company: job.company || "",
-      status: "Submitted",
-      appliedAt: serverTimestamp()
-
-    });
-
-    alert("Your application has been submitted successfully.");
-
-    loadApplications();
-
-  } catch (error) {
-
-    console.error("Job application error:", error);
-
-    alert(getFriendlyError(error));
-
-  }
-}
-
-
-// ==========================================
-// 6. SAVE A JOB
-// ==========================================
-
-async function saveJob(jobId) {
-
-  if (!(await verifyCurrentRole("candidate"))) {
-    alert("Please log in as a candidate first.");
-    return;
-  }
-
-  if (!jobId) return;
-
-  try {
-
-    const jobRef = doc(db, "jobs", jobId);
-    const jobSnapshot = await getDoc(jobRef);
-
-    if (!jobSnapshot.exists() ||
-        jobSnapshot.data().status !== "published") {
-      alert("This job is no longer available.");
-      return;
-    }
-
-    const savedJobRef = doc(
-      db,
-      "users",
-      currentUser.uid,
-      "savedJobs",
-      jobId
-    );
-
-    const existing = await getDoc(savedJobRef);
-
-    if (existing.exists()) {
-      alert("This job is already saved.");
-      return;
-    }
-
-    await setDoc(savedJobRef, {
-      jobId,
-      savedAt: serverTimestamp()
-    });
-
-    alert("Job saved successfully.");
-
-    loadSavedJobs();
-
-  } catch (error) {
-
-    console.error("Save job error:", error);
-
-    alert(getFriendlyError(error));
-
-  }
-}
-
-
-// ==========================================
-// 7. REMOVE A SAVED JOB
-// ==========================================
-
-async function removeSavedJob(jobId) {
-
-  if (!(await verifyCurrentRole("candidate"))) return;
-
-  if (!jobId) return;
-
-  try {
-
-    await deleteDoc(
-      doc(
-        db,
-        "users",
-        currentUser.uid,
-        "savedJobs",
-        jobId
-      )
-    );
-
-    alert("Saved job removed.");
-
-    loadSavedJobs();
-
-  } catch (error) {
-
-    console.error("Remove saved job error:", error);
-
-    alert(getFriendlyError(error));
-
-  }
-}
-
-
-// ==========================================
-// 8. LOAD SAVED JOBS
-// ==========================================
-
-async function loadSavedJobs() {
-
-  const list = $("savedJobsList");
-
-  if (!list) return;
-
-  list.replaceChildren();
-
-  if (!(await verifyCurrentRole("candidate"))) return;
-
-  showMessage(
-    "savedJobsMessage",
-    "Loading saved jobs...",
-    "info"
-  );
-
-  try {
-
-    const savedSnapshot = await getDocs(
-      collection(db, "users", currentUser.uid, "savedJobs")
-    );
-
-    if (savedSnapshot.empty) {
-      showMessage(
-        "savedJobsMessage",
-        "You have not saved any jobs yet.",
-        "info"
-      );
-      return;
-    }
-
-    const jobs = [];
-
-    for (const savedDocument of savedSnapshot.docs) {
-
-      const jobSnapshot = await getDoc(
-        doc(db, "jobs", savedDocument.id)
-      );
-
-      if (jobSnapshot.exists()) {
-
-        const job = jobSnapshot.data();
-
-        if (job.status === "published") {
-          jobs.push({
-            id: savedDocument.id,
-            ...job
-          });
-        }
-
-      }
-
-    }
-
-    list.replaceChildren();
-
-    if (jobs.length === 0) {
-      showMessage(
-        "savedJobsMessage",
-        "No saved jobs are currently available.",
-        "info"
-      );
-      return;
-    }
-
-    clearMessage("savedJobsMessage");
-
-    jobs.forEach((job) => {
-
-      const card = document.createElement("article");
-
-      card.className = "job-card";
-
-      card.innerHTML = `
-        <h3>${escapeHTML(job.title)}</h3>
-        <p><strong>Company:</strong> ${escapeHTML(job.company)}</p>
-        <p><strong>Location:</strong> ${escapeHTML(job.location)}</p>
-        <p><strong>Salary:</strong> ${escapeHTML(job.salary)}</p>
-
-        <div class="job-actions">
-          <button type="button"
-            data-action="apply"
-            data-job-id="${escapeHTML(job.id)}">
-            Apply Now
-          </button>
-
-          <button type="button"
-            data-action="remove-saved"
-            data-job-id="${escapeHTML(job.id)}">
-            Remove Saved Job
-          </button>
-        </div>
-      `;
-
-      list.appendChild(card);
-
-    });
-
-  } catch (error) {
-
-    console.error("Saved jobs loading error:", error);
-
-    showMessage(
-      "savedJobsMessage",
-      getFriendlyError(error),
-      "error"
-    );
-
-  }
-}
-
-
-// ==========================================
-// 9. LOAD CANDIDATE APPLICATIONS
-// ==========================================
-
-async function loadApplications() {
-
-  const list = $("myApplicationsList");
-
-  if (!list) return;
-
-  list.replaceChildren();
-
-  if (!(await verifyCurrentRole("candidate"))) return;
-
-  showMessage(
-    "applicationsMessage",
-    "Loading your applications...",
-    "info"
-  );
-
-  try {
-
-    const applicationsQuery = query(
-      collection(db, "applications"),
-      where("userId", "==", currentUser.uid)
-    );
-
-    const snapshot = await getDocs(applicationsQuery);
-
-    if (snapshot.empty) {
-      showMessage(
-        "applicationsMessage",
-        "You have not applied for any jobs yet.",
-        "info"
-      );
-      return;
-    }
-
-    clearMessage("applicationsMessage");
-
-    snapshot.forEach((applicationDocument) => {
-
-      const application = applicationDocument.data();
-
-      const card = document.createElement("article");
-
-      card.className = "application-card";
-
-      card.innerHTML = `
-        <h3>${escapeHTML(application.jobTitle)}</h3>
-        <p><strong>Company:</strong> ${escapeHTML(application.company || "Not specified")}</p>
-        <p><strong>Status:</strong>
-          <span class="application-status">
-            ${escapeHTML(application.status || "Submitted")}
-          </span>
-        </p>
-      `;
-
-      list.appendChild(card);
-
-    });
-
-  } catch (error) {
-
-    console.error("Applications loading error:", error);
-
-    showMessage(
-      "applicationsMessage",
-      getFriendlyError(error),
-      "error"
-    );
-
-  }
-}
-
-
-// ==========================================
-// PART 3/5 END
-// NEXT: PART 4/5
-// ==========================================
-// ==========================================
-// INNOVEXA JOBS
-// JAVASCRIPT PART 4/5
-// ADMIN DASHBOARD AND JOB MANAGEMENT
-// ==========================================
-
-
-// ==========================================
-// 1. ADMIN DASHBOARD
-// ==========================================
 
 async function adminPage() {
+  if (!isAdmin()) return publicPage();
 
-  if (!(await verifyCurrentRole("admin"))) {
-    publicPage();
-    return;
-  }
-
-  hide("authSection");
-  hide("adminLoginSection");
-  hide("candidateDashboard");
-
-  hide("about");
-  hide("careers");
-  hide("contact");
+  [
+    "authSection",
+    "adminLoginSection",
+    "candidateDashboard",
+    "about",
+    "careers",
+    "contact"
+  ].forEach(hide);
 
   show("home");
   show("adminDashboard");
@@ -1402,141 +194,715 @@ async function adminPage() {
       currentUser.email || "Administrator";
   }
 
-  await loadAdminJobs();
-  await loadAllApplications();
-  await loadCandidates();
+  await Promise.all([
+    loadAdminJobs(),
+    loadAllApplications(),
+    loadCandidates()
+  ]);
+}
+
+async function loadCandidateProfile() {
+  if (!isCandidate()) return;
+
+  try {
+    const p = await getProfile(currentUser.uid);
+
+    if (!p) {
+      return message(
+        "profileMessage",
+        "Candidate profile not found. Please contact support.",
+        "error"
+      );
+    }
+
+    $("profileName").value = p.name || currentUser.displayName || "";
+    $("profileEmail").value = p.email || currentUser.email || "";
+    $("profileMobile").value = p.mobile || "";
+    $("profileExperience").value = p.experience || "";
+    $("profileSalary").value = p.salary || "";
+
+  } catch (e) {
+    message("profileMessage", friendlyError(e), "error");
+  }
+}
+// ==========================================
+// CANDIDATE REGISTRATION
+// ==========================================
+
+async function registerCandidate(event) {
+  event.preventDefault();
+
+  const name = value("userName");
+  const email = value("userEmail").toLowerCase();
+  const mobile = value("userMobile");
+  const password = $("userPassword")?.value || "";
+  const experience = value("registerExperience");
+  const salary = value("registerSalary");
+
+  clearMessage("registerMessage");
+
+  if (!name || !email || !mobile || !password || !experience || !salary) {
+    return message("registerMessage", "Please complete all fields.", "error");
+  }
+
+  if (!/^[0-9]{10}$/.test(mobile)) {
+    return message("registerMessage", "Enter a valid 10-digit mobile number.", "error");
+  }
+
+  if (password.length < 8) {
+    return message("registerMessage", "Password must contain at least 8 characters.", "error");
+  }
+
+  const button = $("candidateRegisterSubmit");
+  if (button) button.disabled = true;
+
+  registeringCandidate = true;
+  suppressAuthObserver = true;
+
+  try {
+    const credential = await createUserWithEmailAndPassword(
+      auth, email, password
+    );
+
+    const user = credential.user;
+
+    await updateProfile(user, { displayName: name });
+
+    await setDoc(doc(db, "users", user.uid), {
+      name,
+      email,
+      mobile,
+      experience,
+      salary,
+      role: "candidate",
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    });
+
+    currentUser = user;
+    currentUserRole = "candidate";
+
+    $("candidateRegisterForm")?.reset();
+
+    candidatePage();
+
+    message(
+      "registerMessage",
+      "Account created successfully!",
+      "success"
+    );
+
+  } catch (error) {
+    console.error(error);
+    message("registerMessage", friendlyError(error), "error");
+
+    if (auth.currentUser) {
+      await signOut(auth);
+    }
+
+    currentUser = null;
+    currentUserRole = null;
+
+  } finally {
+    registeringCandidate = false;
+    suppressAuthObserver = false;
+    if (button) button.disabled = false;
+  }
 }
 
 
 // ==========================================
-// 2. LOAD ADMIN JOBS
+// CANDIDATE LOGIN
 // ==========================================
 
-async function loadAdminJobs() {
+async function loginCandidate(event) {
+  event.preventDefault();
 
-  const list = $("manageJobs");
+  const email = value("loginEmail").toLowerCase();
+  const password = $("loginPassword")?.value || "";
 
+  clearMessage("loginMessage");
+
+  if (!email || !password) {
+    return message("loginMessage", "Enter email and password.", "error");
+  }
+
+  const button = $("candidateLoginSubmit");
+  if (button) button.disabled = true;
+
+  suppressAuthObserver = true;
+
+  try {
+    const credential = await signInWithEmailAndPassword(
+      auth, email, password
+    );
+
+    const user = credential.user;
+    const role = await getRole(user.uid);
+
+    if (role !== "candidate") {
+      await signOut(auth);
+      currentUser = null;
+      currentUserRole = null;
+
+      return message(
+        "loginMessage",
+        "This account is not registered as a candidate.",
+        "error"
+      );
+    }
+
+    currentUser = user;
+    currentUserRole = role;
+
+    $("candidateLoginForm")?.reset();
+    candidatePage();
+
+  } catch (error) {
+    console.error(error);
+    message("loginMessage", friendlyError(error), "error");
+
+  } finally {
+    suppressAuthObserver = false;
+    if (button) button.disabled = false;
+  }
+}
+
+
+// ==========================================
+// ADMIN LOGIN
+// ==========================================
+
+async function loginAdmin(event) {
+  event.preventDefault();
+
+  const email = value("adminEmail").toLowerCase();
+  const password = $("adminPassword")?.value || "";
+
+  clearMessage("adminLoginMessage");
+
+  if (!email || !password) {
+    return message("adminLoginMessage", "Enter admin email and password.", "error");
+  }
+
+  const button = $("adminLoginSubmit");
+  if (button) button.disabled = true;
+
+  suppressAuthObserver = true;
+
+  try {
+    const credential = await signInWithEmailAndPassword(
+      auth, email, password
+    );
+
+    const user = credential.user;
+    const role = await getRole(user.uid);
+
+    if (role !== "admin") {
+      await signOut(auth);
+      currentUser = null;
+      currentUserRole = null;
+
+      return message(
+        "adminLoginMessage",
+        "Access denied. This account is not an administrator.",
+        "error"
+      );
+    }
+
+    currentUser = user;
+    currentUserRole = role;
+
+    $("adminLoginForm")?.reset();
+    await adminPage();
+
+  } catch (error) {
+    console.error(error);
+    message("adminLoginMessage", friendlyError(error), "error");
+
+  } finally {
+    suppressAuthObserver = false;
+    if (button) button.disabled = false;
+  }
+}
+
+
+// ==========================================
+// FORGOT PASSWORD
+// ==========================================
+
+async function resetPassword() {
+  const email = value("loginEmail") || value("userEmail");
+
+  if (!email) {
+    return message(
+      "loginMessage",
+      "Enter your registered email address first.",
+      "error"
+    );
+  }
+
+  try {
+    await sendPasswordResetEmail(auth, email);
+
+    message(
+      "loginMessage",
+      "If an account exists, a password reset link will be sent.",
+      "success"
+    );
+
+  } catch (error) {
+    message("loginMessage", friendlyError(error), "error");
+  }
+}
+
+
+// ==========================================
+// LOGOUT
+// ==========================================
+
+async function logoutUser() {
+  try {
+    await signOut(auth);
+
+    currentUser = null;
+    currentUserRole = null;
+
+    publicPage();
+
+    message("loginMessage", "Logged out successfully.", "success");
+
+  } catch (error) {
+    alert(friendlyError(error));
+  }
+}
+
+
+// ==========================================
+// VERIFY ROLE
+// ==========================================
+
+async function verifyCurrentRole(expectedRole) {
+  if (!auth.currentUser) return false;
+
+  try {
+    const role = await getRole(auth.currentUser.uid);
+
+    if (role !== expectedRole) return false;
+
+    currentUser = auth.currentUser;
+    currentUserRole = role;
+
+    return true;
+
+  } catch (error) {
+    console.error(error);
+    return false;
+  }
+}
+
+
+// ==========================================
+// UPDATE CANDIDATE PROFILE
+// ==========================================
+
+async function updateCandidateProfile(event) {
+  event.preventDefault();
+
+  if (!(await verifyCurrentRole("candidate"))) {
+    return message("profileMessage", "Candidate login required.", "error");
+  }
+
+  const name = value("profileName");
+  const mobile = value("profileMobile");
+  const experience = value("profileExperience");
+  const salary = value("profileSalary");
+
+  if (!name || !mobile || !experience || !salary) {
+    return message("profileMessage", "Complete all profile fields.", "error");
+  }
+
+  if (!/^[0-9]{10}$/.test(mobile)) {
+    return message("profileMessage", "Enter a valid 10-digit mobile number.", "error");
+  }
+
+  try {
+    await updateDoc(doc(db, "users", currentUser.uid), {
+      name,
+      mobile,
+      experience,
+      salary,
+      updatedAt: serverTimestamp()
+    });
+
+    await updateProfile(currentUser, { displayName: name });
+
+    if ($("candidateWelcome")) {
+      $("candidateWelcome").textContent = "Welcome, " + name;
+    }
+
+    message("profileMessage", "Profile updated successfully.", "success");
+
+  } catch (error) {
+    message("profileMessage", friendlyError(error), "error");
+  }
+}
+
+
+// ==========================================
+// LOAD PUBLISHED JOBS
+// ==========================================
+
+async function loadPublishedJobs() {
+  const list = $("candidateJobsList");
   if (!list) return;
 
   list.replaceChildren();
 
-  if (!(await verifyCurrentRole("admin"))) return;
+  if (!(await verifyCurrentRole("candidate"))) {
+    return message("candidateJobsMessage", "Candidate login required.", "error");
+  }
 
-  showMessage("manageJobsMessage", "Loading jobs...", "info");
+  message("candidateJobsMessage", "Loading jobs...", "info");
 
   try {
-
-    const snapshot = await getDocs(collection(db, "jobs"));
+    const snapshot = await getDocs(
+      query(collection(db, "jobs"), where("status", "==", "published"))
+    );
 
     if (snapshot.empty) {
-      showMessage(
-        "manageJobsMessage",
-        "No jobs have been posted yet.",
-        "info"
-      );
-      return;
+      return message("candidateJobsMessage", "No published jobs available.", "info");
     }
 
-    clearMessage("manageJobsMessage");
+    clearMessage("candidateJobsMessage");
 
-    snapshot.forEach((jobDocument) => {
-
-      const job = jobDocument.data();
-      const jobId = jobDocument.id;
+    snapshot.forEach(docSnap => {
+      const job = docSnap.data();
+      const id = docSnap.id;
 
       const card = document.createElement("article");
-
       card.className = "job-card";
 
       card.innerHTML = `
-        <h3>${escapeHTML(job.title)}</h3>
-        <p><strong>Company:</strong> ${escapeHTML(job.company)}</p>
-        <p><strong>Location:</strong> ${escapeHTML(job.location)}</p>
-        <p><strong>Salary:</strong> ${escapeHTML(job.salary)}</p>
-        <p><strong>Status:</strong> ${escapeHTML(job.status)}</p>
-        <p>${escapeHTML(job.description)}</p>
-
+        <h3>${safe(job.title)}</h3>
+        <p><strong>Company:</strong> ${safe(job.company)}</p>
+        <p><strong>Location:</strong> ${safe(job.location)}</p>
+        <p><strong>Salary:</strong> ${safe(job.salary)}</p>
+        <p>${safe(job.description)}</p>
         <div class="job-actions">
-          <button type="button"
-            data-action="edit-job"
-            data-job-id="${escapeHTML(jobId)}">
-            Edit
-          </button>
-
-          <button type="button"
-            data-action="delete-job"
-            data-job-id="${escapeHTML(jobId)}">
-            Delete
-          </button>
+          <button type="button" data-action="apply" data-job-id="${safe(id)}">Apply Now</button>
+          <button type="button" data-action="save" data-job-id="${safe(id)}">Save Job</button>
         </div>
       `;
 
       list.appendChild(card);
-
     });
 
   } catch (error) {
-
-    console.error("Admin jobs loading error:", error);
-
-    showMessage(
-      "manageJobsMessage",
-      getFriendlyError(error),
-      "error"
-    );
-
+    message("candidateJobsMessage", friendlyError(error), "error");
   }
 }
 
 
 // ==========================================
-// 3. CREATE OR UPDATE JOB
+// APPLY FOR JOB
 // ==========================================
 
-async function createJob(event) {
+async function applyForJob(jobId) {
+  if (!(await verifyCurrentRole("candidate"))) {
+    return alert("Please log in as a candidate.");
+  }
 
+  if (!jobId) return;
+
+  try {
+    const jobRef = doc(db, "jobs", jobId);
+    const jobSnap = await getDoc(jobRef);
+
+    if (!jobSnap.exists() || jobSnap.data().status !== "published") {
+      return alert("This job is no longer available.");
+    }
+
+    const applicationId = currentUser.uid + "_" + jobId;
+    const applicationRef = doc(db, "applications", applicationId);
+
+    if ((await getDoc(applicationRef)).exists()) {
+      return alert("You have already applied for this job.");
+    }
+
+    const job = jobSnap.data();
+    const profile = await getProfile(currentUser.uid);
+
+    await setDoc(applicationRef, {
+      userId: currentUser.uid,
+      userName: profile?.name || currentUser.displayName || "",
+      userEmail: currentUser.email || "",
+      jobId,
+      jobTitle: job.title || "",
+      company: job.company || "",
+      status: "Submitted",
+      appliedAt: serverTimestamp()
+    });
+
+    alert("Application submitted successfully.");
+    await loadApplications();
+
+  } catch (error) {
+    alert(friendlyError(error));
+  }
+}
+
+
+// ==========================================
+// SAVE JOB
+// ==========================================
+
+async function saveJob(jobId) {
+  if (!(await verifyCurrentRole("candidate"))) {
+    return alert("Please log in as a candidate.");
+  }
+
+  if (!jobId) return;
+
+  try {
+    const jobSnap = await getDoc(doc(db, "jobs", jobId));
+
+    if (!jobSnap.exists() || jobSnap.data().status !== "published") {
+      return alert("This job is no longer available.");
+    }
+
+    const ref = doc(db, "users", currentUser.uid, "savedJobs", jobId);
+
+    if ((await getDoc(ref)).exists()) {
+      return alert("This job is already saved.");
+    }
+
+    await setDoc(ref, {
+      jobId,
+      savedAt: serverTimestamp()
+    });
+
+    alert("Job saved successfully.");
+    await loadSavedJobs();
+
+  } catch (error) {
+    alert(friendlyError(error));
+  }
+}
+
+
+// ==========================================
+// REMOVE SAVED JOB
+// ==========================================
+
+async function removeSavedJob(jobId) {
+  if (!(await verifyCurrentRole("candidate")) || !jobId) return;
+
+  try {
+    await deleteDoc(
+      doc(db, "users", currentUser.uid, "savedJobs", jobId)
+    );
+
+    alert("Saved job removed.");
+    await loadSavedJobs();
+
+  } catch (error) {
+    alert(friendlyError(error));
+  }
+}
+
+
+// ==========================================
+// LOAD SAVED JOBS
+// ==========================================
+
+async function loadSavedJobs() {
+  const list = $("savedJobsList");
+  if (!list) return;
+
+  list.replaceChildren();
+
+  if (!(await verifyCurrentRole("candidate"))) return;
+
+  message("savedJobsMessage", "Loading saved jobs...", "info");
+
+  try {
+    const saved = await getDocs(
+      collection(db, "users", currentUser.uid, "savedJobs")
+    );
+
+    if (saved.empty) {
+      return message("savedJobsMessage", "You have not saved any jobs yet.", "info");
+    }
+
+    let count = 0;
+
+    for (const savedDoc of saved.docs) {
+      const jobSnap = await getDoc(doc(db, "jobs", savedDoc.id));
+
+      if (!jobSnap.exists() || jobSnap.data().status !== "published") continue;
+
+      const job = jobSnap.data();
+      const card = document.createElement("article");
+
+      card.className = "job-card";
+      card.innerHTML = `
+        <h3>${safe(job.title)}</h3>
+        <p><strong>Company:</strong> ${safe(job.company)}</p>
+        <p><strong>Location:</strong> ${safe(job.location)}</p>
+        <p><strong>Salary:</strong> ${safe(job.salary)}</p>
+        <div class="job-actions">
+          <button type="button" data-action="apply" data-job-id="${safe(savedDoc.id)}">Apply Now</button>
+          <button type="button" data-action="remove-saved" data-job-id="${safe(savedDoc.id)}">Remove Saved Job</button>
+        </div>
+      `;
+
+      list.appendChild(card);
+      count++;
+    }
+
+    if (!count) {
+      message("savedJobsMessage", "No saved jobs are currently available.", "info");
+    } else {
+      clearMessage("savedJobsMessage");
+    }
+
+  } catch (error) {
+    message("savedJobsMessage", friendlyError(error), "error");
+  }
+}
+
+
+// ==========================================
+// LOAD CANDIDATE APPLICATIONS
+// ==========================================
+
+async function loadApplications() {
+  const list = $("myApplicationsList");
+  if (!list) return;
+
+  list.replaceChildren();
+
+  if (!(await verifyCurrentRole("candidate"))) return;
+
+  message("applicationsMessage", "Loading applications...", "info");
+
+  try {
+    const snapshot = await getDocs(
+      query(
+        collection(db, "applications"),
+        where("userId", "==", currentUser.uid)
+      )
+    );
+
+    if (snapshot.empty) {
+      return message("applicationsMessage", "You have not applied for any jobs yet.", "info");
+    }
+
+    clearMessage("applicationsMessage");
+
+    snapshot.forEach(docSnap => {
+      const app = docSnap.data();
+      const card = document.createElement("article");
+
+      card.className = "application-card";
+      card.innerHTML = `
+        <h3>${safe(app.jobTitle || "Job Application")}</h3>
+        <p><strong>Company:</strong> ${safe(app.company || "")}</p>
+        <p><strong>Status:</strong> ${safe(app.status || "Submitted")}</p>
+      `;
+
+      list.appendChild(card);
+    });
+
+  } catch (error) {
+    message("applicationsMessage", friendlyError(error), "error");
+  }
+}
+// ==========================================
+// ADMIN: LOAD JOBS
+// ==========================================
+
+async function loadAdminJobs() {
+  const list = $("manageJobs");
+  if (!list) return;
+
+  list.replaceChildren();
+
+  if (!(await verifyCurrentRole("admin"))) {
+    return message("manageJobsMessage", "Admin login required.", "error");
+  }
+
+  message("manageJobsMessage", "Loading jobs...", "info");
+
+  try {
+    const snapshot = await getDocs(collection(db, "jobs"));
+
+    if (snapshot.empty) {
+      return message("manageJobsMessage", "No jobs found.", "info");
+    }
+
+    clearMessage("manageJobsMessage");
+
+    snapshot.forEach(docSnap => {
+      const job = docSnap.data();
+      const card = document.createElement("article");
+
+      card.className = "job-card";
+      card.innerHTML = `
+        <h3>${safe(job.title)}</h3>
+        <p><strong>Company:</strong> ${safe(job.company)}</p>
+        <p><strong>Location:</strong> ${safe(job.location)}</p>
+        <p><strong>Salary:</strong> ${safe(job.salary)}</p>
+        <p><strong>Status:</strong> ${safe(job.status)}</p>
+        <div class="job-actions">
+          <button type="button" data-action="edit-job"
+            data-job-id="${safe(docSnap.id)}">Edit</button>
+          <button type="button" data-action="delete-job"
+            data-job-id="${safe(docSnap.id)}">Delete</button>
+        </div>
+      `;
+
+      list.appendChild(card);
+    });
+
+  } catch (error) {
+    message("manageJobsMessage", friendlyError(error), "error");
+  }
+}
+
+
+// ==========================================
+// ADMIN: CREATE / UPDATE JOB
+// ==========================================
+
+async function saveJob(event) {
   event.preventDefault();
 
   if (!(await verifyCurrentRole("admin"))) {
-    showMessage(
-      "publishMessage",
-      "Administrator access required.",
-      "error"
-    );
-    return;
+    return message("publishMessage", "Admin login required.", "error");
   }
 
-  const title = getValue("jobTitle");
-  const company = getValue("companyName");
-  const location = getValue("jobLocation");
-  const salary = getValue("jobSalary");
-  const description = getValue("jobDescription");
-  const status = getValue("jobStatus") || "published";
+  const title = value("jobTitle");
+  const company = value("companyName");
+  const location = value("jobLocation");
+  const salary = value("jobSalary");
+  const description = value("jobDescription");
+  const status = value("jobStatus") || "published";
+  const editingId = value("editingJobId");
 
   if (!title || !company || !location || !salary || !description) {
-    showMessage(
-      "publishMessage",
-      "Please complete all job fields.",
-      "error"
-    );
-    return;
+    return message("publishMessage", "Complete all job fields.", "error");
   }
 
   if (!["published", "draft"].includes(status)) {
-    showMessage(
-      "publishMessage",
-      "Invalid job status.",
-      "error"
-    );
-    return;
+    return message("publishMessage", "Invalid job status.", "error");
   }
 
-  const submitButton = $("publishJob");
-
-  if (submitButton) submitButton.disabled = true;
+  const button = $("publishJob");
+  if (button) button.disabled = true;
 
   try {
-
     const jobData = {
       title,
       company,
@@ -1547,38 +913,17 @@ async function createJob(event) {
       updatedAt: serverTimestamp()
     };
 
-    const jobId = getValue("editingJobId");
-
-    if (jobId) {
-
-      await updateDoc(
-        doc(db, "jobs", jobId),
-        jobData
-      );
-
-      showMessage(
-        "publishMessage",
-        "Job updated successfully.",
-        "success"
-      );
-
+    if (editingId) {
+      await updateDoc(doc(db, "jobs", editingId), jobData);
+      message("publishMessage", "Job updated successfully.", "success");
     } else {
+      await addDoc(collection(db, "jobs"), {
+        ...jobData,
+        createdAt: serverTimestamp(),
+        createdBy: currentUser.uid
+      });
 
-      await addDoc(
-        collection(db, "jobs"),
-        {
-          ...jobData,
-          createdAt: serverTimestamp(),
-          createdBy: currentUser.uid
-        }
-      );
-
-      showMessage(
-        "publishMessage",
-        "Job published successfully.",
-        "success"
-      );
-
+      message("publishMessage", "Job posted successfully.", "success");
     }
 
     $("jobForm")?.reset();
@@ -1587,62 +932,36 @@ async function createJob(event) {
       $("editingJobId").value = "";
     }
 
-    editingJobId = null;
-
     if ($("jobFormHeading")) {
-      $("jobFormHeading").textContent = "Post a New Job";
+      $("jobFormHeading").textContent = "Post a Job";
     }
-
-    if ($("publishJob")) {
-      $("publishJob").textContent = "Publish Job";
-    }
-
-    hide("cancelJobEdit");
 
     await loadAdminJobs();
 
   } catch (error) {
-
-    console.error("Job save error:", error);
-
-    showMessage(
-      "publishMessage",
-      getFriendlyError(error),
-      "error"
-    );
+    message("publishMessage", friendlyError(error), "error");
 
   } finally {
-
-    if (submitButton) submitButton.disabled = false;
-
+    if (button) button.disabled = false;
   }
 }
 
 
 // ==========================================
-// 4. EDIT JOB
+// ADMIN: EDIT JOB
 // ==========================================
 
 async function editJob(jobId) {
-
-  if (!(await verifyCurrentRole("admin"))) {
-    alert("Administrator access required.");
-    return;
-  }
-
-  if (!jobId) return;
+  if (!(await verifyCurrentRole("admin")) || !jobId) return;
 
   try {
+    const snap = await getDoc(doc(db, "jobs", jobId));
 
-    const jobRef = doc(db, "jobs", jobId);
-    const snapshot = await getDoc(jobRef);
-
-    if (!snapshot.exists()) {
-      alert("Job not found.");
-      return;
+    if (!snap.exists()) {
+      return message("publishMessage", "Job not found.", "error");
     }
 
-    const job = snapshot.data();
+    const job = snap.data();
 
     $("editingJobId").value = jobId;
     $("jobTitle").value = job.title || "";
@@ -1652,457 +971,277 @@ async function editJob(jobId) {
     $("jobDescription").value = job.description || "";
     $("jobStatus").value = job.status || "published";
 
-    editingJobId = jobId;
+    if ($("jobFormHeading")) {
+      $("jobFormHeading").textContent = "Edit Job";
+    }
 
-    $("jobFormHeading").textContent = "Edit Job";
-    $("publishJob").textContent = "Update Job";
-
-    show("cancelJobEdit");
-
-    $("jobForm").scrollIntoView({
+    $("jobForm")?.scrollIntoView({
       behavior: "smooth",
       block: "start"
     });
 
   } catch (error) {
-
-    console.error("Edit job error:", error);
-
-    alert(getFriendlyError(error));
-
+    message("publishMessage", friendlyError(error), "error");
   }
 }
 
 
 // ==========================================
-// 5. CANCEL JOB EDIT
-// ==========================================
-
-function cancelJobEdit() {
-
-  $("jobForm")?.reset();
-
-  if ($("editingJobId")) {
-    $("editingJobId").value = "";
-  }
-
-  editingJobId = null;
-
-  if ($("jobFormHeading")) {
-    $("jobFormHeading").textContent = "Post a New Job";
-  }
-
-  if ($("publishJob")) {
-    $("publishJob").textContent = "Publish Job";
-  }
-
-  hide("cancelJobEdit");
-
-  clearMessage("publishMessage");
-
-}
-
-
-// ==========================================
-// 6. DELETE JOB
+// ADMIN: DELETE JOB
 // ==========================================
 
 async function deleteJob(jobId) {
+  if (!(await verifyCurrentRole("admin")) || !jobId) return;
 
-  if (!(await verifyCurrentRole("admin"))) {
-    alert("Administrator access required.");
-    return;
-  }
-
-  if (!jobId) return;
-
-  const confirmed = confirm(
-    "Are you sure you want to delete this job?"
-  );
-
-  if (!confirmed) return;
+  if (!confirm("Are you sure you want to delete this job?")) return;
 
   try {
-
     await deleteDoc(doc(db, "jobs", jobId));
 
-    showMessage(
-      "manageJobsMessage",
-      "Job deleted successfully.",
-      "success"
-    );
-
+    message("manageJobsMessage", "Job deleted successfully.", "success");
     await loadAdminJobs();
 
   } catch (error) {
-
-    console.error("Delete job error:", error);
-
-    showMessage(
-      "manageJobsMessage",
-      getFriendlyError(error),
-      "error"
-    );
-
+    message("manageJobsMessage", friendlyError(error), "error");
   }
 }
 
 
 // ==========================================
-// 7. LOAD ALL APPLICATIONS FOR ADMIN
+// ADMIN: LOAD ALL APPLICATIONS
 // ==========================================
 
 async function loadAllApplications() {
-
   const list = $("adminApplicationsList");
-
   if (!list) return;
 
   list.replaceChildren();
 
-  if (!(await verifyCurrentRole("admin"))) return;
+  if (!(await verifyCurrentRole("admin"))) {
+    return message("adminApplicationsMessage", "Admin login required.", "error");
+  }
 
-  showMessage(
-    "adminApplicationsMessage",
-    "Loading applications...",
-    "info"
-  );
+  message("adminApplicationsMessage", "Loading applications...", "info");
 
   try {
-
-    const snapshot = await getDocs(
-      collection(db, "applications")
-    );
+    const snapshot = await getDocs(collection(db, "applications"));
 
     if (snapshot.empty) {
-      showMessage(
-        "adminApplicationsMessage",
-        "No applications received yet.",
-        "info"
-      );
-      return;
+      return message("adminApplicationsMessage", "No applications received.", "info");
     }
 
     clearMessage("adminApplicationsMessage");
 
-    snapshot.forEach((applicationDocument) => {
-
-      const application = applicationDocument.data();
-      const applicationId = applicationDocument.id;
-
+    snapshot.forEach(docSnap => {
+      const app = docSnap.data();
       const card = document.createElement("article");
 
       card.className = "application-card";
-
-      const select = document.createElement("select");
-
-      select.setAttribute("data-status-select", applicationId);
-
-      const statuses = [
-        "Submitted",
-        "Under Review",
-        "Shortlisted",
-        "Interview Scheduled",
-        "Selected",
-        "Rejected"
-      ];
-
-      statuses.forEach((status) => {
-
-        const option = document.createElement("option");
-
-        option.value = status;
-        option.textContent = status;
-
-        if ((application.status || "Submitted") === status) {
-          option.selected = true;
-        }
-
-        select.appendChild(option);
-
-      });
-
       card.innerHTML = `
-        <h3>${escapeHTML(application.jobTitle || "Job Application")}</h3>
-        <p><strong>Candidate:</strong> ${escapeHTML(application.userName || "Candidate")}</p>
-        <p><strong>Email:</strong> ${escapeHTML(application.userEmail || "")}</p>
-        <p><strong>Current Status:</strong> ${escapeHTML(application.status || "Submitted")}</p>
+        <h3>${safe(app.jobTitle || "Job Application")}</h3>
+        <p><strong>Candidate:</strong> ${safe(app.userName)}</p>
+        <p><strong>Email:</strong> ${safe(app.userEmail)}</p>
+        <p><strong>Company:</strong> ${safe(app.company)}</p>
+        <p><strong>Status:</strong> ${safe(app.status || "Submitted")}</p>
+
+        <label>
+          Update Status
+          <select data-status-select="${safe(docSnap.id)}">
+            <option value="Submitted">Submitted</option>
+            <option value="Under Review">Under Review</option>
+            <option value="Shortlisted">Shortlisted</option>
+            <option value="Rejected">Rejected</option>
+            <option value="Selected">Selected</option>
+          </select>
+        </label>
+
+        <button type="button"
+          data-action="update-application"
+          data-application-id="${safe(docSnap.id)}">
+          Update Status
+        </button>
       `;
-
-      const updateButton = document.createElement("button");
-
-      updateButton.type = "button";
-      updateButton.textContent = "Update Status";
-      updateButton.dataset.action = "update-application";
-      updateButton.dataset.applicationId = applicationId;
-
-      card.appendChild(select);
-      card.appendChild(updateButton);
 
       list.appendChild(card);
 
+      const select = card.querySelector("[data-status-select]");
+      if (select) select.value = app.status || "Submitted";
     });
 
   } catch (error) {
-
-    console.error("Admin applications error:", error);
-
-    showMessage(
-      "adminApplicationsMessage",
-      getFriendlyError(error),
-      "error"
-    );
-
+    message("adminApplicationsMessage", friendlyError(error), "error");
   }
 }
 
 
 // ==========================================
-// 8. UPDATE APPLICATION STATUS
+// ADMIN: UPDATE APPLICATION STATUS
 // ==========================================
 
 async function updateApplicationStatus(applicationId, status) {
+  if (!(await verifyCurrentRole("admin"))) return;
 
-  if (!(await verifyCurrentRole("admin"))) {
-    alert("Administrator access required.");
-    return;
-  }
-
-  const allowedStatuses = [
+  const allowed = [
     "Submitted",
     "Under Review",
     "Shortlisted",
-    "Interview Scheduled",
-    "Selected",
-    "Rejected"
+    "Rejected",
+    "Selected"
   ];
 
-  if (!allowedStatuses.includes(status)) {
-    alert("Invalid application status.");
-    return;
+  if (!applicationId || !allowed.includes(status)) {
+    return message("adminApplicationsMessage", "Invalid application status.", "error");
   }
 
   try {
+    await updateDoc(doc(db, "applications", applicationId), {
+      status,
+      updatedAt: serverTimestamp()
+    });
 
-    await updateDoc(
-      doc(db, "applications", applicationId),
-      {
-        status,
-        updatedAt: serverTimestamp()
-      }
-    );
-
-    showMessage(
-      "adminApplicationsMessage",
-      "Application status updated successfully.",
-      "success"
-    );
-
+    message("adminApplicationsMessage", "Application status updated.", "success");
     await loadAllApplications();
 
   } catch (error) {
-
-    console.error("Application status update error:", error);
-
-    showMessage(
-      "adminApplicationsMessage",
-      getFriendlyError(error),
-      "error"
-    );
-
+    message("adminApplicationsMessage", friendlyError(error), "error");
   }
 }
 
 
 // ==========================================
-// 9. LOAD REGISTERED CANDIDATES
+// ADMIN: LOAD REGISTERED CANDIDATES
 // ==========================================
 
 async function loadCandidates() {
-
   const list = $("usersList");
-
   if (!list) return;
 
   list.replaceChildren();
 
-  if (!(await verifyCurrentRole("admin"))) return;
+  if (!(await verifyCurrentRole("admin"))) {
+    return message("usersMessage", "Admin login required.", "error");
+  }
 
-  showMessage(
-    "usersMessage",
-    "Loading candidates...",
-    "info"
-  );
+  message("usersMessage", "Loading candidates...", "info");
 
   try {
-
     const snapshot = await getDocs(
-      query(
-        collection(db, "users"),
-        where("role", "==", "candidate")
-      )
+      query(collection(db, "users"), where("role", "==", "candidate"))
     );
 
     if (snapshot.empty) {
-      showMessage(
-        "usersMessage",
-        "No registered candidates found.",
-        "info"
-      );
-      return;
+      return message("usersMessage", "No registered candidates found.", "info");
     }
 
     clearMessage("usersMessage");
 
-    snapshot.forEach((userDocument) => {
-
-      const candidate = userDocument.data();
-
+    snapshot.forEach(docSnap => {
+      const user = docSnap.data();
       const card = document.createElement("article");
 
       card.className = "candidate-card";
-
       card.innerHTML = `
-        <h3>${escapeHTML(candidate.name || "Candidate")}</h3>
-        <p><strong>Email:</strong> ${escapeHTML(candidate.email || "")}</p>
-        <p><strong>Mobile:</strong> ${escapeHTML(candidate.mobile || "")}</p>
-        <p><strong>Experience:</strong> ${escapeHTML(candidate.experience || "")}</p>
-        <p><strong>Expected Salary:</strong> ${escapeHTML(candidate.salary || "")}</p>
+        <h3>${safe(user.name || "Candidate")}</h3>
+        <p><strong>Email:</strong> ${safe(user.email)}</p>
+        <p><strong>Mobile:</strong> ${safe(user.mobile)}</p>
+        <p><strong>Experience:</strong> ${safe(user.experience)}</p>
+        <p><strong>Expected Salary:</strong> ${safe(user.salary)}</p>
       `;
 
       list.appendChild(card);
-
     });
 
   } catch (error) {
-
-    console.error("Candidates loading error:", error);
-
-    showMessage(
-      "usersMessage",
-      getFriendlyError(error),
-      "error"
-    );
-
+    message("usersMessage", friendlyError(error), "error");
   }
 }
 
 
 // ==========================================
-// PART 4/5 END
-// NEXT: PART 5/5
-// ==========================================
-// ==========================================
-// INNOVEXA JOBS
-// JAVASCRIPT PART 5/5
-// EVENT CONNECTION, LANGUAGE AND AUTH SESSION
-// ==========================================
-
-
-// ==========================================
-// 1. SHOW CANDIDATE LOGIN
+// OPEN LOGIN SECTIONS
 // ==========================================
 
 function openCandidateLogin() {
+  [
+    "home",
+    "about",
+    "careers",
+    "contact",
+    "adminLoginSection",
+    "candidateDashboard",
+    "adminDashboard"
+  ].forEach(hide);
 
-  publicPage();
-
-  hide("adminLoginSection");
   show("authSection");
-
-  $("authSection")?.scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
-
+  clearMessage("loginMessage");
+  clearMessage("registerMessage");
 }
-
-
-// ==========================================
-// 2. SHOW ADMIN LOGIN
-// ==========================================
 
 function openAdminLogin() {
+  [
+    "home",
+    "about",
+    "careers",
+    "contact",
+    "authSection",
+    "candidateDashboard",
+    "adminDashboard"
+  ].forEach(hide);
 
-  publicPage();
-
-  hide("authSection");
   show("adminLoginSection");
-
-  $("adminLoginSection")?.scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
-
+  clearMessage("adminLoginMessage");
 }
 
 
 // ==========================================
-// 3. CANDIDATE DASHBOARD TABS
+// CANDIDATE DASHBOARD TABS
 // ==========================================
 
 function connectDashboardTabs() {
-
   document.querySelectorAll("[data-tab]").forEach(button => {
+    button.addEventListener("click", async () => {
+      if (!(await verifyCurrentRole("candidate"))) {
+        return publicPage();
+      }
 
-    button.addEventListener("click", () => {
+      const tab = button.dataset.tab;
 
-      if (!isCandidate()) return;
+      const panels = {
+        profile: "profilePanel",
+        jobs: "candidateJobsPanel",
+        applications: "applicationsPanel",
+        saved: "savedJobsPanel"
+      };
 
-      const targetId = button.dataset.tab;
+      Object.values(panels).forEach(hide);
 
-      const allowedPanels = [
-        "profilePanel",
-        "candidateJobsPanel",
-        "applicationsPanel",
-        "savedJobsPanel"
-      ];
+      if (panels[tab]) show(panels[tab]);
 
-      if (!allowedPanels.includes(targetId)) return;
-
-      allowedPanels.forEach(id => hide(id));
-
-      show(targetId);
-
-      document.querySelectorAll("[data-tab]").forEach(tab => {
-        tab.classList.remove("active");
+      document.querySelectorAll("[data-tab]").forEach(item => {
+        item.classList.toggle("active", item === button);
       });
 
-      button.classList.add("active");
-
-      if (targetId === "candidateJobsPanel") {
-        loadPublishedJobs();
-      }
-
-      if (targetId === "applicationsPanel") {
-        loadApplications();
-      }
-
-      if (targetId === "savedJobsPanel") {
-        loadSavedJobs();
-      }
-
+      if (tab === "jobs") await loadPublishedJobs();
+      if (tab === "applications") await loadApplications();
+      if (tab === "saved") await loadSavedJobs();
+      if (tab === "profile") await loadCandidateProfile();
     });
-
   });
-
 }
 
 
 // ==========================================
-// 4. CANDIDATE AND ADMIN JOB BUTTONS
+// JOB AND APPLICATION BUTTON ACTIONS
 // ==========================================
 
 function connectJobActions() {
-
   document.addEventListener("click", async event => {
-
     const button = event.target.closest("[data-action]");
-
     if (!button) return;
 
     const action = button.dataset.action;
     const jobId = button.dataset.jobId;
+    const applicationId = button.dataset.applicationId;
 
     if (action === "apply") {
       await applyForJob(jobId);
@@ -2125,335 +1264,180 @@ function connectJobActions() {
     }
 
     if (action === "update-application") {
-
-      const applicationId = button.dataset.applicationId;
-
-      const select = document.querySelector(
-        `[data-status-select="${CSS.escape(applicationId)}"]`
-      );
+      const select = [...document.querySelectorAll("[data-status-select]")]
+        .find(item => item.dataset.statusSelect === applicationId);
 
       if (select) {
-        await updateApplicationStatus(
-          applicationId,
-          select.value
-        );
+        await updateApplicationStatus(applicationId, select.value);
+      }
+    }
+  });
+}
+
+
+// ==========================================
+// WEBSITE NAVIGATION
+// ==========================================
+
+function connectWebsiteNavigation() {
+  $("candidateLoginLink")?.addEventListener("click", openCandidateLogin);
+  $("adminLoginLink")?.addEventListener("click", openAdminLogin);
+
+  $("logoutButton")?.addEventListener("click", logoutUser);
+  $("candidateLogoutButton")?.addEventListener("click", logoutUser);
+  $("adminLogoutButton")?.addEventListener("click", logoutUser);
+
+  $("showAdminLogin")?.addEventListener("click", openAdminLogin);
+  $("showCandidateLogin")?.addEventListener("click", openCandidateLogin);
+
+  $("backToHome")?.addEventListener("click", () => {
+    publicPage();
+  });
+
+  $("mobileMenuButton")?.addEventListener("click", () => {
+    $("mobileMenu")?.classList.toggle("active");
+  });
+
+  document.querySelectorAll("[data-page]").forEach(link => {
+    link.addEventListener("click", () => {
+      const page = link.dataset.page;
+
+      if (["home", "about", "careers", "contact"].includes(page)) {
+        if (currentUserRole) return;
+
+        ["home", "about", "careers", "contact"].forEach(hide);
+        show(page);
       }
 
-    }
-
-  });
-
-}
-
-
-// ==========================================
-// 5. LANGUAGE SWITCHING
-// ==========================================
-
-function changeLanguage(language) {
-
-  if (!["en", "hi"].includes(language)) {
-    language = "en";
-  }
-
-  currentLanguage = language;
-
-  document.documentElement.lang = language;
-
-  document.querySelectorAll("[data-en][data-hi]").forEach(element => {
-
-    const translation = element.getAttribute(
-      language === "hi" ? "data-hi" : "data-en"
-    );
-
-    if (translation !== null) {
-      element.textContent = translation;
-    }
-
-  });
-
-  const selector = $("languageSelect");
-
-  if (selector) {
-    selector.value = language;
-  }
-
-  try {
-    localStorage.setItem("innovexaLanguage", language);
-  } catch (error) {
-    console.warn("Language preference could not be saved.");
-  }
-
-}
-
-
-// ==========================================
-// 6. MOBILE MENU
-// ==========================================
-
-function connectMobileMenu() {
-
-  const menuButton = $("menuToggle");
-  const navigation = $("mainNav");
-
-  if (!menuButton || !navigation) return;
-
-  menuButton.addEventListener("click", () => {
-
-    const isOpen = navigation.classList.toggle("menu-open");
-
-    menuButton.setAttribute(
-      "aria-expanded",
-      String(isOpen)
-    );
-
-  });
-
-  navigation.querySelectorAll("a").forEach(link => {
-
-    link.addEventListener("click", () => {
-
-      navigation.classList.remove("menu-open");
-
-      menuButton.setAttribute("aria-expanded", "false");
-
+      $("mobileMenu")?.classList.remove("active");
     });
-
   });
-
 }
 
 
 // ==========================================
-// 7. NAVIGATION BUTTONS
+// FORM EVENT CONNECTIONS
 // ==========================================
 
-function connectNavigation() {
+function connectForms() {
+  $("candidateRegisterForm")?.addEventListener("submit", registerCandidate);
+  $("candidateLoginForm")?.addEventListener("submit", loginCandidate);
+  $("adminLoginForm")?.addEventListener("submit", loginAdmin);
+  $("profileForm")?.addEventListener("submit", updateCandidateProfile);
+  $("jobForm")?.addEventListener("submit", saveJob);
 
-  $("navLoginButton")?.addEventListener(
-    "click",
-    openCandidateLogin
-  );
+  $("forgotPasswordButton")?.addEventListener("click", resetPassword);
+  $("cancelJobEdit")?.addEventListener("click", () => {
+    $("jobForm")?.reset();
 
-  $("heroLoginButton")?.addEventListener(
-    "click",
-    openCandidateLogin
-  );
-
-  $("careersLoginButton")?.addEventListener(
-    "click",
-    openCandidateLogin
-  );
-
-  $("candidateShortcut")?.addEventListener("click", () => {
-
-    if (isCandidate()) {
-      candidatePage();
-    } else {
-      openCandidateLogin();
+    if ($("editingJobId")) {
+      $("editingJobId").value = "";
     }
 
-  });
-
-  $("adminShortcut")?.addEventListener("click", () => {
-
-    if (isAdmin()) {
-      adminPage();
-    } else {
-      openAdminLogin();
+    if ($("jobFormHeading")) {
+      $("jobFormHeading").textContent = "Post a Job";
     }
 
+    clearMessage("publishMessage");
   });
-
 }
 
 
 // ==========================================
-// 8. FORM AND BUTTON CONNECTIONS
+// AUTHENTICATION STATE
 // ==========================================
 
-function connectWebsite() {
+function connectAuthentication() {
+  if (authObserverStarted) return;
 
-  $("candidateRegisterForm")?.addEventListener(
-    "submit",
-    registerCandidate
-  );
+  authObserverStarted = true;
 
-  $("candidateLoginForm")?.addEventListener(
-    "submit",
-    loginCandidate
-  );
+  onAuthStateChanged(auth, async user => {
+    if (suppressAuthObserver) return;
 
-  $("adminLoginForm")?.addEventListener(
-    "submit",
-    loginAdmin
-  );
-
-  $("profileForm")?.addEventListener(
-    "submit",
-    updateCandidateProfile
-  );
-
-  $("jobForm")?.addEventListener(
-    "submit",
-    createJob
-  );
-
-  $("forgotPasswordButton")?.addEventListener(
-    "click",
-    resetPassword
-  );
-
-  $("logoutButton")?.addEventListener(
-    "click",
-    logoutUser
-  );
-
-  $("candidateLogoutButton")?.addEventListener(
-    "click",
-    logoutUser
-  );
-
-  $("adminLogoutButton")?.addEventListener(
-    "click",
-    logoutUser
-  );
-
-  $("cancelJobEdit")?.addEventListener(
-    "click",
-    cancelJobEdit
-  );
-
-  $("languageSelect")?.addEventListener("change", event => {
-    changeLanguage(event.target.value);
-  });
-
-  connectDashboardTabs();
-  connectJobActions();
-  connectNavigation();
-  connectMobileMenu();
-
-}
-
-
-// ==========================================
-// 9. RESTORE LOGIN SESSION
-// ==========================================
-
-onAuthStateChanged(auth, async user => {
-
-  if (!user) {
-
-    currentUser = null;
-    currentUserRole = null;
-
-    publicPage();
-
-    return;
-
-  }
-
-  currentUser = user;
-
-  try {
-
-    const role = await getCurrentUserRole(user.uid);
-
-    if (!role) {
-
+    if (!user) {
       currentUser = null;
       currentUserRole = null;
+      publicPage();
+      return;
+    }
 
-      await signOut(auth);
+    currentUser = user;
 
+    try {
+      const role = await getRole(user.uid);
+
+      if (!role) {
+        currentUser = null;
+        currentUserRole = null;
+
+        await signOut(auth);
+
+        publicPage();
+
+        message(
+          "loginMessage",
+          "Your account role was not found. Please contact support.",
+          "error"
+        );
+
+        return;
+      }
+
+      currentUserRole = role;
+
+      if (role === "admin") {
+        await adminPage();
+      } else {
+        candidatePage();
+      }
+
+    } catch (error) {
+      console.error(error);
+      currentUser = null;
+      currentUserRole = null;
       publicPage();
 
-      showMessage(
-        "loginMessage",
-        "Your account does not have an authorized role.",
-        "error"
-      );
-
-      return;
-
+      message("loginMessage", friendlyError(error), "error");
     }
-
-    currentUserRole = role;
-
-    if (role === "admin") {
-      await adminPage();
-    } else {
-      candidatePage();
-    }
-
-  } catch (error) {
-
-    console.error("Session restoration error:", error);
-
-    currentUser = null;
-    currentUserRole = null;
-
-    publicPage();
-
-    showMessage(
-      "loginMessage",
-      "Unable to restore your session. Please log in again.",
-      "error"
-    );
-
-  }
-
-});
+  });
+}
 
 
 // ==========================================
-// 10. WEBSITE INITIALIZATION
+// LANGUAGE SWITCHING
+// ==========================================
+
+function connectLanguageSwitch() {
+  $("languageSelect")?.addEventListener("change", event => {
+    const language = event.target.value;
+
+    document.documentElement.lang = language;
+
+    document.querySelectorAll("[data-en][data-hi]").forEach(element => {
+      element.textContent =
+        language === "hi"
+          ? element.dataset.hi
+          : element.dataset.en;
+    });
+  });
+}
+
+
+// ==========================================
+// INITIALIZE WEBSITE
 // ==========================================
 
 function initializeWebsite() {
-
-  connectWebsite();
+  connectForms();
+  connectDashboardTabs();
+  connectJobActions();
+  connectWebsiteNavigation();
+  connectLanguageSwitch();
 
   publicPage();
 
-  if ($("currentYear")) {
-    $("currentYear").textContent =
-      new Date().getFullYear();
-  }
-
-  let savedLanguage = "en";
-
-  try {
-    savedLanguage =
-      localStorage.getItem("innovexaLanguage") || "en";
-  } catch (error) {
-    console.warn("Saved language is unavailable.");
-  }
-
-  changeLanguage(savedLanguage);
-
+  connectAuthentication();
 }
 
-
-// ==========================================
-// 11. START WEBSITE
-// ==========================================
-
-if (document.readyState === "loading") {
-
-  document.addEventListener(
-    "DOMContentLoaded",
-    initializeWebsite,
-    { once: true }
-  );
-
-} else {
-
-  initializeWebsite();
-
-}
-
-
-// ==========================================
-// JAVASCRIPT PART 5/5 END
-// ==========================================
+initializeWebsite();
