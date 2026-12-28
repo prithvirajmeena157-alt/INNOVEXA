@@ -1,6 +1,30 @@
+
+/* ==========================================
+   INNOVEXA JOBS
+   CSS PART 1/5
+   MAIN DESIGN, HEADER AND HERO SECTION
+========================================== */
+
+/* 1. ROOT VARIABLES */
+
 :root {
-  --gold: #d4a017;
+  --navy: #102a43;
+  --navy-dark: #071d33;
+  --navy-light: #243f5b;
+  --gold: #d6a84f;
+  --gold-light: #f2d18b;
+  --white: #ffffff;
+  --light-bg: #f4f7fb;
+  --text-dark: #243447;
+  --text-muted: #65758b;
+  --border: #dce4ec;
+  --success: #16834a;
+  --danger: #d93025;
+  --shadow: 0 8px 25px rgba(16, 42, 67, 0.09);
+  --radius: 12px;
 }
+
+/* 2. GLOBAL RESET */
 
 * {
   margin: 0;
@@ -8,34 +32,1045 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
 body {
-  font-family: Arial, sans-serif;
-  background: #f4f6fb;
-  color: #17233c;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--light-bg);
+  color: var(--text-dark);
+  line-height: 1.6;
+  min-height: 100vh;
 }
 
-h1 {
-  color: #d4a017;
-  font-size: 38px;
-  font-weight: 900;
-  letter-spacing: 2px;
-  text-align: center;
-  margin-top: 100px;
-}
-
-p {
-  text-align: center;
-  color: #263653;
-  font-size: 17px;
-  margin-top: 15px;
+button,
+input,
+select,
+textarea {
+  font: inherit;
 }
 
 button {
-  background: linear-gradient(135deg, #d4a017, #ffdf70);
-  color: #14213d;
-  border: none;
-  padding: 12px 24px;
-  border-radius: 8px;
-  font-weight: bold;
   cursor: pointer;
 }
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* 3. HEADER */
+
+header {
+  width: 100%;
+  background: var(--navy-dark);
+  color: var(--white);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+}
+
+.header-container {
+  width: min(1200px, 94%);
+  margin: auto;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo,
+.site-logo {
+  color: var(--white);
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.logo span,
+.site-logo span {
+  color: var(--gold);
+}
+
+header nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+header nav a {
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.25s ease;
+}
+
+header nav a:hover {
+  color: var(--gold-light);
+}
+
+#menuToggle {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--white);
+  padding: 8px 12px;
+  border-radius: 7px;
+}
+
+/* 4. HEADER BUTTONS */
+
+#navLoginButton,
+#logoutButton {
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  color: var(--navy-dark);
+  padding: 9px 17px;
+  border-radius: 7px;
+  font-weight: 700;
+}
+
+#navLoginButton:hover,
+#logoutButton:hover {
+  background: var(--gold-light);
+}
+
+/* 5. LANGUAGE SELECTOR */
+
+#languageSelect {
+  background: var(--white);
+  color: var(--navy-dark);
+  border: 1px solid var(--gold);
+  border-radius: 7px;
+  padding: 8px 10px;
+  outline: none;
+  font-weight: 600;
+}
+
+/* 6. MAIN PAGE */
+
+main {
+  width: 100%;
+  min-height: 70vh;
+}
+
+section {
+  padding: 55px 20px;
+}
+
+.section-container {
+  width: min(1150px, 100%);
+  margin: auto;
+}
+
+/* 7. HERO SECTION */
+
+.hero {
+  width: min(1200px, 94%);
+  margin: 25px auto;
+  padding: 0;
+  text-align: center;
+}
+
+.hero-image {
+  width: 100%;
+  max-height: 430px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+
+/* 8. HERO BUTTONS */
+
+#candidateShortcut,
+#adminShortcut,
+#heroLoginButton,
+#careersLoginButton {
+  display: inline-block;
+  margin: 12px 7px;
+  padding: 12px 23px;
+  border: none;
+  border-radius: 8px;
+  background: var(--gold);
+  color: var(--navy-dark);
+  font-weight: 700;
+  transition: 0.25s ease;
+}
+
+#candidateShortcut:hover,
+#adminShortcut:hover,
+#heroLoginButton:hover,
+#careersLoginButton:hover {
+  background: var(--navy);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+/* 9. PAGE HEADINGS */
+
+h1,
+h2,
+h3 {
+  color: var(--navy);
+  line-height: 1.3;
+}
+
+h1 {
+  font-size: clamp(28px, 4vw, 42px);
+}
+
+h2 {
+  font-size: clamp(23px, 3vw, 32px);
+  margin-bottom: 18px;
+}
+
+h3 {
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+/* 10. GENERAL BUTTON */
+
+button {
+  transition: background 0.2s ease,
+              color 0.2s ease,
+              transform 0.2s ease;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   CSS PART 1/5 END
+========================================== */
+
+/* ==========================================
+   INNOVEXA JOBS
+   CSS PART 2/5
+   LOGIN, REGISTER AND FORMS
+========================================== */
+
+/* 1. AUTHENTICATION SECTIONS */
+
+#authSection,
+#adminLoginSection {
+  width: min(520px, 94%);
+  margin: 35px auto;
+  padding: 30px;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border-top: 4px solid var(--gold);
+}
+
+#authSection h2,
+#adminLoginSection h2 {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+/* 2. FORMS */
+
+form {
+  width: 100%;
+}
+
+form label {
+  display: block;
+  margin: 13px 0 6px;
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* 3. INPUT FIELDS */
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text-dark);
+  outline: none;
+  transition: border-color 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(214, 168, 79, 0.16);
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* 4. FORM BUTTONS */
+
+form button,
+.primary-button {
+  display: inline-block;
+  width: 100%;
+  margin-top: 18px;
+  padding: 13px 18px;
+  border: none;
+  border-radius: 8px;
+  background: var(--navy);
+  color: var(--white);
+  font-weight: 700;
+}
+
+form button:hover,
+.primary-button:hover {
+  background: var(--navy-light);
+}
+
+/* 5. LOGIN AND REGISTER BUTTONS */
+
+#candidateLoginSubmit,
+#candidateRegisterSubmit,
+#adminLoginSubmit {
+  background: var(--gold);
+  color: var(--navy-dark);
+}
+
+#candidateLoginSubmit:hover,
+#candidateRegisterSubmit:hover,
+#adminLoginSubmit:hover {
+  background: var(--gold-light);
+}
+
+/* 6. FORGOT PASSWORD */
+
+#forgotPasswordButton {
+  width: auto;
+  margin-top: 12px;
+  padding: 7px 0;
+  background: transparent;
+  color: var(--navy);
+  border: none;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+#forgotPasswordButton:hover {
+  color: #b17a19;
+}
+
+/* 7. FORM MESSAGES */
+
+.form-message {
+  margin-top: 12px;
+  padding: 11px 13px;
+  border-radius: 7px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.form-message.success {
+  background: #e7f6ed;
+  color: #126b3b;
+  border: 1px solid #b8e3c8;
+}
+
+.form-message.error {
+  background: #fff0ef;
+  color: #a82018;
+  border: 1px solid #f1c2be;
+}
+
+/* 8. DASHBOARD FORM CARDS */
+
+#profilePanel,
+#candidateJobsPanel,
+#applicationsPanel,
+#savedJobsPanel {
+  width: 100%;
+}
+
+#profileForm,
+#jobForm {
+  max-width: 750px;
+  margin: 20px auto;
+  padding: 25px;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* 9. FORM CHECK AND FOCUS */
+
+input[type="checkbox"],
+input[type="radio"] {
+  width: auto;
+  margin-right: 7px;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   CSS PART 2/5 END
+========================================== */
+
+
+/* ==========================================
+   INNOVEXA JOBS
+   CSS PART 3/5
+   CANDIDATE DASHBOARD AND JOB CARDS
+========================================== */
+
+/* 1. CANDIDATE DASHBOARD */
+
+#candidateDashboard,
+#adminDashboard {
+  width: min(1200px, 94%);
+  margin: 30px auto;
+  padding: 25px;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+#candidateWelcome {
+  margin-bottom: 20px;
+  color: var(--navy);
+  font-size: 25px;
+  font-weight: 800;
+}
+
+/* 2. DASHBOARD HEADINGS */
+
+#candidateDashboard h2,
+#adminDashboard h2 {
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--gold);
+}
+
+/* 3. DASHBOARD TABS */
+
+[data-tab] {
+  display: inline-block;
+  margin: 5px 4px;
+  padding: 10px 17px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #f4f7fb;
+  color: var(--navy);
+  font-weight: 700;
+}
+
+[data-tab]:hover,
+[data-tab].active {
+  background: var(--navy);
+  color: var(--white);
+  border-color: var(--navy);
+}
+
+/* 4. DASHBOARD PANELS */
+
+#profilePanel,
+#candidateJobsPanel,
+#applicationsPanel,
+#savedJobsPanel {
+  margin-top: 25px;
+  padding: 20px 0;
+}
+
+/* 5. JOB LIST CONTAINERS */
+
+#candidateJobsList,
+#manageJobs,
+#savedJobsList,
+#myApplicationsList,
+#adminApplicationsList,
+#usersList {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(260px, 1fr)
+  );
+  gap: 20px;
+  margin-top: 20px;
+}
+
+/* 6. JOB CARDS */
+
+.job-card,
+.application-card,
+.candidate-card {
+  padding: 21px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 15px rgba(16, 42, 67, 0.06);
+  transition: transform 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.job-card:hover,
+.application-card:hover,
+.candidate-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+/* 7. JOB CARD TITLE */
+
+.job-card h3,
+.application-card h3,
+.candidate-card h3 {
+  color: var(--navy);
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+
+.job-card p,
+.application-card p,
+.candidate-card p {
+  margin: 7px 0;
+  color: var(--text-muted);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* 8. JOB CARD BUTTONS */
+
+.job-card button,
+.application-card button,
+.candidate-card button {
+  width: auto;
+  margin: 10px 5px 0 0;
+  padding: 9px 14px;
+  border: none;
+  border-radius: 7px;
+  background: var(--navy);
+  color: var(--white);
+  font-weight: 700;
+}
+
+.job-card button:hover,
+.application-card button:hover {
+  background: var(--navy-light);
+}
+
+/* 9. SAVE JOB BUTTON */
+
+.job-card [data-action="save"],
+.job-card [data-action="remove-saved"] {
+  background: var(--gold);
+  color: var(--navy-dark);
+}
+
+.job-card [data-action="save"]:hover,
+.job-card [data-action="remove-saved"]:hover {
+  background: var(--gold-light);
+}
+
+/* 10. ADMIN EDIT AND DELETE BUTTONS */
+
+[data-action="edit-job"] {
+  background: #1769aa !important;
+  color: var(--white) !important;
+}
+
+[data-action="delete-job"] {
+  background: var(--danger) !important;
+  color: var(--white) !important;
+}
+
+/* 11. APPLICATION STATUS */
+
+.application-card select {
+  margin-top: 10px;
+}
+
+.application-status {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 5px 11px;
+  border-radius: 20px;
+  background: #edf2f7;
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* 12. EMPTY MESSAGES */
+
+#candidateJobsMessage,
+#applicationsMessage,
+#savedJobsMessage,
+#manageJobsMessage,
+#adminApplicationsMessage,
+#usersMessage {
+  margin-top: 15px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* 13. PROFILE SAVE BUTTON */
+
+#saveProfileButton {
+  max-width: 220px;
+  background: var(--gold);
+  color: var(--navy-dark);
+}
+
+/* ==========================================
+   CSS PART 3/5 END
+========================================== */
+
+/* ==========================================
+   INNOVEXA JOBS
+   CSS PART 4/5
+   ADMIN DASHBOARD, ABOUT, CONTACT AND FOOTER
+========================================== */
+
+/* 1. ADMIN DASHBOARD */
+
+#adminDashboard {
+  border-top: 4px solid var(--gold);
+}
+
+#adminAccount {
+  margin: 12px 0 20px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+#adminLogoutButton,
+#candidateLogoutButton {
+  width: auto;
+  padding: 10px 18px;
+  margin: 12px 5px;
+  border: none;
+  border-radius: 7px;
+  background: var(--danger);
+  color: var(--white);
+  font-weight: 700;
+}
+
+#adminLogoutButton:hover,
+#candidateLogoutButton:hover {
+  background: #a82018;
+}
+
+/* 2. ADMIN JOB FORM */
+
+#jobForm {
+  max-width: 850px;
+  border-top: 4px solid var(--gold);
+}
+
+#jobFormHeading {
+  margin-bottom: 18px;
+}
+
+#jobForm input,
+#jobForm select,
+#jobForm textarea {
+  margin-bottom: 10px;
+}
+
+#publishJob {
+  background: var(--gold);
+  color: var(--navy-dark);
+}
+
+#publishJob:hover {
+  background: var(--gold-light);
+}
+
+#cancelJobEdit {
+  width: auto;
+  margin-left: 8px;
+  padding: 12px 18px;
+  background: #65758b;
+  color: var(--white);
+}
+
+#cancelJobEdit:hover {
+  background: #45566c;
+}
+
+/* 3. ADMIN APPLICATION STATUS */
+
+#adminApplicationsList select {
+  margin: 10px 0;
+  min-width: 150px;
+}
+
+#adminApplicationsList button {
+  background: var(--success);
+  color: var(--white);
+}
+
+/* 4. ABOUT SECTION */
+
+#about,
+#careers,
+#contact {
+  width: min(1150px, 94%);
+  margin: 25px auto;
+  padding: 35px;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+#about p,
+#careers p,
+#contact p {
+  margin: 12px 0;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+/* 5. CONTACT FORM */
+
+#contact form {
+  max-width: 650px;
+  margin-top: 20px;
+}
+
+#contactMessage {
+  margin-top: 12px;
+}
+
+/* 6. GENERAL FOOTER */
+
+footer {
+  margin-top: 45px;
+  padding: 35px 20px;
+  background: var(--navy-dark);
+  color: var(--white);
+  text-align: center;
+}
+
+footer p {
+  margin: 8px 0;
+  color: #d8e1eb;
+}
+
+footer a {
+  color: var(--gold-light);
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* 7. SECTION SEPARATORS */
+
+#about,
+#careers,
+#contact {
+  border-bottom: 3px solid var(--gold);
+}
+
+/* 8. DASHBOARD ACTION BUTTONS */
+
+#candidateDashboard button,
+#adminDashboard button {
+  font-weight: 700;
+}
+
+#candidateDashboard button:active,
+#adminDashboard button:active {
+  transform: scale(0.98);
+}
+
+/* 9. STATUS COLORS */
+
+.status-submitted {
+  color: #1769aa;
+}
+
+.status-reviewed {
+  color: #a36a00;
+}
+
+.status-shortlisted {
+  color: var(--success);
+}
+
+.status-rejected {
+  color: var(--danger);
+}
+
+/* ==========================================
+   CSS PART 4/5 END
+========================================== */
+
+/* ==========================================
+   INNOVEXA JOBS
+   CSS PART 5/5
+   RESPONSIVE DESIGN AND FINAL STYLING
+========================================== */
+
+/* 1. TABLET RESPONSIVE */
+
+@media (max-width: 900px) {
+
+  .header-container {
+    width: 95%;
+    gap: 12px;
+  }
+
+  header nav {
+    gap: 12px;
+  }
+
+  header nav a {
+    font-size: 13px;
+  }
+
+  #candidateDashboard,
+  #adminDashboard {
+    padding: 20px;
+  }
+
+  #candidateJobsList,
+  #manageJobs,
+  #savedJobsList,
+  #myApplicationsList,
+  #adminApplicationsList,
+  #usersList {
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(220px, 1fr)
+    );
+  }
+
+}
+
+/* 2. MOBILE MENU */
+
+@media (max-width: 700px) {
+
+  .header-container {
+    min-height: 68px;
+    flex-wrap: wrap;
+    position: relative;
+  }
+
+  #menuToggle {
+    display: inline-block;
+    margin-left: auto;
+  }
+
+  header nav {
+    display: none;
+    width: 100%;
+    padding: 15px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    background: var(--navy-dark);
+    border-top: 1px solid rgba(255,255,255,0.15);
+  }
+
+  header nav.menu-open {
+    display: flex;
+  }
+
+  header nav a {
+    padding: 9px 5px;
+    font-size: 15px;
+  }
+
+  #navLoginButton,
+  #logoutButton,
+  #languageSelect {
+    width: 100%;
+  }
+
+  /* HERO */
+
+  .hero {
+    width: 96%;
+    margin: 15px auto;
+  }
+
+  .hero-image {
+    max-height: 260px;
+    object-fit: contain;
+    background: var(--navy-dark);
+  }
+
+  #candidateShortcut,
+  #adminShortcut,
+  #heroLoginButton,
+  #careersLoginButton {
+    width: 90%;
+    margin: 8px auto;
+    padding: 12px;
+  }
+
+  /* SECTIONS */
+
+  section {
+    padding: 35px 14px;
+  }
+
+  #about,
+  #careers,
+  #contact {
+    width: 96%;
+    padding: 22px 16px;
+  }
+
+  /* AUTH FORMS */
+
+  #authSection,
+  #adminLoginSection {
+    width: 94%;
+    padding: 22px 17px;
+    margin: 22px auto;
+  }
+
+  /* DASHBOARDS */
+
+  #candidateDashboard,
+  #adminDashboard {
+    width: 96%;
+    padding: 16px;
+    margin: 18px auto;
+  }
+
+  #candidateWelcome {
+    font-size: 21px;
+  }
+
+  [data-tab] {
+    width: 100%;
+    margin: 5px 0;
+    text-align: center;
+  }
+
+  #profileForm,
+  #jobForm {
+    padding: 17px;
+  }
+
+  #saveProfileButton {
+    max-width: 100%;
+  }
+
+  #cancelJobEdit {
+    width: 100%;
+    margin: 8px 0;
+  }
+
+  /* CARDS */
+
+  #candidateJobsList,
+  #manageJobs,
+  #savedJobsList,
+  #myApplicationsList,
+  #adminApplicationsList,
+  #usersList {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .job-card,
+  .application-card,
+  .candidate-card {
+    padding: 17px;
+  }
+
+  .job-card button,
+  .application-card button,
+  .candidate-card button {
+    max-width: 100%;
+  }
+
+  /* FOOTER */
+
+  footer {
+    padding: 27px 15px;
+  }
+
+}
+
+/* 3. SMALL MOBILE SCREENS */
+
+@media (max-width: 380px) {
+
+  .logo,
+  .site-logo {
+    font-size: 20px;
+  }
+
+  h1 {
+    font-size: 25px;
+  }
+
+  h2 {
+    font-size: 21px;
+  }
+
+  h3 {
+    font-size: 17px;
+  }
+
+  #candidateDashboard,
+  #adminDashboard {
+    padding: 12px;
+  }
+
+  input,
+  select,
+  textarea {
+    padding: 10px;
+  }
+
+}
+
+/* 4. ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+
+}
+
+/* 5. HIDDEN ELEMENTS */
+
+[hidden] {
+  display: none !important;
+}
+
+/* ==========================================
+   INNOVEXA JOBS CSS COMPLETE
+   ALL FIVE PARTS END
+========================================== */
