@@ -25,7 +25,7 @@ import {
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
-const firebaseConfig = const firebaseConfig = {
+const firebaseConfig = {
   apiKey: "AIzaSyDki1O4FWA3pw40f87UmHHiC8I2f-WC3Kw",
   authDomain: "innovexa-2039c.firebaseapp.com",
   projectId: "innovexa-2039c",
