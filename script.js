@@ -185,7 +185,7 @@ async function adminPage() {
     "contact"
   ].forEach(hide);
 
-  show("home");
+  hide("home");
   show("adminDashboard");
   show("logoutButton");
 
