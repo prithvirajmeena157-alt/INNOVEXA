@@ -1253,7 +1253,6 @@ function openAdminLogin() {
 // ==========================================
 // CANDIDATE DASHBOARD TABS
 // ==========================================
-
 function connectDashboardTabs() {
   document.querySelectorAll("[data-tab]").forEach(button => {
     button.addEventListener("click", async () => {
@@ -1263,71 +1262,28 @@ function connectDashboardTabs() {
 
       const tab = button.dataset.tab;
 
-      const panels = {
-        profile: "profilePanel",
-        jobs: "candidateJobsPanel",
-        applications: "applicationsPanel",
-        saved: "savedJobsPanel"
-      };
+      const panels = [
+        "profilePanel",
+        "candidateJobsPanel",
+        "applicationsPanel",
+        "savedJobsPanel"
+      ];
 
-      Object.values(panels).forEach(hide);
+      panels.forEach(hide);
 
-      if (panels[tab]) show(panels[tab]);
+      if (!panels.includes(tab)) return;
+
+      show(tab);
 
       document.querySelectorAll("[data-tab]").forEach(item => {
         item.classList.toggle("active", item === button);
       });
 
-      if (tab === "jobs") await loadPublishedJobs();
-      if (tab === "applications") await loadApplications();
-      if (tab === "saved") await loadSavedJobs();
-      if (tab === "profile") await loadCandidateProfile();
+      if (tab === "candidateJobsPanel") await loadPublishedJobs();
+      if (tab === "applicationsPanel") await loadApplications();
+      if (tab === "savedJobsPanel") await loadSavedJobs();
+      if (tab === "profilePanel") await loadCandidateProfile();
     });
-  });
-}
-
-
-// ==========================================
-// JOB AND APPLICATION BUTTON ACTIONS
-// ==========================================
-
-function connectJobActions() {
-  document.addEventListener("click", async event => {
-    const button = event.target.closest("[data-action]");
-    if (!button) return;
-
-    const action = button.dataset.action;
-    const jobId = button.dataset.jobId;
-    const applicationId = button.dataset.applicationId;
-
-    if (action === "apply") {
-      await applyForJob(jobId);
-    }
-
-    if (action === "save") {
-      await saveJob(jobId);
-    }
-
-    if (action === "remove-saved") {
-      await removeSavedJob(jobId);
-    }
-
-    if (action === "edit-job") {
-      await editJob(jobId);
-    }
-
-    if (action === "delete-job") {
-      await deleteJob(jobId);
-    }
-
-    if (action === "update-application") {
-      const select = [...document.querySelectorAll("[data-status-select]")]
-        .find(item => item.dataset.statusSelect === applicationId);
-
-      if (select) {
-        await updateApplicationStatus(applicationId, select.value);
-      }
-    }
   });
 }
 
