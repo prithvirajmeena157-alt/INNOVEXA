@@ -1444,10 +1444,13 @@ function connectLanguageSwitch() {
 // INITIALIZE WEBSITE
 // ==========================================
 
+
 function initializeWebsite() {
   connectForms();
   connectDashboardTabs();
-  connectJobActions();
+
+  // connectJobActions();
+
   connectWebsiteNavigation();
   connectLanguageSwitch();
 
@@ -1457,3 +1460,4 @@ function initializeWebsite() {
 }
 
 initializeWebsite();
+
