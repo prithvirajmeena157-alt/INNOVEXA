@@ -156,9 +156,9 @@ function candidatePage() {
     "contact"
   ].forEach(hide);
 
-  show("home");
-  show("candidateDashboard");
-  show("logoutButton");
+  hide("home");
+show("candidateDashboard");
+show("logoutButton");
 
   if ($("candidateWelcome")) {
     $("candidateWelcome").textContent =
