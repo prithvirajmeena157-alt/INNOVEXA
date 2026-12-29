@@ -976,7 +976,6 @@ async function deleteJob(jobId) {
 // ==========================================
 // ADMIN: LOAD ALL APPLICATIONS
 // ==========================================
-
 async function loadAllApplications() {
   const list = $("adminApplicationsList");
   if (!list) return;
@@ -992,52 +991,144 @@ async function loadAllApplications() {
   try {
     const snapshot = await getDocs(collection(db, "applications"));
 
+    let filterBox = $("adminApplicationFilterBox");
+
     if (snapshot.empty) {
+      if (filterBox) filterBox.hidden = true;
       return message("adminApplicationsMessage", "No applications received.", "info");
     }
 
-    clearMessage("adminApplicationsMessage");
+    if (!filterBox) {
+      filterBox = document.createElement("div");
+      filterBox.id = "adminApplicationFilterBox";
 
-    snapshot.forEach(docSnap => {
-      const app = docSnap.data();
-      const card = document.createElement("article");
+      const label = document.createElement("label");
+      label.htmlFor = "adminApplicationDateFilter";
+      label.textContent = "Filter Applications by Date:";
 
-      card.className = "application-card";
-      card.innerHTML = `
-        <h3>${safe(app.jobTitle || "Job Application")}</h3>
-        <p><strong>Candidate:</strong> ${safe(app.userName)}</p>
-        <p><strong>Email:</strong> ${safe(app.userEmail)}</p>
-        <p><strong>Company:</strong> ${safe(app.company)}</p>
-        <p><strong>Status:</strong> ${safe(app.status || "Submitted")}</p>
+      const dateFilter = document.createElement("input");
+      dateFilter.type = "date";
+      dateFilter.id = "adminApplicationDateFilter";
 
-        <label>
-          Update Status
-          <select data-status-select="${safe(docSnap.id)}">
-            <option value="Submitted">Submitted</option>
-            <option value="Under Review">Under Review</option>
-            <option value="Shortlisted">Shortlisted</option>
-            <option value="Rejected">Rejected</option>
-            <option value="Selected">Selected</option>
-          </select>
-        </label>
+      const clearButton = document.createElement("button");
+      clearButton.type = "button";
+      clearButton.id = "clearApplicationDateFilter";
+      clearButton.textContent = "Clear Date Filter";
 
-        <button type="button"
-          data-action="update-application"
-          data-application-id="${safe(docSnap.id)}">
-          Update Status
-        </button>
-      `;
+      filterBox.append(label, dateFilter, clearButton);
 
-      list.appendChild(card);
+      if (!list.parentNode) {
+        throw new Error("Applications list container not found.");
+      }
 
-      const select = card.querySelector("[data-status-select]");
-      if (select) select.value = app.status || "Submitted";
-    });
+      list.parentNode.insertBefore(filterBox, list);
+    }
+
+    const dateFilter = $("adminApplicationDateFilter");
+    const clearButton = $("clearApplicationDateFilter");
+
+    if (!dateFilter || !clearButton) {
+      throw new Error("Application date filter controls not found.");
+    }
+
+    filterBox.hidden = false;
+
+    const applications = snapshot.docs.map(docSnap => ({
+      id: docSnap.id,
+      data: docSnap.data()
+    }));
+
+    function renderApplications() {
+      const selectedDate = dateFilter.value;
+      list.replaceChildren();
+
+      const filtered = applications.filter(item => {
+        if (!selectedDate) return true;
+
+        const timestamp = item.data.appliedAt;
+        if (typeof timestamp?.toDate !== "function") return false;
+
+        const date = timestamp.toDate();
+
+        if (Number.isNaN(date.getTime())) return false;
+
+        const localDate = [
+          date.getFullYear(),
+          String(date.getMonth() + 1).padStart(2, "0"),
+          String(date.getDate()).padStart(2, "0")
+        ].join("-");
+
+        return localDate === selectedDate;
+      });
+
+      if (!filtered.length) {
+        return message(
+          "adminApplicationsMessage",
+          "No applications found for this date.",
+          "info"
+        );
+      }
+
+      clearMessage("adminApplicationsMessage");
+
+      filtered.forEach(item => {
+        const app = item.data;
+
+        const appliedDate = typeof app.appliedAt?.toDate === "function"
+          ? app.appliedAt.toDate().toLocaleString("en-IN")
+          : "Not available";
+
+        const card = document.createElement("article");
+        card.className = "application-card";
+
+        card.innerHTML = `
+          <h3>${safe(app.jobTitle || "Job Application")}</h3>
+          <p><strong>Candidate:</strong> ${safe(app.userName || "Not available")}</p>
+          <p><strong>Email:</strong> ${safe(app.userEmail || "Not available")}</p>
+          <p><strong>Mobile:</strong> ${safe(app.userMobile || "Not available")}</p>
+          <p><strong>Experience:</strong> ${safe(app.userExperience || "Not available")}</p>
+          <p><strong>Expected Salary:</strong> ${safe(app.userSalary || "Not available")}</p>
+          <p><strong>Company:</strong> ${safe(app.company || "Not available")}</p>
+          <p><strong>Application Date:</strong> ${safe(appliedDate)}</p>
+          <p><strong>Status:</strong> ${safe(app.status || "Submitted")}</p>
+          <label>
+            Update Status
+            <select data-status-select="${safe(item.id)}">
+              <option value="Submitted">Submitted</option>
+              <option value="Under Review">Under Review</option>
+              <option value="Shortlisted">Shortlisted</option>
+              <option value="Rejected">Rejected</option>
+              <option value="Selected">Selected</option>
+            </select>
+          </label>
+          <button type="button"
+            data-action="update-application"
+            data-application-id="${safe(item.id)}">
+            Update Status
+          </button>
+        `;
+
+        list.appendChild(card);
+
+        const select = card.querySelector("[data-status-select]");
+        if (select) select.value = app.status || "Submitted";
+      });
+    }
+
+    dateFilter.onchange = renderApplications;
+
+    clearButton.onclick = () => {
+      dateFilter.value = "";
+      renderApplications();
+    };
+
+    renderApplications();
 
   } catch (error) {
     message("adminApplicationsMessage", friendlyError(error), "error");
   }
 }
+
 
 
 // ==========================================
