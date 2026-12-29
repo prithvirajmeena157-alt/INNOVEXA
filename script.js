@@ -1443,13 +1443,20 @@ function connectLanguageSwitch() {
 // ==========================================
 // INITIALIZE WEBSITE
 // ==========================================
+function connectJobActions() {
+  document.addEventListener("click", event => {
+    const button = event.target.closest('[data-action="apply"]');
+    if (!button) return;
 
+    applyForJob(button.dataset.jobId);
+  });
+}
 
 function initializeWebsite() {
   connectForms();
   connectDashboardTabs();
 
-  // connectJobActions();
+connectJobActions();
 
   connectWebsiteNavigation();
   connectLanguageSwitch();
