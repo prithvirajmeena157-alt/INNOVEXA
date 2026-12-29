@@ -637,6 +637,9 @@ async function applyForJob(jobId) {
       userId: currentUser.uid,
       userName: profile?.name || currentUser.displayName || "",
       userEmail: currentUser.email || "",
+      userMobile: profile?.mobile || "",
+      userExperience: profile?.experience || "",
+      userSalary: profile?.salary || "",
       jobId,
       jobTitle: job.title || "",
       company: job.company || "",
@@ -653,42 +656,6 @@ async function applyForJob(jobId) {
 }
 
 
-// ==========================================
-// SAVE JOB
-// ==========================================
-
-async function saveJob(jobId) {
-  if (!(await verifyCurrentRole("candidate"))) {
-    return alert("Please log in as a candidate.");
-  }
-
-  if (!jobId) return;
-
-  try {
-    const jobSnap = await getDoc(doc(db, "jobs", jobId));
-
-    if (!jobSnap.exists() || jobSnap.data().status !== "published") {
-      return alert("This job is no longer available.");
-    }
-
-    const ref = doc(db, "users", currentUser.uid, "savedJobs", jobId);
-
-    if ((await getDoc(ref)).exists()) {
-      return alert("This job is already saved.");
-    }
-
-    await setDoc(ref, {
-      jobId,
-      savedAt: serverTimestamp()
-    });
-
-    alert("Job saved successfully.");
-    await loadSavedJobs();
-
-  } catch (error) {
-    alert(friendlyError(error));
-  }
-}
 
 
 // ==========================================
