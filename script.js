@@ -1445,10 +1445,34 @@ function connectLanguageSwitch() {
 // ==========================================
 function connectJobActions() {
   document.addEventListener("click", event => {
-    const button = event.target.closest('[data-action="apply"]');
+    const button = event.target.closest("[data-action]");
     if (!button) return;
 
-    applyForJob(button.dataset.jobId);
+    const action = button.dataset.action;
+
+    if (action === "apply") {
+      applyForJob(button.dataset.jobId);
+    }
+
+    if (action === "edit-job") {
+      editJob(button.dataset.jobId);
+    }
+
+    if (action === "delete-job") {
+      deleteJob(button.dataset.jobId);
+    }
+
+    if (action === "update-application") {
+      const card = button.closest(".application-card");
+      const select = card?.querySelector("[data-status-select]");
+
+      if (!select) return;
+
+      updateApplicationStatus(
+        button.dataset.applicationId,
+        select.value
+      );
+    }
   });
 }
 
