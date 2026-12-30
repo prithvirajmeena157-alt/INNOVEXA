@@ -1311,7 +1311,7 @@ $("careersLoginButton")?.addEventListener("click", openCandidateLogin);
   });
 
   $("menuToggle")?.addEventListener("click", () => {
-  $("mainNav")?.classList.toggle("active");
+  $("mainNav")?.classList.toggle("menu-open");
 });
 
   document.querySelectorAll("[data-page]").forEach(link => {
@@ -1320,7 +1320,6 @@ $("careersLoginButton")?.addEventListener("click", openCandidateLogin);
 
       if (["home", "about", "careers", "contact"].includes(page)) {
         if (currentUserRole) return;
-
         ["home", "about", "careers", "contact"].forEach(hide);
         show(page);
       }
