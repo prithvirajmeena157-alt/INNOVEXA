@@ -656,7 +656,35 @@ async function applyForJob(jobId) {
 }
 
 
+// ==========================================
+// SAVE JOB
+// ==========================================
 
+async function saveJob(jobId) {
+  if (!(await verifyCurrentRole("candidate")) || !jobId) return;
+
+  try {
+    const jobSnap = await getDoc(doc(db, "jobs", jobId));
+
+    if (!jobSnap.exists() || jobSnap.data().status !== "published") {
+      return alert("This job is no longer available.");
+    }
+
+    await setDoc(
+      doc(db, "users", currentUser.uid, "savedJobs", jobId),
+      {
+        jobId,
+        savedAt: serverTimestamp()
+      }
+    );
+
+    alert("Job saved successfully!");
+    await loadSavedJobs();
+
+  } catch (error) {
+    alert(friendlyError(error));
+  }
+}
 
 // ==========================================
 // REMOVE SAVED JOB
