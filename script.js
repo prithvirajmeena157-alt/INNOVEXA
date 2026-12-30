@@ -1452,7 +1452,13 @@ function connectJobActions() {
     if (action === "apply") {
       applyForJob(button.dataset.jobId);
     }
+if (action === "save") {
+  saveJob(button.dataset.jobId);
+}
 
+if (action === "remove-saved") {
+  removeSavedJob(button.dataset.jobId);
+}
     if (action === "edit-job") {
       editJob(button.dataset.jobId);
     }
