@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://prithvirajmeena157-alt.github.io/INNOVEXA/sitemap.xml
